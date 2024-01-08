@@ -22,7 +22,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colors.background
                 ) {
-                    Greeting("ParryWare Mobile App")
+                    Greeting("Parry Ware Mobile App")
                 }
             }
         }
