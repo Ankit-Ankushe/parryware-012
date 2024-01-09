@@ -1,0 +1,66 @@
+package com.example.parrywareapp.ui.viewModel
+
+import android.util.Log
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.parrywareapp.data.ApiInterfaceFactory
+import com.google.gson.GsonBuilder
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+class CustomViewModel : ViewModel() {
+
+    private val _uiState = MutableStateFlow(AppState())
+    val _stateFlow: StateFlow<AppState> = _uiState.asStateFlow()
+    private val retrofit = ApiInterfaceFactory.instance
+    val gson = GsonBuilder().setPrettyPrinting().create()
+
+    fun getProductCategories() {
+        viewModelScope.launch {
+            val response = retrofit.getProductCategories()
+            val gson = GsonBuilder().setPrettyPrinting().create()
+            Log.d("response for product categories", "$response")
+
+            if (response.isSuccessful) {
+                val productCategoriesResponse = response.body()?.ProductCategory
+                if (productCategoriesResponse != null) {
+                    _uiState.update { currentState: AppState ->
+                        val newState = currentState.copy(
+                            productCategories = productCategoriesResponse
+                        )
+                        newState
+                    }
+                }
+            } else {
+                Log.d("error response", "${response.errorBody()}")
+            }
+        }
+    }
+
+//    fun getTools() {
+//        val request = ToolsFetchRequest("null")
+//
+//        viewModelScope.launch {
+//            val response = retrofit.getTools(request)
+//            val gson = GsonBuilder().setPrettyPrinting().create()
+//            Log.e("Api response error", gson.toJson(request))
+//            Log.d("response Update", "$response")
+//            if (response.isSuccessful) {
+//                val toolsResponse = response.body()?.data?.getTools?.tools
+//                if (toolsResponse != null) {
+//                    _uiState.update { currentState: AppState ->
+//                        val newState = currentState.copy(
+//                            tools = toolsResponse
+//                        )
+//                        newState
+//                    }
+//                }
+//            } else {
+//                Log.d("error response", "${response.errorBody()}")
+//            }
+//        }
+//    }
+}

@@ -1,0 +1,142 @@
+package com.example.parrywareapp.navigation
+
+import android.annotation.SuppressLint
+import android.content.Context
+import android.os.Build
+import android.util.Log
+import androidx.annotation.RequiresApi
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import com.example.parrywareapp.ui.screens.*
+import com.example.parrywareapp.ui.viewModel.CustomViewModel
+import kotlinx.coroutines.launch
+
+@RequiresApi(Build.VERSION_CODES.O)
+@SuppressLint("UnusedMaterialScaffoldPaddingParameter", "UnrememberedMutableState")
+@Composable
+fun Navigation(
+    navController: NavHostController,
+    currentRoute: String?,
+    context: Context,
+    customViewModel: CustomViewModel
+) {
+
+    val scaffoldState = rememberScaffoldState()
+    val scope = rememberCoroutineScope()
+    val appState by customViewModel._stateFlow.collectAsState()
+
+
+    var appTitle by remember { mutableStateOf("Schedules") }
+
+    val items = listOf(
+        ParrywareTechnicianNavItems.Profile,
+        ParrywareTechnicianNavItems.History,
+        ParrywareTechnicianNavItems.Dashboard,
+        ParrywareTechnicianNavItems.Help,
+        ParrywareTechnicianNavItems.Notification
+    )
+    var navigationIcon = "Menu"
+
+    Scaffold(
+        scaffoldState = scaffoldState,
+        topBar = {
+            Log.d("CurrentRouteToSetAppTile", "$currentRoute")
+
+            if(currentRoute == "profile"){
+                appTitle = "Profile"
+            }
+            AppBar(
+                navController = navController,
+                navigationIcon = navigationIcon,
+                onNavigationIconClick = {
+                    scope.launch {
+                        scaffoldState.drawerState.open()
+                    }
+                },
+                appTitle
+            )
+        },
+        drawerGesturesEnabled = scaffoldState.drawerState.isOpen,
+        bottomBar = {
+            Log.d("current route","$currentRoute")
+            if(currentRoute == "profile"||currentRoute == "history"||currentRoute == "dashboard" ||currentRoute == "help"||currentRoute == "notification"){
+                BottomNavigation(backgroundColor = Color(android.graphics.Color.rgb(22, 36, 48)),
+                    modifier = Modifier.height(60.dp)
+                        .padding(top = 4.dp)
+                ) {
+                    val navBarItems: List<NavigationItem> = items
+
+                    navBarItems.forEach {
+                        BottomNavigationItem(selected = currentRoute == it.route,
+                            label = {
+                                Text(
+                                    text = it.label,
+                                    color = if (currentRoute == it.route) Color.White else Color.DarkGray,
+                                    maxLines = 1, // Set max lines to 1
+                                    overflow = TextOverflow.Ellipsis, // Add ellipsis for long texts
+                                    modifier = Modifier.padding(top = 4.dp)
+                                )
+                            },
+                            icon = {
+                                Icon(
+                                    imageVector = it.icons, contentDescription = null,
+                                    tint = if (currentRoute == it.route) Color.White else Color.DarkGray
+                                )
+                            },
+                            onClick = {
+                                navController.navigate(it.route) {
+                                    popUpTo(navController.graph.startDestinationId)
+                                    launchSingleTop = true
+                                }
+                                appTitle = it.label
+                            }
+                        )
+                    }
+                }
+            }else{
+                Column(Modifier.height(0.dp)) {
+
+                }
+            }
+        }) {
+        NavigationController(navController = navController, context, customViewModel)
+    }
+}
+
+@RequiresApi(Build.VERSION_CODES.O)
+@Composable
+fun NavigationController(
+    navController: NavHostController,
+    context: Context,
+    customViewModel: CustomViewModel
+) {
+
+    NavHost(navController = navController, startDestination = ParrywareTechnicianNavItems.Profile.route) {
+
+        composable(ParrywareTechnicianNavItems.Profile.route) {
+            Try(customViewModel, navController)
+        }
+        composable(ParrywareTechnicianNavItems.History.route) {
+            History(customViewModel, navController)
+        }
+        composable(ParrywareTechnicianNavItems.Dashboard.route) {
+            Dashboard(customViewModel, navController)
+        }
+        composable(ParrywareTechnicianNavItems.Help.route) {
+            Help(customViewModel, navController)
+        }
+        composable(ParrywareTechnicianNavItems.Notification.route) {
+            Notification(customViewModel, navController)
+        }
+    }
+}

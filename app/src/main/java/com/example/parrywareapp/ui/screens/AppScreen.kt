@@ -1,0 +1,28 @@
+package com.example.parrywareapp.ui.screens
+
+import android.content.Context
+import android.os.Build
+import android.util.Log
+import androidx.annotation.RequiresApi
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.example.parrywareapp.navigation.Navigation
+import com.example.parrywareapp.ui.viewModel.CustomViewModel
+
+
+@RequiresApi(Build.VERSION_CODES.O)
+@Composable
+fun  AppScreen(context: Context, customViewModel: CustomViewModel = viewModel()){
+    val navController = rememberNavController()
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = navBackStackEntry?.destination?.route
+    Log.d("CurrentRouteInAppScreen","$currentRoute")
+
+//    GetLocation(fusedLocationClient, customViewModel)
+    Navigation(navController, currentRoute, context, customViewModel)
+//    Login(customViewModel = customViewModel, navController = navController)
+}
+
