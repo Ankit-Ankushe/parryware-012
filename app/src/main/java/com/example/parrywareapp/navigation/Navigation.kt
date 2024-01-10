@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -54,6 +56,8 @@ fun Navigation(
 
             if(currentRoute == "profile"){
                 appTitle = "Profile"
+            }else if(currentRoute == "login"){
+                appTitle = "Login"
             }
             AppBar(
                 navController = navController,
@@ -66,7 +70,47 @@ fun Navigation(
                 appTitle
             )
         },
-        drawerGesturesEnabled = scaffoldState.drawerState.isOpen,
+        drawerGesturesEnabled = scaffoldState.drawerState.isClosed,
+        drawerContent = {
+            DrawerHeader()
+            DrawerBody(
+                items = listOf(
+                    DrawerItem(
+                        id = "dashboard",
+                        title = "Dashboard",
+                        icon = Icons.Default.Home,
+                        route = "dashboard"
+                    ),
+                    DrawerItem(
+                        id = "profile",
+                        title = "Profile",
+                        icon = Icons.Default.Person,
+                        route = "profile"
+                    ),
+                    DrawerItem(
+                        id = "history",
+                        title = "History",
+                        icon = Icons.Default.List,
+                        route = "history"
+                    ),
+                    DrawerItem(
+                        id = "logout",
+                        title = "Logout",
+                        icon = Icons.Default.Warning,
+                        route = "login"
+                    ),
+                ),
+                onItemClick = {
+                    navController.navigate(it.route) {
+                        popUpTo(navController.graph.startDestinationId)
+                        launchSingleTop = true
+                    }
+                    scope.launch {
+                        scaffoldState.drawerState.close()
+                    }
+                    appTitle = it.title
+                })
+        },
         bottomBar = {
             Log.d("current route","$currentRoute")
             if(currentRoute == "profile"||currentRoute == "history"||currentRoute == "dashboard" ||currentRoute == "help"||currentRoute == "notification"){
@@ -121,7 +165,7 @@ fun NavigationController(
     customViewModel: CustomViewModel
 ) {
 
-    NavHost(navController = navController, startDestination = ParrywareTechnicianNavItems.Profile.route) {
+    NavHost(navController = navController, startDestination = ParrywareTechnicianRouteItems.Login.route) {
 
         composable(ParrywareTechnicianNavItems.Profile.route) {
             Try(customViewModel, navController)
@@ -137,6 +181,9 @@ fun NavigationController(
         }
         composable(ParrywareTechnicianNavItems.Notification.route) {
             Notification(customViewModel, navController)
+        }
+        composable( ParrywareTechnicianRouteItems.Login.route) {
+            Login(customViewModel, navController)
         }
     }
 }

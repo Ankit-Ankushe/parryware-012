@@ -13,9 +13,7 @@ sealed class ParrywareTechnicianNavItems(val route: String, val label: String, v
     object Notification: NavigationItem("notification","Notification",Icons.Default.Notifications)
 
 }
-//sealed class ParrywareTechnicianRouteItems(val route: String, val label: String, val icons: ImageVector){
-//    object ActivityList : NavigationItem("activityList","Activity List",Icons.Default.DateRange)
-//    object EditActivity : NavigationItem("editActivity","Edit Activity",Icons.Default.DateRange)
-//    object ActivityDetails : NavigationItem("activityDetails","Activity Details",Icons.Default.DateRange)
-//    object ActivityLogs : NavigationItem("activityLogs","Activity Logs",Icons.Default.DateRange)
-//}
+sealed class ParrywareTechnicianRouteItems(val route: String, val label: String, val icons: ImageVector){
+    object Login : NavigationItem("login","Login",Icons.Default.DateRange)
+    object Otp : NavigationItem("otp","Otp",Icons.Default.DateRange)
+}

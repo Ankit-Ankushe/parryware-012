@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Divider
 import androidx.compose.material.Text
@@ -16,10 +17,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
+import com.example.parrywareapp.R
 import com.example.parrywareapp.ui.theme.Purple700
 import com.example.parrywareapp.ui.theme.Teal200
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
@@ -35,6 +38,14 @@ fun Try(customViewModel: CustomViewModel, navController: NavHostController) {
             ElevatedCard(modifier = Modifier.fillMaxWidth().padding(16.dp, 8.dp).background(color = Color(250, 242, 241), RoundedCornerShape(20.dp)), shape = RoundedCornerShape(20.dp), elevation = CardDefaults.elevatedCardElevation(5.dp)) {
                 Column(Modifier.background(Color.White)) {
                     Column(modifier = Modifier.fillMaxSize().background(Teal200).padding(8.dp)) {
+                        androidx.compose.material3.Icon(
+                            painter = painterResource(id = R.drawable.myprofile),
+                            contentDescription = "Icon",
+                            modifier = Modifier
+                                .size(50.dp)
+//                                .background(Color.White,CircleShape)
+                                .padding(5.dp),
+                        )
                         Row(modifier = Modifier.padding(3.dp).fillMaxWidth(0.8f)) {
                             Spacer(modifier = Modifier.width(20.dp))
                             Text(modifier = Modifier.fillMaxWidth(), text = productCategory.ProductCategoryName, fontSize = 24.sp, color = Purple700, fontWeight = FontWeight.Bold)
