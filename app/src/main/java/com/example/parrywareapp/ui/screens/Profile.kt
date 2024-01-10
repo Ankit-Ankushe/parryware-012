@@ -22,7 +22,7 @@ fun Profile(customViewModel: CustomViewModel, navController: NavHostController) 
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text(text = "Profile")
+            Text(text = "Profile1")
 
         }
     }

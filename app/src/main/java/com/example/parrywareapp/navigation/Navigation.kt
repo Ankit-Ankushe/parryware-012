@@ -70,7 +70,7 @@ fun Navigation(
                 appTitle
             )
         },
-        drawerGesturesEnabled = scaffoldState.drawerState.isClosed,
+        drawerGesturesEnabled = scaffoldState.drawerState.isOpen,
         drawerContent = {
             DrawerHeader()
             DrawerBody(
@@ -115,7 +115,8 @@ fun Navigation(
             Log.d("current route","$currentRoute")
             if(currentRoute == "profile"||currentRoute == "history"||currentRoute == "dashboard" ||currentRoute == "help"||currentRoute == "notification"){
                 BottomNavigation(backgroundColor = Color(android.graphics.Color.rgb(22, 36, 48)),
-                    modifier = Modifier.height(60.dp)
+                    modifier = Modifier
+                        .height(60.dp)
                         .padding(top = 4.dp)
                 ) {
                     val navBarItems: List<NavigationItem> = items
@@ -165,10 +166,10 @@ fun NavigationController(
     customViewModel: CustomViewModel
 ) {
 
-    NavHost(navController = navController, startDestination = ParrywareTechnicianRouteItems.Login.route) {
+    NavHost(navController = navController, startDestination = ParrywareTechnicianNavItems.Profile.route) {
 
         composable(ParrywareTechnicianNavItems.Profile.route) {
-            Try(customViewModel, navController)
+            Profile(customViewModel, navController)
         }
         composable(ParrywareTechnicianNavItems.History.route) {
             History(customViewModel, navController)
