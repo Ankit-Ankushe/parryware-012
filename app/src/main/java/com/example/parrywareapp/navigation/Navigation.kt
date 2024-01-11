@@ -54,9 +54,9 @@ fun Navigation(
         topBar = {
             Log.d("CurrentRouteToSetAppTile", "$currentRoute")
 
-            if(currentRoute == "profile"){
+            if (currentRoute == "profile") {
                 appTitle = "Profile"
-            }else if(currentRoute == "login"){
+            } else if (currentRoute == "login") {
                 appTitle = "Login"
             }
             AppBar(
@@ -112,9 +112,10 @@ fun Navigation(
                 })
         },
         bottomBar = {
-            Log.d("current route","$currentRoute")
-            if(currentRoute == "profile"||currentRoute == "history"||currentRoute == "dashboard" ||currentRoute == "help"||currentRoute == "notification"){
-                BottomNavigation(backgroundColor = Color(android.graphics.Color.rgb(22, 36, 48)),
+            Log.d("current route", "$currentRoute")
+            if (currentRoute == "profile" || currentRoute == "history" || currentRoute == "dashboard" || currentRoute == "help" || currentRoute == "notification") {
+                BottomNavigation(
+                    backgroundColor = Color(android.graphics.Color.rgb(22, 36, 48)),
                     modifier = Modifier
                         .height(60.dp)
                         .padding(top = 4.dp)
@@ -148,7 +149,7 @@ fun Navigation(
                         )
                     }
                 }
-            }else{
+            } else {
                 Column(Modifier.height(0.dp)) {
 
                 }
@@ -166,7 +167,10 @@ fun NavigationController(
     customViewModel: CustomViewModel
 ) {
 
-    NavHost(navController = navController, startDestination = ParrywareTechnicianNavItems.Profile.route) {
+    NavHost(
+        navController = navController,
+        startDestination = ParrywareTechnicianRouteItems.Login.route
+    ) {
 
         composable(ParrywareTechnicianNavItems.Profile.route) {
             Profile(customViewModel, navController)
@@ -183,8 +187,11 @@ fun NavigationController(
         composable(ParrywareTechnicianNavItems.Notification.route) {
             Notification(customViewModel, navController)
         }
-        composable( ParrywareTechnicianRouteItems.Login.route) {
+        composable(ParrywareTechnicianRouteItems.Login.route) {
             Login(customViewModel, navController)
+        }
+        composable(ParrywareTechnicianRouteItems.Otp.route) {
+            Otp(customViewModel, navController)
         }
     }
 }

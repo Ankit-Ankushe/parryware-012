@@ -34,11 +34,11 @@ fun AppBar(
     onNavigationIconClick: () -> Unit,
     appTitle: String,
 ) {
-    if(appTitle == "Login"){
+    if (appTitle == "Login") {
         return
     }
     TopAppBar(
-        backgroundColor = Color(rgb(66,66,66)),
+        backgroundColor = Color(rgb(66, 66, 66)),
         contentColor = Color.White,
         navigationIcon = {
             if (navigationIcon == "BackArrow") {
@@ -62,6 +62,7 @@ fun AppBar(
         },
     )
 }
+
 @Composable
 fun DrawerHeader() {
     Box(
@@ -86,18 +87,23 @@ fun DrawerHeader() {
                         .padding(5.dp),
                 )
             }
-           Column(
-               modifier = Modifier
-                   .padding(10.dp)
-           ) {
-               Row() {
-                   Text(text = "Welcome", color = Color.White)
-               }
-               Row() {
+            Column(
+                modifier = Modifier
+                    .padding(10.dp)
+            ) {
+                Row() {
+                    Text(text = "Welcome", color = Color.White)
+                }
+                Row() {
 
-                   Text(text = "Test Plumber", color = Blue100, fontSize = 24.sp, fontWeight = FontWeight.Bold)
-               }
-           }
+                    Text(
+                        text = "Test Plumber",
+                        color = Blue100,
+                        fontSize = 24.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
         }
     }
 }
