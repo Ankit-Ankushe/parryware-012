@@ -18,6 +18,15 @@ class CustomViewModel : ViewModel() {
     private val retrofit = ApiInterfaceFactory.instance
     val gson = GsonBuilder().setPrettyPrinting().create()
 
+    fun setMobileNo(mobileNo: Int) {
+        _uiState.update { currentState: AppState ->
+            val newState = currentState.copy(
+                mobileNo = mobileNo
+            )
+            newState
+        }
+    }
+
     fun getProductCategories() {
         viewModelScope.launch {
             val response = retrofit.getProductCategories()
@@ -30,6 +39,35 @@ class CustomViewModel : ViewModel() {
                     _uiState.update { currentState: AppState ->
                         val newState = currentState.copy(
                             productCategories = productCategoriesResponse
+                        )
+                        newState
+                    }
+                }
+            } else {
+                Log.d("error response", "${response.errorBody()}")
+            }
+        }
+    }
+
+    fun validateMobileNo(mobileNo:Int){
+        viewModelScope.launch {
+            val response = retrofit.validateMobileNo(mobileNo)
+            val gson = GsonBuilder().setPrettyPrinting().create()
+            Log.d("response for Mobile number validation", "$response")
+
+            if (response.isSuccessful) {
+                val response = response.body()
+                if(response?.status == 200){
+                    _uiState.update { currentState: AppState ->
+                        val newState = currentState.copy(
+                            mobileNoValidation = true
+                        )
+                        newState
+                    }
+                }else{
+                    _uiState.update { currentState: AppState ->
+                        val newState = currentState.copy(
+                            mobileNoValidationMessage = "Mobile Number is not registered with Parryware"
                         )
                         newState
                     }

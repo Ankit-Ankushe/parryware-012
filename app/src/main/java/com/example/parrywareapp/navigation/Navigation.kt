@@ -58,6 +58,8 @@ fun Navigation(
                 appTitle = "Profile"
             } else if (currentRoute == "login") {
                 appTitle = "Login"
+            }else if (currentRoute == "dashboard") {
+                appTitle = "Dashboard"
             }
             AppBar(
                 navController = navController,
