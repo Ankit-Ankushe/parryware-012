@@ -38,8 +38,8 @@ fun Profile(customViewModel: CustomViewModel, navHostController: NavHostControll
                     painter = painterResource(id = com.example.parrywareapp.R.drawable.man),
                     contentDescription = null,
                     modifier = Modifier
-                        .padding(0.dp,0.dp,0.dp,45.dp)
                 )
+                Spacer(modifier = Modifier.height(45.dp))
                 ProfileContent("name","SAKHTIVEL.C (9841295021)")
                 ProfileContent("Contact Number","9841295021")
                 ProfileContent("Address","ANNAI INDRA GANDHI NAGAR")
@@ -62,8 +62,8 @@ private fun ProfileContent(label:String,value:String) {
                 text = label,
                 color = Color.Gray,
                 modifier = Modifier
-                    .padding(0.dp,0.dp,0.dp,8.dp)
             )
+            Spacer(modifier = Modifier.height(10.dp))
             Text(
                 text = value,
                 color = Color.DarkGray
@@ -71,22 +71,3 @@ private fun ProfileContent(label:String,value:String) {
         }
     }
 }
-
-
-
-//fun Profile(customViewModel: CustomViewModel, navController: NavHostController) {
-//    Column(
-//        modifier = Modifier.fillMaxSize(),
-//        verticalArrangement = Arrangement.Center,
-//        horizontalAlignment = Alignment.CenterHorizontally
-//    ) {
-//        Column(
-//            modifier = Modifier.fillMaxSize(),
-//            verticalArrangement = Arrangement.Center,
-//            horizontalAlignment = Alignment.CenterHorizontally
-//        ) {
-//
-//
-//        }
-//    }
-//}
