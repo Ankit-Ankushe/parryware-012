@@ -1,5 +1,7 @@
 package com.example.parrywareapp.ui.screens
 
+import android.content.Context
+import android.util.Log
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -24,13 +26,37 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.example.parrywareapp.R
+import com.example.parrywareapp.ui.components.ShowAlertDialog
 import com.example.parrywareapp.ui.theme.Blue100
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
 @Composable
-fun Otp(customViewModel: CustomViewModel, navController: NavHostController) {
+fun Otp(customViewModel: CustomViewModel, navController: NavHostController,context: Context) {
     val appState by customViewModel._stateFlow.collectAsState()
-    val (inputMobileNumber, setInputMobileNumber) = remember { mutableStateOf("") }
+    val (inputOtp, setInputOtp) = remember(appState.OTP) { mutableStateOf(appState.OTP) }
+    var showDialog by remember { mutableStateOf(false) }
+    var (alertMessage,setAlertMessage) = remember { mutableStateOf("") }
+
+    fun onConfirmClicked() {
+        if (inputOtp.length > 4) {
+            showDialog = true
+            setAlertMessage("Invalid OTP")
+            return
+        }
+        try {
+            customViewModel.validateOTP(appState.mobileNo,inputOtp){ isValid->
+                if (isValid) {
+                    navController.navigate("dashboard")
+                } else {
+                    showDialog = true
+                    setAlertMessage("Wrong OTP")
+                }
+            }
+        } catch (e: NumberFormatException) {
+            Log.e("Input Error", "Invalid integer format: $inputOtp")
+        }
+    }
+
     Image(
         painter = painterResource(id = R.drawable.login_bg),
         contentDescription = null,
@@ -74,8 +100,8 @@ fun Otp(customViewModel: CustomViewModel, navController: NavHostController) {
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 TextField(
-                    value = inputMobileNumber,
-                    onValueChange = { setInputMobileNumber(it) },
+                    value = inputOtp,
+                    onValueChange = { setInputOtp(it) },
                     modifier = Modifier
                         .fillMaxWidth(0.9f)
                         .clip(RoundedCornerShape(25.dp))
@@ -113,7 +139,7 @@ fun Otp(customViewModel: CustomViewModel, navController: NavHostController) {
                         .clip(RoundedCornerShape(50.dp))
                         .background(color = Blue100),
                     colors = ButtonDefaults.buttonColors(backgroundColor = Blue100),
-                    onClick = { navController.navigate("dashboard") },
+                    onClick = {onConfirmClicked() },
                 ) {
                     Text(text = "CONFIRM", color = Color.White, fontSize = 16.sp)
                 }
@@ -147,5 +173,8 @@ fun Otp(customViewModel: CustomViewModel, navController: NavHostController) {
 
         }
 
+    }
+    if (showDialog) {
+        ShowAlertDialog(alertMessage, context, onDismiss = { showDialog = false })
     }
 }

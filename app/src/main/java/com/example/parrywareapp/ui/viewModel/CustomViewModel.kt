@@ -18,7 +18,7 @@ class CustomViewModel : ViewModel() {
     private val retrofit = ApiInterfaceFactory.instance
     val gson = GsonBuilder().setPrettyPrinting().create()
 
-    fun setMobileNo(mobileNo: Int) {
+    fun setMobileNo(mobileNo: Long) {
         _uiState.update { currentState: AppState ->
             val newState = currentState.copy(
                 mobileNo = mobileNo
@@ -31,8 +31,6 @@ class CustomViewModel : ViewModel() {
         viewModelScope.launch {
             val response = retrofit.getProductCategories()
             val gson = GsonBuilder().setPrettyPrinting().create()
-            Log.d("response for product categories", "$response")
-
             if (response.isSuccessful) {
                 val productCategoriesResponse = response.body()?.ProductCategory
                 if (productCategoriesResponse != null) {
@@ -49,25 +47,49 @@ class CustomViewModel : ViewModel() {
         }
     }
 
-    fun validateMobileNo(mobileNo:Int){
+    fun validateMobileNo(mobileNo: Long, callback: (Boolean) -> Unit) {
         viewModelScope.launch {
             val response = retrofit.validateMobileNo(mobileNo)
             val gson = GsonBuilder().setPrettyPrinting().create()
-            Log.d("response for Mobile number validation", "$response")
 
             if (response.isSuccessful) {
                 val response = response.body()
-                if(response?.status == 200){
+                if (response?.status == 200) {
                     _uiState.update { currentState: AppState ->
                         val newState = currentState.copy(
                             mobileNoValidation = true
                         )
                         newState
                     }
-                }else{
+                    callback(true)
+                } else {
                     _uiState.update { currentState: AppState ->
                         val newState = currentState.copy(
                             mobileNoValidationMessage = "Mobile Number is not registered with Parryware"
+                        )
+                        newState
+                    }
+                    callback(false)
+                }
+            } else {
+                Log.d("error response", "${response.errorBody()}")
+                callback(false)
+            }
+        }
+    }
+
+    fun getOTP(mobileNo: Long){
+        viewModelScope.launch {
+            val response = retrofit.getOTP(mobileNo)
+            val gson = GsonBuilder().setPrettyPrinting().create()
+
+            if (response.isSuccessful) {
+                val otpResponse = response.body()?.ViewOTP?.get(0)?.OTP
+                Log.d("otp response",otpResponse.toString())
+                if (otpResponse != null) {
+                    _uiState.update { currentState: AppState ->
+                        val newState = currentState.copy(
+                            OTP = otpResponse
                         )
                         newState
                     }
@@ -78,27 +100,22 @@ class CustomViewModel : ViewModel() {
         }
     }
 
-//    fun getTools() {
-//        val request = ToolsFetchRequest("null")
-//
-//        viewModelScope.launch {
-//            val response = retrofit.getTools(request)
-//            val gson = GsonBuilder().setPrettyPrinting().create()
-//            Log.e("Api response error", gson.toJson(request))
-//            Log.d("response Update", "$response")
-//            if (response.isSuccessful) {
-//                val toolsResponse = response.body()?.data?.getTools?.tools
-//                if (toolsResponse != null) {
-//                    _uiState.update { currentState: AppState ->
-//                        val newState = currentState.copy(
-//                            tools = toolsResponse
-//                        )
-//                        newState
-//                    }
-//                }
-//            } else {
-//                Log.d("error response", "${response.errorBody()}")
-//            }
-//        }
-//    }
+    fun validateOTP(mobileNo: Long,otp:String ,callback: (Boolean) -> Unit){
+        viewModelScope.launch {
+            val response = retrofit.validateOTP(mobileNo,otp)
+            val gson = GsonBuilder().setPrettyPrinting().create()
+
+            if (response.isSuccessful) {
+                val response = response.body()
+                if (response?.status == 200 && response?.Validation?.get(0)?.Message == "Successfull" ) {
+                    callback(true)
+                } else {
+                    callback(false)
+                }
+            } else {
+                Log.d("error response", "${response.errorBody()}")
+                callback(false)
+            }
+        }
+    }
 }

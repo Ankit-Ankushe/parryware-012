@@ -171,7 +171,7 @@ fun NavigationController(
 
     NavHost(
         navController = navController,
-        startDestination = ParrywareTechnicianNavItems.Profile.route
+        startDestination = ParrywareTechnicianRouteItems.Login.route
     ) {
 
         composable(ParrywareTechnicianNavItems.Profile.route) {
@@ -189,11 +189,11 @@ fun NavigationController(
         composable(ParrywareTechnicianNavItems.Notification.route) {
             Notification(customViewModel, navController)
         }
-//        composable(ParrywareTechnicianRouteItems.Login.route) {
-//            Login(customViewModel, navController)
-//        }
-//        composable(ParrywareTechnicianRouteItems.Otp.route) {
-//            Otp(customViewModel, navController)
-//        }
+        composable(ParrywareTechnicianRouteItems.Login.route) {
+            Login(customViewModel, navController,context)
+        }
+        composable(ParrywareTechnicianRouteItems.Otp.route) {
+            Otp(customViewModel, navController,context)
+        }
     }
 }
