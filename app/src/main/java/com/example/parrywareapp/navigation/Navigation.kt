@@ -171,7 +171,7 @@ fun NavigationController(
 
     NavHost(
         navController = navController,
-        startDestination = ParrywareTechnicianRouteItems.Login.route
+        startDestination = ParrywareTechnicianNavItems.Profile.route
     ) {
 
         composable(ParrywareTechnicianNavItems.Profile.route) {
