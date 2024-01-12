@@ -46,13 +46,14 @@ fun Profile(customViewModel: CustomViewModel, navHostController: NavHostControll
                     contentDescription = null,
                     modifier = Modifier
                 )
-                Spacer(modifier = Modifier.height(45.dp))
-                ProfileContent("Name","SAKHTIVEL.C (9841295021)")
-                ProfileContent("Contact Number","9841295021")
-                ProfileContent("Address","ANNAI INDRA GANDHI NAGAR")
-                ProfileContent("City","36")
-                ProfileContent("Landmark","Temple")
-                ProfileContent("Alt. Mobile Number","9841295021")
+                Spacer(modifier = Modifier.height(35.dp))
+                ProfileContent("Name",appState.profileDetails.PlumberName)
+                ProfileContent("Contact Number",appState.profileDetails.ContactNumber)
+                ProfileContent("Address",appState.profileDetails.Address)
+                ProfileContent("City",appState.profileDetails.City)
+                ProfileContent("Pincode",appState.profileDetails.Pincode)
+                ProfileContent("Landmark","NA")
+                ProfileContent("Alt. Mobile Number","NA")
             }
         }
     }
@@ -70,7 +71,7 @@ private fun ProfileContent(label:String,value:String) {
                 color = Color.Gray,
                 modifier = Modifier
             )
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = value,
                 color = Color.DarkGray

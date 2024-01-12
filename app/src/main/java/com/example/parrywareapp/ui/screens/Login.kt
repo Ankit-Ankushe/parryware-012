@@ -1,5 +1,6 @@
 package com.example.parrywareapp.ui.screens
 
+import android.content.Context
 import android.graphics.Color.rgb
 import android.util.Log
 import androidx.compose.foundation.Image
@@ -24,28 +25,55 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.example.parrywareapp.R
+import com.example.parrywareapp.ui.components.ShowAlertDialog
 import com.example.parrywareapp.ui.theme.Blue100
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 
 
 @Composable
-fun Login(customViewModel: CustomViewModel, navController: NavHostController) {
+fun Login(customViewModel: CustomViewModel, navController: NavHostController, context: Context) {
     val appState by customViewModel._stateFlow.collectAsState()
     val (inputMobileNumber, setInputMobileNumber) = remember { mutableStateOf("") }
     val scope = rememberCoroutineScope()
+    var showDialog by remember { mutableStateOf(false) }
+    var (alertMessage,setAlertMessage) = remember() { mutableStateOf("") }
 
-    fun onLoginClicked(){
-        scope.launch{
-            customViewModel.setMobileNo(inputMobileNumber.toInt())
-            Log.d("number saved", appState.mobileNo.toString())
-//            customViewModel.validateMobileNo(inputMobileNumber.toInt())
-        }
-//        if(appState.mobileNoValidation){
-//            navController.navigate("otp")
-//        }
+    //    9841437062
+    fun isValidMobileNumber(mobileNumber: String): Boolean {
+        // Check for a 10-digit numeric mobile number
+        return mobileNumber.matches(Regex("\\d{10}"))
     }
+    fun onLoginClicked() {
+        if (!isValidMobileNumber(inputMobileNumber)) {
+            showDialog = true
+            setAlertMessage("Invalid Mobile Number")
+            return
+        }
+        try {
+            val mobileNumber = inputMobileNumber.toLong()
+            customViewModel.setMobileNo(mobileNumber)
+            customViewModel.validateMobileNo(mobileNumber){ isValid->
+                if (isValid) {
+                    customViewModel.getOTP(mobileNumber)
+                    navController.navigate("otp")
+                } else {
+                    showDialog = true
+                    setAlertMessage("Mobile Number is not registered with Parryware")
+                }
+            }
+        } catch (e: NumberFormatException) {
+            Log.e("Input Error", "Invalid integer format: $inputMobileNumber")
+        }
+        if(appState.mobileNoValidation){
+            navController.navigate("otp")
+        }
+    }
+
+
+
     Image(
         painter = painterResource(id = R.drawable.login_bg),
         contentDescription = null,
@@ -128,7 +156,7 @@ fun Login(customViewModel: CustomViewModel, navController: NavHostController) {
                         .clip(RoundedCornerShape(50.dp))
                         .background(color = Blue100),
                     colors = ButtonDefaults.buttonColors(backgroundColor = Blue100),
-                    onClick = { navController.navigate("otp") },
+                    onClick = { onLoginClicked() },
                 ) {
                     Text(text = "LOGIN", color = Color.White, fontSize = 16.sp)
                 }
@@ -149,6 +177,8 @@ fun Login(customViewModel: CustomViewModel, navController: NavHostController) {
         }
 
     }
+    if (showDialog) {
+        ShowAlertDialog(alertMessage, context, onDismiss = { showDialog = false })
+    }
 }
-
 
