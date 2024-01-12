@@ -14,12 +14,19 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Text
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 
 @Composable
 fun Profile(customViewModel: CustomViewModel, navHostController: NavHostController) {
+    val appState by customViewModel._stateFlow.collectAsState()
+    LaunchedEffect(Unit) {
+        customViewModel.getProfileDetails(appState.mobileNo)
+    }
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -40,7 +47,7 @@ fun Profile(customViewModel: CustomViewModel, navHostController: NavHostControll
                     modifier = Modifier
                 )
                 Spacer(modifier = Modifier.height(45.dp))
-                ProfileContent("name","SAKHTIVEL.C (9841295021)")
+                ProfileContent("Name","SAKHTIVEL.C (9841295021)")
                 ProfileContent("Contact Number","9841295021")
                 ProfileContent("Address","ANNAI INDRA GANDHI NAGAR")
                 ProfileContent("City","36")
