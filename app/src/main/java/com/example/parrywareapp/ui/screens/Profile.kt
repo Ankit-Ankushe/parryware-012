@@ -61,12 +61,12 @@ private fun ProfileDetailsCard(profileDetails: Plumber) {
             modifier = Modifier
                 .fillMaxWidth()
         ) {
-            ProfileHeader(profileDetails.PlumberName,profileDetails.ContactNumber)
+            ProfileHeader(profileDetails.PlumberName)
             Spacer(modifier = Modifier.height(18.dp))
-            ProfileContent("Contact Number", "9841437062")
-            ProfileContent("Address","Patna")
-            ProfileContent("City","Patna")
-            ProfileContent("Pincode", "Patna")
+            ProfileContent("Contact Number", profileDetails.ContactNumber)
+            ProfileContent("Address",profileDetails.Address)
+            ProfileContent("City",profileDetails.City)
+            ProfileContent("Pincode", profileDetails.Pincode)
             ProfileContent("Landmark", "NA")
             ProfileContent("Alt. Mobile Number", "NA")
         }
@@ -74,7 +74,7 @@ private fun ProfileDetailsCard(profileDetails: Plumber) {
 }
 
 @Composable
-private fun ProfileHeader (name:String,contactNo:String) {
+private fun ProfileHeader (name:String) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
@@ -102,7 +102,7 @@ private fun ProfileHeader (name:String,contactNo:String) {
                     .fillMaxWidth()
             ) {
                 Text(
-                    text = "Rishi Ranjan",
+                    text = name,
                     fontWeight = FontWeight.Bold,
                     fontSize = 25.sp,
                     textAlign = TextAlign.Center,
