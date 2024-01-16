@@ -26,6 +26,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.example.parrywareapp.ui.screens.*
 import com.example.parrywareapp.ui.theme.Blue100
+import com.example.parrywareapp.ui.theme.Blue300
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 import kotlinx.coroutines.launch
 
@@ -135,7 +136,7 @@ fun Navigation(
                             label = {
                                 Text(
                                     text = it.label,
-                                    color = if (currentRoute == it.route) Color.White else Color.DarkGray,
+                                    color = if (currentRoute == it.route) Color.White else Color(rgb(139,146,152)),
                                     maxLines = 1, // Set max lines to 1
                                     overflow = TextOverflow.Ellipsis, // Add ellipsis for long texts
                                     modifier = Modifier.padding(top = 10.dp)
@@ -151,7 +152,7 @@ fun Navigation(
                                         )
                                         .padding(4.dp)
                                     ,
-                                    tint = if (currentRoute == it.route) Color.White else Color.DarkGray
+                                    tint = if (currentRoute == it.route) Color.White else Color(rgb(139,146,152))
                                 )
                             },
                             onClick = {

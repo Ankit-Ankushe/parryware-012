@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
+import com.example.parrywareapp.ui.components.TabbedScreen
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
 @Composable
@@ -22,8 +23,7 @@ fun Dashboard(customViewModel: CustomViewModel, navController: NavHostController
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text(text = "Dashboard")
-
+            TabbedScreen()
         }
     }
 }

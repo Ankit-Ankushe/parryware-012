@@ -1,0 +1,88 @@
+package com.example.parrywareapp.ui.components
+
+import android.graphics.Color.rgb
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.*
+import androidx.compose.material.TabRowDefaults.tabIndicatorOffset
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.parrywareapp.R
+
+
+
+@Composable
+fun TabbedScreen() {
+    var selectedTabIndex by remember { mutableStateOf(0) }
+
+    val tabs = tabRowItems
+
+    Box(
+        modifier = Modifier.fillMaxSize()
+    ) {
+        Image(
+            painter = painterResource(id = R.drawable.header_tab_bg),
+            contentDescription = null,
+            modifier = Modifier.fillMaxWidth()
+                .height(70.dp),
+            contentScale = ContentScale.Crop
+        )
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+        ) {
+            // Tabs
+            TabRow(selectedTabIndex = selectedTabIndex,
+                contentColor = Color.White,
+                backgroundColor = Color.Transparent,
+                indicator = { tabPositions ->
+                    TabRowDefaults.Indicator(
+                        Modifier.tabIndicatorOffset(tabPositions[selectedTabIndex])
+                    )
+                }) {
+                tabs.forEachIndexed { index, (title, icon) ->
+                    Tab(text = {
+                        Row(
+                            modifier = Modifier,
+                        ) {
+                            Text(
+                                title,
+                                color = if (selectedTabIndex == index) Color.Black else Color.White
+                            )
+                            Spacer(modifier = Modifier.width(10.dp))
+                            Badge(
+//                                modifier = Modifier.width(20.dp),
+                                backgroundColor = Color(rgb(186,27,27))
+                            ) {
+                                Text(text = if (index == 0) "12" else "2", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                            }
+                        }
+                    }, selected = selectedTabIndex == index, onClick = {
+                        selectedTabIndex = index
+                    }, modifier = Modifier
+                        .padding(0.dp, 22.dp, 0.dp, 0.dp)
+                        .background(
+                            if (selectedTabIndex == index) Color.White else Color.Transparent,
+                            RoundedCornerShape(20.dp, 20.dp, 0.dp, 0.dp)
+                        )
+                    )
+                }
+
+            }
+
+            // Content based on selected tab
+            when (selectedTabIndex) {
+                0 -> AllocatedCalls()
+                1 -> RevisitCalls()
+            }
+        }
+    }
+}
