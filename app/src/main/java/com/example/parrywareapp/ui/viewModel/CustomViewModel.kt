@@ -118,4 +118,25 @@ class CustomViewModel : ViewModel() {
             }
         }
     }
+
+    fun getProfileDetails(mobileNo: Long){
+        viewModelScope.launch {
+            val response = retrofit.getProfileDetails(mobileNo)
+            val gson = GsonBuilder().setPrettyPrinting().create()
+
+            if (response.isSuccessful) {
+                val response = response.body()
+                if (response?.status == 200) {
+                    _uiState.update { currentState: AppState ->
+                        val newState = currentState.copy(
+                            profileDetails = response.Plumber[0]
+                        )
+                        newState
+                    }
+                }
+            } else {
+                Log.d("error response", "${response.errorBody()}")
+            }
+        }
+    }
 }

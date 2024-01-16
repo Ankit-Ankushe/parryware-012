@@ -1,5 +1,6 @@
 package com.example.parrywareapp.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -11,82 +12,135 @@ import com.example.parrywareapp.ui.viewModel.CustomViewModel
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Text
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.parrywareapp.R
+import com.example.parrywareapp.models.Plumber
 
 @Composable
 fun Profile(customViewModel: CustomViewModel, navHostController: NavHostController) {
+    val appState by customViewModel._stateFlow.collectAsState()
+
+    LaunchedEffect(Unit) {
+        customViewModel.getProfileDetails(appState.mobileNo)
+    }
+
+//    Box(
+//        modifier = Modifier
+//            .fillMaxSize()
+//            .background(color = Color.Gray)
+//            .padding(16.dp)
+//    ) {
+        ProfileDetailsCard(appState.profileDetails)
+//    }
+}
+
+@Composable
+private fun ProfileDetailsCard(profileDetails: Plumber) {
     Box(
         modifier = Modifier
-            .fillMaxSize()
-            .background(color = Color.Gray)
-            .padding(12.dp)
+            .fillMaxHeight(0.91f)
+            .fillMaxWidth(1f)
+            .background(color = Color.White)
+            .padding(14.dp)
     ) {
-        Box(
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
-                .fillMaxHeight(0.91f)
-                .fillMaxWidth(1f)
-                .background(color = Color.White)
-                .padding(15.dp)
+                .fillMaxWidth()
         ) {
-            Column() {
+            ProfileHeader(profileDetails.PlumberName,profileDetails.ContactNumber)
+            Spacer(modifier = Modifier.height(18.dp))
+            ProfileContent("Contact Number", "9841437062")
+            ProfileContent("Address","Patna")
+            ProfileContent("City","Patna")
+            ProfileContent("Pincode", "Patna")
+            ProfileContent("Landmark", "NA")
+            ProfileContent("Alt. Mobile Number", "NA")
+        }
+    }
+}
+
+@Composable
+private fun ProfileHeader (name:String,contactNo:String) {
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(120.dp)
+    ){
+        Column() {
+            Row(
+                horizontalArrangement = Arrangement.Center,
+                modifier = Modifier
+                    .fillMaxWidth()
+            ) {
                 Image(
-                    painter = painterResource(id = com.example.parrywareapp.R.drawable.man),
+                    painter = painterResource(id = R.drawable.man),
                     contentDescription = null,
                     modifier = Modifier
-                        .padding(0.dp,0.dp,0.dp,45.dp)
+                        .size(70.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.primary)
                 )
-                ProfileContent("name","SAKHTIVEL.C (9841295021)")
-                ProfileContent("Contact Number","9841295021")
-                ProfileContent("Address","ANNAI INDRA GANDHI NAGAR")
-                ProfileContent("City","36")
-                ProfileContent("Landmark","Temple")
-                ProfileContent("Alt. Mobile Number","9841295021")
+            }
+            Row(
+                horizontalArrangement = Arrangement.Center,
+                modifier = Modifier
+                    .fillMaxWidth()
+            ) {
+                Text(
+                    text = "Rishi Ranjan",
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 25.sp,
+                    textAlign = TextAlign.Center,
+                    style = MaterialTheme.typography.headlineLarge,
+                )
             }
         }
     }
 }
 
 @Composable
-private fun ProfileContent(label:String,value:String) {
-    Card(
+private fun ProfileContent(label: String, value: String) {
+    ElevatedCard(
+        elevation = CardDefaults.elevatedCardElevation(10.dp),
         colors = CardDefaults.cardColors(Color.White),
-        modifier = Modifier.padding(0.dp,0.dp,0.dp,20.dp)
-    ) {
-        Column() {
+        shape = RoundedCornerShape(10.dp),
+        modifier = Modifier
+            .height(75.dp)
+            .padding(0.dp, 0.dp, 0.dp, 5.dp),
+
+        ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(12.dp)
+        ) {
             Text(
                 text = label,
                 color = Color.Gray,
-                modifier = Modifier
-                    .padding(0.dp,0.dp,0.dp,8.dp)
+                fontWeight = FontWeight.Bold,
+                fontSize = 14.sp
             )
+            Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = value,
-                color = Color.DarkGray
+                color = Color.DarkGray,
+                fontSize = 16.sp
             )
         }
     }
 }
-
-
-
-//fun Profile(customViewModel: CustomViewModel, navController: NavHostController) {
-//    Column(
-//        modifier = Modifier.fillMaxSize(),
-//        verticalArrangement = Arrangement.Center,
-//        horizontalAlignment = Alignment.CenterHorizontally
-//    ) {
-//        Column(
-//            modifier = Modifier.fillMaxSize(),
-//            verticalArrangement = Arrangement.Center,
-//            horizontalAlignment = Alignment.CenterHorizontally
-//        ) {
-//
-//
-//        }
-//    }
-//}

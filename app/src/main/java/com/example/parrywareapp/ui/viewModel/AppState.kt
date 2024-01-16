@@ -1,5 +1,6 @@
 package com.example.parrywareapp.ui.viewModel
 
+import com.example.parrywareapp.models.Plumber
 import com.example.parrywareapp.models.ProductCategory
 import java.math.BigInteger
 
@@ -9,5 +10,6 @@ data class AppState(
     val mobileNoValidation: Boolean = false,
     val mobileNoValidationMessage: String = "",
     val OTP : String = "",
-    val otpValidationMessage:String= ""
+    val otpValidationMessage:String= "",
+    val profileDetails:Plumber = Plumber()
 )

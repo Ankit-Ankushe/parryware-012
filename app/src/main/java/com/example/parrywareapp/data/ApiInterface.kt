@@ -28,6 +28,9 @@ public interface ApiInterface{
         @Path("mobileNo") mobileNo: Long,
         @Path("otp") otp: String
     ):Response<ValidateOTPApiResponse>
+
+    @GET("/api/MyProfile/GetProfile/{mobileNo}")
+    suspend fun getProfileDetails(@Path("mobileNo") mobileNo: Long) : Response<ValidateMobileNumberApiResponse>
 }
 
 object ApiInterfaceFactory {
