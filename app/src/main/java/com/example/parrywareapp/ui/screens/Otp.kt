@@ -49,7 +49,7 @@ fun Otp(customViewModel: CustomViewModel, navController: NavHostController,conte
                     navController.navigate("dashboard")
                 } else {
                     showDialog = true
-                    setAlertMessage("Wrong OTP")
+                    setAlertMessage("Invalid OTP")
                 }
             }
         } catch (e: NumberFormatException) {
