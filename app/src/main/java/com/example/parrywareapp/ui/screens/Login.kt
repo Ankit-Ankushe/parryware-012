@@ -67,9 +67,6 @@ fun Login(customViewModel: CustomViewModel, navController: NavHostController, co
         } catch (e: NumberFormatException) {
             Log.e("Input Error", "Invalid integer format: $inputMobileNumber")
         }
-        if(appState.mobileNoValidation){
-            navController.navigate("otp")
-        }
     }
 
 
