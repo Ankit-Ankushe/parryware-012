@@ -1,9 +1,9 @@
 package com.example.parrywareapp.ui.screens
 
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.*
 import androidx.compose.runtime.Composable
@@ -12,12 +12,14 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowForward
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -25,11 +27,10 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 import com.example.parrywareapp.R
+import androidx.compose.foundation.lazy.items
 
 data class Complaint(
     val complaintNo: String,
@@ -39,18 +40,23 @@ data class Complaint(
     val cccName: String,
     val status: String,
     val complaintDate: String,
-    val completedDate: String?
+    val completedDate: String
 )
 
 @Composable
 fun History(customViewModel: CustomViewModel, navController: NavHostController) {
 
     val complaints = listOf(
-        Complaint("C001", "John Doe", "123-456-7890", "Area A", "Alice", "Open", "2024-01-16", null),
-        Complaint("C002", "Jane Smith", "987-654-3210", "Area B", "Bob", "Closed", "2024-01-17", "2024-01-20"),
+        Complaint("C001", "John Doe", "123-456-7890", "Area A", "Alice", "Open - Through App", "14/01/2024", "15/01/2024"),
+        Complaint("C002", "Jane Smith", "987-654-3210", "Area B", "Bob", "Closed - Through App", "18/01/2024", "19/01/2024"),
+        Complaint("C002", "Jane Smith", "987-654-3210", "Area B", "Bob", "Closed - Through App", "18/01/2024", "19/01/2024"),
+        Complaint("C002", "Jane Smith", "987-654-3210", "Area B", "Bob", "Closed - Through App", "18/01/2024", "19/01/2024"),
+        Complaint("C002", "Jane Smith", "987-654-3210", "Area B", "Bob", "Closed - Through App", "18/01/2024", "19/01/2024"),
     )
 
-    Column() {
+    Column(
+        modifier = Modifier.fillMaxHeight(0.89f)
+    ) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -84,7 +90,15 @@ fun History(customViewModel: CustomViewModel, navController: NavHostController) 
             Spacer(modifier = Modifier.height(8.dp))
             SearchBar()
             Spacer(modifier = Modifier.height(8.dp))
-            ComplaintCard()
+            LazyColumn(
+//                modifier = Modifier.verticalScroll(rememberScrollState())
+            ){
+                items(
+                    complaints
+                ){
+                    ComplaintCard(it)
+                }
+            }
         }
     }
 }
@@ -126,22 +140,46 @@ fun SearchBar() {
 }
 
 @Composable
-private fun ComplaintCard() {
+private fun ComplaintCard(complaint: Complaint) {
+    var buttonClicked = remember { mutableStateOf(false) }
+
     ElevatedCard(
         elevation = CardDefaults.elevatedCardElevation(7.dp),
         colors = CardDefaults.cardColors(Color.White),
         shape = RoundedCornerShape(5.dp),
         modifier = Modifier
             .fillMaxWidth()
+            .height(266.dp)
             .padding(12.dp)
     ) {
-        Column(
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            CardContent("Complaint No","CCJAI/090124/01","Customer Name","Jaya Kumaran")
-            CardContent("Phone No","9841437062","Area","Rajapalyam")
-            CardContent("CCC Name (Assignee)","Test CCC","Status","Closed - Through App")
-            CardContent("Complaint Date","09/01/2024","Completed Date","10/01/2024")
+        Box() {
+            Column(
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                CardContent("Complaint No",complaint.complaintNo,"Customer Name",complaint.customerName)
+                CardContent("Phone No",complaint.phoneNumber,"Area",complaint.area)
+                CardContent("CCC Name (Assignee)",complaint.cccName,"Status",complaint.status)
+                CardContent("Complaint Date",complaint.complaintDate,"Completed Date",complaint.completedDate)
+            }
+            Box(
+                modifier = Modifier
+                    .fillMaxHeight()
+                    .fillMaxWidth(),
+                contentAlignment = Alignment.CenterEnd
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(36.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colors.primary)
+                        .clickable(onClick = {}),
+                    contentAlignment = Alignment.Center
+                ) {
+                    IconButton(onClick = {}) {
+                        Icon(imageVector = Icons.Default.ArrowForward, contentDescription = null)
+                    }
+                }
+            }
         }
     }
 
