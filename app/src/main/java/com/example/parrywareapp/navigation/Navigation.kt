@@ -2,16 +2,22 @@ package com.example.parrywareapp.navigation
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.graphics.Color.rgb
 import android.os.Build
 import android.util.Log
 import androidx.annotation.RequiresApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
@@ -20,6 +26,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.example.parrywareapp.ui.screens.*
+import com.example.parrywareapp.ui.theme.Blue100
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 import kotlinx.coroutines.launch
 
@@ -32,13 +39,22 @@ fun Navigation(
     context: Context,
     customViewModel: CustomViewModel
 ) {
+    DisposableEffect(currentRoute) {
+        if (currentRoute == "login") {
+            navController.navigate(ParrywareTechnicianRouteItems.Login.route) {
+                popUpTo(navController.graph.startDestinationId)
+                launchSingleTop = true
+            }
+        }
+        onDispose { }
+    }
 
     val scaffoldState = rememberScaffoldState()
     val scope = rememberCoroutineScope()
     val appState by customViewModel._stateFlow.collectAsState()
 
 
-    var appTitle by remember { mutableStateOf("Schedules") }
+    var appTitle by remember { mutableStateOf("") }
 
     val items = listOf(
         ParrywareTechnicianNavItems.Profile,
@@ -117,28 +133,35 @@ fun Navigation(
             Log.d("current route", "$currentRoute")
             if (currentRoute == "profile" || currentRoute == "history" || currentRoute == "dashboard" || currentRoute == "help" || currentRoute == "notification") {
                 BottomNavigation(
-                    backgroundColor = Color(android.graphics.Color.rgb(22, 36, 48)),
+                    backgroundColor = Color(rgb(22, 36, 48)),
                     modifier = Modifier
-                        .height(60.dp)
+                        .height(70.dp)
                         .padding(top = 4.dp)
                 ) {
                     val navBarItems: List<NavigationItem> = items
 
                     navBarItems.forEach {
                         BottomNavigationItem(selected = currentRoute == it.route,
+                            modifier = Modifier.background(if(currentRoute == it.route) Color(rgb(33,53,71)) else Color.Transparent),
                             label = {
-                                Text(
-                                    text = it.label,
-                                    color = if (currentRoute == it.route) Color.White else Color.DarkGray,
-                                    maxLines = 1, // Set max lines to 1
-                                    overflow = TextOverflow.Ellipsis, // Add ellipsis for long texts
-                                    modifier = Modifier.padding(top = 4.dp)
-                                )
+                                    Text(
+                                        text = it.label,
+                                        color = if (currentRoute == it.route) Color.White else Color(rgb(139,146,152)),
+                                        maxLines = 1, // Set max lines to 1
+                                        overflow = TextOverflow.Ellipsis, // Add ellipsis for long texts
+                                        modifier = Modifier.padding(top = 10.dp)
+                                    )
                             },
                             icon = {
                                 Icon(
                                     imageVector = it.icons, contentDescription = null,
-                                    tint = if (currentRoute == it.route) Color.White else Color.DarkGray
+                                    tint = if (currentRoute == it.route) Color.White else Color(rgb(139,146,152)),
+                                    modifier = Modifier
+                                        .padding(bottom = 5.dp)
+                                        .background(if (currentRoute == it.route) Blue100 else Color.Transparent,
+                                            RoundedCornerShape(10.dp)
+                                        )
+                                        .padding(4.dp)
                                 )
                             },
                             onClick = {

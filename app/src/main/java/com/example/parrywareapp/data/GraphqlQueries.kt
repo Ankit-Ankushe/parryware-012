@@ -10,7 +10,3 @@ object GraphqlQueries {
 class ToolsFetchRequest(val variables: String){
     val query : String = GraphqlQueries.fetchToolsQuery
 }
-
-class productCategoriesFetchRequest(){
-
-}

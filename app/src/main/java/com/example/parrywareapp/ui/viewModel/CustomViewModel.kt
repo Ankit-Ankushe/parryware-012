@@ -4,6 +4,7 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.parrywareapp.data.ApiInterfaceFactory
+import com.example.parrywareapp.data.GetAllocatedAndRevisitCallsRequest
 import com.google.gson.GsonBuilder
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -130,6 +131,42 @@ class CustomViewModel : ViewModel() {
                     _uiState.update { currentState: AppState ->
                         val newState = currentState.copy(
                             profileDetails = response.Plumber[0]
+                        )
+                        newState
+                    }
+                }
+            } else {
+                Log.d("error response", "${response.errorBody()}")
+            }
+        }
+    }
+    fun getAllocatedAndRevisitCalls(plumberId : Int){
+
+        _uiState.update { currentState: AppState ->
+            val newState = currentState.copy(
+                showLoader = true
+            )
+            newState
+        }
+
+        viewModelScope.launch {
+            val request = GetAllocatedAndRevisitCallsRequest(
+                plumberID = plumberId,
+                status = "",
+                fromDate = "",
+                toDate = ""
+            )
+            val response = retrofit.getAllocatedAndRevisitCalls(request)
+            val gson = GsonBuilder().setPrettyPrinting().create()
+
+            if (response.isSuccessful) {
+                val response = response.body()
+                if (response?.Status == 200) {
+                    _uiState.update { currentState: AppState ->
+                        val newState = currentState.copy(
+                            allocatedCalls = response.Calls[0].RecentCalls,
+                            revisitCalls = response.Calls[0].OpenCalls,
+                            showLoader = false
                         )
                         newState
                     }
