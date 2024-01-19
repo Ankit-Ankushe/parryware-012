@@ -23,6 +23,5 @@ fun  AppScreen(context: Context, customViewModel: CustomViewModel = viewModel())
 
 //    GetLocation(fusedLocationClient, customViewModel)
     Navigation(navController, currentRoute, context, customViewModel)
-//    Login(customViewModel = customViewModel, navController = navController)
 }
 

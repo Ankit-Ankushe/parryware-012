@@ -37,6 +37,9 @@ fun AppBar(
     if (appTitle == "Login") {
         return
     }
+    if(appTitle == ""){
+        return
+    }
     TopAppBar(
         backgroundColor = Color(rgb(66, 66, 66)),
         contentColor = Color.White,

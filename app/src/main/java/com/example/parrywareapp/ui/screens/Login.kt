@@ -3,6 +3,7 @@ package com.example.parrywareapp.ui.screens
 import android.content.Context
 import android.graphics.Color.rgb
 import android.util.Log
+import android.widget.Spinner
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -17,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.node.modifierElementOf
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -28,9 +30,6 @@ import com.example.parrywareapp.R
 import com.example.parrywareapp.ui.components.ShowAlertDialog
 import com.example.parrywareapp.ui.theme.Blue100
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.launch
 
 
 @Composable
@@ -68,8 +67,6 @@ fun Login(customViewModel: CustomViewModel, navController: NavHostController, co
             Log.e("Input Error", "Invalid integer format: $inputMobileNumber")
         }
     }
-
-
 
     Image(
         painter = painterResource(id = R.drawable.login_bg),

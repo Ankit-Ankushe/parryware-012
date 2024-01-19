@@ -39,13 +39,22 @@ fun Navigation(
     context: Context,
     customViewModel: CustomViewModel
 ) {
+    DisposableEffect(currentRoute) {
+        if (currentRoute == "login") {
+            navController.navigate(ParrywareTechnicianRouteItems.Login.route) {
+                popUpTo(navController.graph.startDestinationId)
+                launchSingleTop = true
+            }
+        }
+        onDispose { }
+    }
 
     val scaffoldState = rememberScaffoldState()
     val scope = rememberCoroutineScope()
     val appState by customViewModel._stateFlow.collectAsState()
 
 
-    var appTitle by remember { mutableStateOf("Schedules") }
+    var appTitle by remember { mutableStateOf("") }
 
     val items = listOf(
         ParrywareTechnicianNavItems.Profile,

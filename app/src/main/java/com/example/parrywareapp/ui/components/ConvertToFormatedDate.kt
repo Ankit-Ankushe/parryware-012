@@ -1,0 +1,14 @@
+package com.example.parrywareapp.ui.components
+
+import android.annotation.SuppressLint
+import java.text.SimpleDateFormat
+import java.util.*
+
+@SuppressLint("SimpleDateFormat")
+fun convertToFormattedDate(originalDate: String): String {
+    val inputFormat = SimpleDateFormat("M/d/yyyy hh:mm:ss a")
+    val outputFormat = SimpleDateFormat("M/d/yyyy")
+
+    val date: Date = inputFormat.parse(originalDate) as Date
+    return outputFormat.format(date)
+}

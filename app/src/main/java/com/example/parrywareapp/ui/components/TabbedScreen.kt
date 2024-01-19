@@ -15,12 +15,24 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavHostController
 import com.example.parrywareapp.R
-
+import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
 
 @Composable
-fun TabbedScreen() {
+fun TabbedScreen(customViewModel: CustomViewModel, navController: NavHostController) {
+    val appState by customViewModel._stateFlow.collectAsState()
+    val tabRowItems = listOf(
+        TabRowItem(
+            title = "ALLOCATED CALLS",
+            screen = { AllocatedCalls(customViewModel, navController) }
+        ) ,
+        TabRowItem(
+            title = "REVISIT CALLS",
+            screen = { RevisitCalls(customViewModel,navController) }
+        )
+    )
     var selectedTabIndex by remember { mutableStateOf(0) }
 
     val tabs = tabRowItems
@@ -62,7 +74,7 @@ fun TabbedScreen() {
 //                                modifier = Modifier.width(20.dp),
                                 backgroundColor = Color(rgb(186,27,27))
                             ) {
-                                Text(text = if (index == 0) "12" else "2", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                                Text(text = if (index == 0) appState.allocatedCalls.size.toString() else appState.revisitCalls.size.toString(), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.White)
                             }
                         }
                     }, selected = selectedTabIndex == index, onClick = {
@@ -80,8 +92,8 @@ fun TabbedScreen() {
 
             // Content based on selected tab
             when (selectedTabIndex) {
-                0 -> AllocatedCalls()
-                1 -> RevisitCalls()
+                0 -> AllocatedCalls(customViewModel,navController)
+                1 -> RevisitCalls(customViewModel,navController)
             }
         }
     }
