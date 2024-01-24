@@ -36,15 +36,7 @@ fun Profile(customViewModel: CustomViewModel, navHostController: NavHostControll
     LaunchedEffect(Unit) {
         customViewModel.getProfileDetails(appState.mobileNo)
     }
-
-//    Box(
-//        modifier = Modifier
-//            .fillMaxSize()
-//            .background(color = Color.Gray)
-//            .padding(16.dp)
-//    ) {
-        ProfileDetailsCard(appState.profileDetails)
-//    }
+    ProfileDetailsCard(appState.profileDetails)
 }
 
 @Composable

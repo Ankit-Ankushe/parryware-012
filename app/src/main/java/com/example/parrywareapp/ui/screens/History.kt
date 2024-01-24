@@ -3,7 +3,6 @@ package com.example.parrywareapp.ui.screens
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.*
 import androidx.compose.runtime.Composable
@@ -12,14 +11,12 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowForward
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -31,8 +28,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
 import com.example.parrywareapp.R
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.rounded.ArrowCircleRight
+import com.example.parrywareapp.ui.components.TabbedScreen
+import com.example.parrywareapp.ui.components.TabbedScreenHistory
+import com.example.parrywareapp.ui.theme.Blue100
 
 data class Complaint(
+    val id:Int,
     val complaintNo: String,
     val customerName: String,
     val phoneNumber: String,
@@ -47,60 +49,79 @@ data class Complaint(
 fun History(customViewModel: CustomViewModel, navController: NavHostController) {
 
     val complaints = listOf(
-        Complaint("C001", "John Doe", "123-456-7890", "Area A", "Alice", "Open - Through App", "14/01/2024", "15/01/2024"),
-        Complaint("C002", "Jane Smith", "987-654-3210", "Area B", "Bob", "Closed - Through App", "18/01/2024", "19/01/2024"),
-        Complaint("C002", "Jane Smith", "987-654-3210", "Area B", "Bob", "Closed - Through App", "18/01/2024", "19/01/2024"),
-        Complaint("C002", "Jane Smith", "987-654-3210", "Area B", "Bob", "Closed - Through App", "18/01/2024", "19/01/2024"),
-        Complaint("C002", "Jane Smith", "987-654-3210", "Area B", "Bob", "Closed - Through App", "18/01/2024", "19/01/2024"),
+        Complaint(1,"C001", "John Doe", "123-456-7890", "Area A", "Alice", "Open - Through App", "14/01/2024", "15/01/2024"),
+        Complaint(2,"C002", "Jane Smith", "987-654-3210", "Area B", "Bob", "Closed - Through App", "18/01/2024", "19/01/2024"),
+        Complaint(3,"C002", "Jane Smith", "987-654-3210", "Area B", "Bob", "Closed - Through App", "18/01/2024", "19/01/2024"),
+        Complaint(4,"C002", "Jane Smith", "987-654-3210", "Area B", "Bob", "Closed - Through App", "18/01/2024", "19/01/2024"),
+        Complaint(5,"C002", "Jane Smith", "987-654-3210", "Area B", "Bob", "Closed - Through App", "18/01/2024", "19/01/2024"),
     )
 
     Column(
-        modifier = Modifier.fillMaxHeight(0.89f)
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.White),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-        ) {
-            Image(
-                painter = painterResource(id = R.drawable.header_bg),
-                contentDescription = null,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(35.dp),
-                contentScale = ContentScale.Crop
-            )
-            Text(
-                text = "Number of Calls: 128",
-                color = Color.White,
-                textAlign = TextAlign.Center,
-                style = TextStyle(
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 17.sp
-                ),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(0.dp, 5.dp, 0.dp, 5.dp)
-            )
-        }
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(8.dp)
+            modifier = Modifier.fillMaxSize(),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Spacer(modifier = Modifier.height(8.dp))
-            SearchBar()
-            Spacer(modifier = Modifier.height(8.dp))
-            LazyColumn(
-//                modifier = Modifier.verticalScroll(rememberScrollState())
-            ){
-                items(
-                    complaints
-                ){
-                    ComplaintCard(it)
-                }
-            }
+            TabbedScreenHistory(customViewModel, navController)
         }
     }
+
+
+
+
+//    Column(
+//        modifier = Modifier.fillMaxHeight(0.89f)
+//    ) {
+//        Box(
+//            modifier = Modifier
+//                .fillMaxWidth()
+//        ) {
+//            Image(
+//                painter = painterResource(id = R.drawable.header_bg),
+//                contentDescription = null,
+//                modifier = Modifier
+//                    .fillMaxWidth()
+//                    .height(35.dp),
+//                contentScale = ContentScale.Crop
+//            )
+//            Text(
+//                text = "Number of Calls: 128",
+//                color = Color.White,
+//                textAlign = TextAlign.Center,
+//                style = TextStyle(
+//                    fontWeight = FontWeight.Bold,
+//                    fontSize = 17.sp
+//                ),
+//                modifier = Modifier
+//                    .fillMaxWidth()
+//                    .padding(0.dp, 5.dp, 0.dp, 5.dp)
+//            )
+//        }
+//        Column(
+//            modifier = Modifier
+//                .fillMaxSize()
+//                .padding(8.dp)
+//        ) {
+//            Spacer(modifier = Modifier.height(8.dp))
+//            SearchBar()
+//            Spacer(modifier = Modifier.height(8.dp))
+//            LazyColumn(
+//
+//            ){
+//                items(
+//                    complaints
+//                ){
+//                    ComplaintCard(it,navController)
+//                }
+//            }
+//        }
+//    }
 }
 
 @Composable
@@ -140,7 +161,7 @@ fun SearchBar() {
 }
 
 @Composable
-private fun ComplaintCard(complaint: Complaint) {
+private fun ComplaintCard(complaint: Complaint, navController: NavHostController) {
     var buttonClicked = remember { mutableStateOf(false) }
 
     ElevatedCard(
@@ -151,6 +172,9 @@ private fun ComplaintCard(complaint: Complaint) {
             .fillMaxWidth()
             .height(266.dp)
             .padding(12.dp)
+            .clickable {
+                navController.navigate("serviceDetails/${complaint.id}")
+            }
     ) {
         Box() {
             Column(
@@ -167,18 +191,12 @@ private fun ComplaintCard(complaint: Complaint) {
                     .fillMaxWidth(),
                 contentAlignment = Alignment.CenterEnd
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(36.dp)
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colors.primary)
-                        .clickable(onClick = {}),
-                    contentAlignment = Alignment.Center
-                ) {
-                    IconButton(onClick = {}) {
-                        Icon(imageVector = Icons.Default.ArrowForward, contentDescription = null)
-                    }
-                }
+                Icon(
+                    imageVector = Icons.Rounded.ArrowCircleRight,
+                    contentDescription = "arrow right",
+                    modifier = Modifier.size(40.dp),
+                    tint = Blue100
+                )
             }
         }
     }
