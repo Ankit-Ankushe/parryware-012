@@ -23,7 +23,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -104,7 +103,7 @@ fun SearchBar() {
         TextField(
             value = text.value,
             onValueChange = { text.value = it },
-            placeholder = { Text(text = stringResource(R.string.search_complaint_no))},
+            placeholder = { Text(text = "Search Complaint No")},
             leadingIcon = {
                 Icon(
                     imageVector = Icons.Default.Search,
@@ -139,10 +138,10 @@ private fun ComplaintCard() {
         Column(
             modifier = Modifier.fillMaxWidth()
         ) {
-            CardContent(stringResource(R.string.complaint_no),"CCJAI/090124/01",stringResource(R.string.customer_name),"Jaya Kumaran")
-            CardContent(stringResource(R.string.phone_number),"9841437062",stringResource(R.string.area),"Rajapalyam")
-            CardContent(stringResource(R.string.ccc_name),"Test CCC",stringResource(R.string.status),"Closed - Through App")
-            CardContent(stringResource(R.string.complaint_date),"09/01/2024",stringResource(R.string.completed_date),"10/01/2024")
+            CardContent("Complaint No","CCJAI/090124/01","Customer Name","Jaya Kumaran")
+            CardContent("Phone No","9841437062","Area","Rajapalyam")
+            CardContent("CCC Name (Assignee)","Test CCC","Status","Closed - Through App")
+            CardContent("Complaint Date","09/01/2024","Completed Date","10/01/2024")
         }
     }
 

@@ -11,6 +11,7 @@ sealed class NavigationItem(val route: String, val label: String, val icons: Ima
 sealed class ParrywareTechnicianNavItems(val route: String, val label: String, val icons: ImageVector) {
     object Profile : NavigationItem("profile","Profile",Icons.Default.Person)
     object History : NavigationItem("history", "History", Icons.Default.History)
+    object ServiceDetails: NavigationItem("serviceDetails/{itemId}", "Service Details", Icons.Default.Details)
     object Dashboard : NavigationItem("dashboard", "Dashboard", Icons.Rounded.GridView)
     object Help: NavigationItem("help","Help",Icons.Default.Info)
     object Notification: NavigationItem("notification","Notification",Icons.Default.Notifications)
