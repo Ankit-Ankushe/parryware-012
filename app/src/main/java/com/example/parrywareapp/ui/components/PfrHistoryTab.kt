@@ -9,9 +9,6 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.rounded.ArrowCircleRight
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
@@ -20,49 +17,29 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
-import com.example.parrywareapp.ui.screens.Complaint
 import com.example.parrywareapp.ui.theme.Blue100
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 import androidx.compose.foundation.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.runtime.*
+import com.example.parrywareapp.models.Complaint
 
-
-data class Complaint(
-    val id:Int,
-    val complaintNo: String,
-    val customerName: String,
-    val phoneNumber: String,
-    val area: String,
-    val cccName: String,
-    val status: String,
-    val complaintDate: String,
-    val completedDate: String
-)
 
 @Composable
 fun PfrHistoryTab(customViewModel: CustomViewModel,navController: NavHostController) {
-
-    val complaints = listOf(
-        Complaint(1,"C001", "John Doe", "123-456-7890", "Area A", "Alice", "Open - Through App", "14/01/2024", "15/01/2024"),
-        Complaint(2,"C002", "Jane Smith", "987-654-3210", "Area B", "Bob", "Closed - Through App", "18/01/2024", "19/01/2024"),
-        Complaint(3,"C002", "Jane Smith", "987-654-3210", "Area B", "Bob", "Closed - Through App", "18/01/2024", "19/01/2024"),
-        Complaint(4,"C002", "Jane Smith", "987-654-3210", "Area B", "Bob", "Closed - Through App", "18/01/2024", "19/01/2024"),
-        Complaint(5,"C002", "Jane Smith", "987-654-3210", "Area B", "Bob", "Closed - Through App", "18/01/2024", "19/01/2024"),
-    )
+    val appState by customViewModel._stateFlow.collectAsState()
 
     Column(
         modifier = Modifier
             .fillMaxHeight(0.89f)
             .fillMaxWidth()
-            .padding(5.dp,0.dp,5.dp,5.dp)
+            .padding(5.dp, 0.dp, 5.dp, 5.dp)
     ) {
-            Spacer(modifier = Modifier.height(8.dp))
-            SearchBar()
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(5.dp))
             LazyColumn(){
                 items(
-                    complaints
+                    appState.pfrComplaint
                 ){
                     ComplaintCard(it,navController)
                 }
@@ -70,43 +47,6 @@ fun PfrHistoryTab(customViewModel: CustomViewModel,navController: NavHostControl
         }
 }
 
-
-
-@Composable
-fun SearchBar() {
-    val text = remember { mutableStateOf("") }
-
-    Surface(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(60.dp),
-        color = MaterialTheme.colors.background,
-        elevation = 8.dp
-    ) {
-        TextField(
-            value = text.value,
-            onValueChange = { text.value = it },
-            placeholder = { Text(text = "Search Complaint No") },
-            leadingIcon = {
-                Icon(
-                    imageVector = Icons.Default.Search,
-                    contentDescription = null,
-                    tint = Color.Gray
-                )
-            },
-            colors = TextFieldDefaults.textFieldColors(
-                focusedIndicatorColor = Color.Transparent,
-                unfocusedIndicatorColor = Color.Transparent,
-                backgroundColor = Color.White,
-                textColor = Color.Black
-            ),
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(60.dp)
-                .padding(5.dp)
-        )
-    }
-}
 
 @Composable
 private fun ComplaintCard(complaint: Complaint, navController: NavHostController) {
@@ -121,17 +61,17 @@ private fun ComplaintCard(complaint: Complaint, navController: NavHostController
             .height(266.dp)
             .padding(12.dp)
             .clickable {
-                navController.navigate("serviceDetails/${complaint.id}")
+                navController.navigate("serviceDetails/${complaint.Id}")
             }
     ) {
         Box() {
             Column(
                 modifier = Modifier.fillMaxWidth()
             ) {
-                CardContent("Complaint No",complaint.complaintNo,"Customer Name",complaint.customerName)
-                CardContent("Phone No",complaint.phoneNumber,"Area",complaint.area)
-                CardContent("CCC Name (Assignee)",complaint.cccName,"Status",complaint.status)
-                CardContent("Complaint Date",complaint.complaintDate,"Completed Date",complaint.completedDate)
+                CardContent("Complaint No",complaint.ComplaintNo,"Customer Name",complaint.CustomerName)
+                CardContent("Phone No",complaint.PhoneNumber,"Area",complaint.Area)
+                CardContent("CCC Name (Assignee)",complaint.CccName,"Status",complaint.Status)
+                CardContent("Complaint Date",complaint.ComplaintDate,"Completed Date",complaint.CompletedDate)
             }
             Box(
                 modifier = Modifier
