@@ -15,5 +15,6 @@ data class AppState(
     val profileDetails:Plumber = Plumber(),
     val allocatedCalls: List<Call> = listOf(),
     val revisitCalls:List<Call> = listOf(),
-    val showLoader:Boolean = true
+    val showLoader:Boolean = true,
+    val language : String = "en"
 )

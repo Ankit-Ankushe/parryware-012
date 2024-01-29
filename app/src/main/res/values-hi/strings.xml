@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ParrywareApp</string>
+    <!--    Dashboard   -->
+    <string name="allocated_calls">आवंटित कॉल</string>
+    <string name="revisit_calls">पुनरीक्षण कॉल</string>
+    <string name="complaint_no">शिकायत संख्या</string>
+    <string name="customer_name">ग्राहक का नाम</string>
+    <string name="brand_type">ब्रांड प्रकार</string>
+    <string name="pincode">पिन कोड</string>
+    <string name="complaint_date">शिकायत दिनांक</string>
+    <string name="area">क्षेत्र</string>
+    <string name="nature_of_complaint">शिकायत की प्रकृति</string>
+    <string name="total_amount">कुल राशि</string>
+    <!--    My Profile   -->
+    <string name="name">नाम</string>
+    <string name="contact_number">संपर्क संख्या</string>
+    <string name="address">पता</string>
+    <string name="city">शहर</string>
+    <string name="landmark">सीमाचिह्न</string>
+    <string name="alt_mobile_number">वैकल्पिक मोबाइल नंबर</string>
+    <string name="number_of_calls">कॉल की संख्या</string>
+    <string name="service_history">सेवा इतिहास</string>
+    <string name="search_complaint_no">खोज शिकायत संख्या</string>
+    <string name="phone_number">फ़ोन नंबर</string>
+    <string name="ccc_name">संपत्ति-भागी</string>
+    <string name="status">स्थिति</string>
+    <string name="completed_date">संपन्न तिथि</string>
+    <!--    Help    -->
+    <string name="dashboard">डैशबोर्ड</string>
+    <string name="closed_calls">बंद/पुनर्निर्धारित कॉल</string>
+    <string name="footer">पाद लेख</string>
+    <string name="side_menu">पार्श्व मेनू</string>
+    <!--    Service Call    -->
+    <string name="mobile_number">मोबाइल नंबर</string>
+    <string name="alternate_number">वैकल्पिक मोबाइल नंबर</string>
+    <string name="crm_status">सीआरएम स्थिति</string>
+    <string name="promo_code">प्रचार कोड</string>
+    <string name="purchase_details">क्रय विवरण</string>
+    <string name="purchase_date">खरीद की तारीख</string>
+    <string name="replacement_details">प्रतिस्थापन विवरण</string>
+    <string name="visit_date">मुलाक़ात की स्थिति</string>
+    <string name="warranty_status">वारंटी की स्थिति</string>
+    <string name="no_of_products">उत्पादों की संख्या</string>
+    <string name="upload_purchase_details">खरीद विवरण अपलोड करें</string>
+    <string name="work_details">कार्य विवरण</string>
+    <string name="model_change">मॉडल / उत्पाद परिवर्तन</string>
+    <string name="defect_code">दोष कोड</string>
+    <string name="repair_code">मरम्मत कोड</string>
+    <string name="upload_product_details">उत्पाद विवरण अपलोड करें</string>
+    <string name="visit_status">विज़िट की स्थिति</string>
+    <string name="remarks">टिप्पणियां</string>
+    <string name="submit">भेज दें</string>
+    <string name="no_data_found">डाटा प्राप्त नहीं हुआ</string>
+
+</resources>

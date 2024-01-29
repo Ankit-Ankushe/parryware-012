@@ -19,4 +19,7 @@ sealed class ParrywareTechnicianNavItems(val route: String, val label: String, v
 sealed class ParrywareTechnicianRouteItems(val route: String, val label: String, val icons: ImageVector){
     object Login : NavigationItem("login","Login",Icons.Default.DateRange)
     object Otp : NavigationItem("otp","Otp",Icons.Default.DateRange)
+    object ServiceCallForm1 : NavigationItem("serviceCallForm1","Service Call",Icons.Default.DateRange)
+    object ServiceCallForm2 : NavigationItem("serviceCallForm2","Service Call",Icons.Default.DateRange)
+
 }

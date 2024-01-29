@@ -1,3 +1,57 @@
 <resources>
     <string name="app_name">ParrywareApp</string>
+    <!--    Dashboard   -->
+    <string name="allocated_calls">Allocated Calls</string>
+    <string name="revisit_calls">Revisit Calls</string>
+    <string name="complaint_no">Complaint No</string>
+    <string name="customer_name">Customer Name</string>
+    <string name="brand_type">Brand Type</string>
+    <string name="pincode">Pincode</string>
+    <string name="complaint_date">Complaint Date</string>
+    <string name="area">Area</string>
+    <string name="nature_of_complaint">Nature of Complaint</string>
+    <string name="total_amount">Total Amount</string>
+    <!--    My Profile  -->
+    <string name="name">Name</string>
+    <string name="contact_number">Contact Number</string>
+    <string name="address">Address</string>
+    <string name="city">City</string>
+    <string name="landmark">Landmark</string>
+    <string name="alt_mobile_number">Alt Mobile Number</string>
+    <!--    History -->
+    <string name="number_of_calls">Number of Calls</string>
+    <string name="service_history">Service History</string>
+    <string name="search_complaint_no">Search Complaint No</string>
+    <string name="phone_number">Phone Number</string>
+    <string name="ccc_name">CCC Name (Assignee)</string>
+    <string name="status">Status</string>
+    <string name="completed_date">Completed Date</string>
+    <!--    Help    -->
+    <string name="dashboard">Dashboard</string>
+    <string name="closed_calls">Closed/Reschedule Calls</string>
+    <string name="footer">Footer</string>
+    <string name="side_menu">Side Menu</string>
+    <!--    Service Call    -->
+    <string name="mobile_number">Mobile Number</string>
+    <string name="alternate_number">Alternate Number</string>
+    <string name="crm_status">CRM Status</string>
+    <string name="promo_code">Promo Code</string>
+    <string name="purchase_details">Purchase Details</string>
+    <string name="purchase_date">Purchase Date</string>
+    <string name="replacement_details">Replacement Details</string>
+    <string name="visit_date">Visit Date</string>
+    <string name="warranty_status">Warranty Status</string>
+    <string name="no_of_products">No of Products</string>
+    <string name="upload_purchase_details">Upload Purchase Details</string>
+    <string name="work_details">Work Details</string>
+    <string name="model_change">Model/Product Change</string>
+    <string name="defect_code">Defect Code</string>
+    <string name="repair_code">Repair Code</string>
+    <string name="upload_product_details">Upload Product Details</string>
+    <string name="visit_status">Visit Status</string>
+    <string name="remarks">Remarks</string>
+    <string name="submit">Submit</string>
+    <!--    Additional  -->
+    <string name="no_data_found">No Data Found</string>
+
 </resources>

@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -25,11 +26,11 @@ fun TabbedScreen(customViewModel: CustomViewModel, navController: NavHostControl
     val appState by customViewModel._stateFlow.collectAsState()
     val tabRowItems = listOf(
         TabRowItem(
-            title = "ALLOCATED CALLS",
+            title = (if (stringResource(R.string.allocated_calls ) == "Allocated Calls" ) "ALLOCATED CALLS" else stringResource(R.string.allocated_calls )),
             screen = { AllocatedCalls(customViewModel, navController) }
         ) ,
         TabRowItem(
-            title = "REVISIT CALLS",
+            title = (if (stringResource(R.string.revisit_calls ) == "Revisit Calls" ) "REVISIT CALLS" else stringResource(R.string.revisit_calls )),
             screen = { RevisitCalls(customViewModel,navController) }
         )
     )

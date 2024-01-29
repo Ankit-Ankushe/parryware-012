@@ -23,8 +23,6 @@ fun Dashboard(customViewModel: CustomViewModel, navController: NavHostController
     LaunchedEffect(Unit){
         customViewModel.getAllocatedAndRevisitCalls(1830)
     }
-    Log.d("allocated Calls",appState.allocatedCalls.toString())
-    Log.d("revisit calls",appState.revisitCalls.toString())
     Column(
         modifier = Modifier
             .fillMaxSize()

@@ -22,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -63,12 +64,12 @@ private fun ProfileDetailsCard(profileDetails: Plumber) {
         ) {
             ProfileHeader(profileDetails.PlumberName)
             Spacer(modifier = Modifier.height(18.dp))
-            ProfileContent("Contact Number", profileDetails.ContactNumber)
-            ProfileContent("Address",profileDetails.Address)
-            ProfileContent("City",profileDetails.City)
-            ProfileContent("Pincode", profileDetails.Pincode)
-            ProfileContent("Landmark", "NA")
-            ProfileContent("Alt. Mobile Number", "NA")
+            ProfileContent(stringResource(R.string.contact_number), profileDetails.ContactNumber)
+            ProfileContent(stringResource(R.string.address),profileDetails.Address)
+            ProfileContent(stringResource(R.string.city),profileDetails.City)
+            ProfileContent(stringResource(R.string.pincode), profileDetails.Pincode)
+            ProfileContent(stringResource(R.string.landmark), "NA")
+            ProfileContent(stringResource(R.string.alt_mobile_number), "NA")
         }
     }
 }
