@@ -29,6 +29,7 @@ import com.example.parrywareapp.R
 import com.example.parrywareapp.ui.components.ShowAlertDialog
 import com.example.parrywareapp.ui.theme.Blue100
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
+import com.example.parrywareapp.writeToCache
 
 @Composable
 fun Otp(customViewModel: CustomViewModel, navController: NavHostController,context: Context) {
@@ -46,6 +47,7 @@ fun Otp(customViewModel: CustomViewModel, navController: NavHostController,conte
         try {
             customViewModel.validateOTP(appState.mobileNo,inputOtp){ isValid->
                 if (isValid) {
+                    writeToCache(context,"mobNo.txt",appState.mobileNo.toString())
                     navController.navigate("dashboard")
                 } else {
                     showDialog = true

@@ -20,10 +20,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
-import com.example.parrywareapp.ui.screens.Complaint
 import com.example.parrywareapp.ui.theme.Blue100
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
-import androidx.compose.foundation.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 
@@ -109,7 +107,7 @@ fun SearchBar() {
 }
 
 @Composable
-private fun ComplaintCard(complaint: Complaint, navController: NavHostController) {
+private fun ComplaintCard(complaint: com.example.parrywareapp.ui.components.Complaint, navController: NavHostController) {
     var buttonClicked = remember { mutableStateOf(false) }
 
     ElevatedCard(

@@ -30,6 +30,7 @@ import com.example.parrywareapp.R
 import com.example.parrywareapp.ui.components.ShowAlertDialog
 import com.example.parrywareapp.ui.theme.Blue100
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
+import com.example.parrywareapp.writeToCache
 
 
 @Composable
@@ -40,6 +41,7 @@ fun Login(customViewModel: CustomViewModel, navController: NavHostController, co
     var showDialog by remember { mutableStateOf(false) }
     var (alertMessage,setAlertMessage) = remember() { mutableStateOf("") }
 
+    writeToCache(context,"mobNo.txt","")
     //    9841437062
     fun isValidMobileNumber(mobileNumber: String): Boolean {
         // Check for a 10-digit numeric mobile number

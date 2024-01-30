@@ -7,8 +7,6 @@ import android.os.Build
 import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -17,7 +15,6 @@ import androidx.compose.material.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
@@ -27,6 +24,7 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
+import com.example.parrywareapp.readFromCache
 import com.example.parrywareapp.ui.screens.*
 import com.example.parrywareapp.ui.theme.Blue100
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
@@ -50,6 +48,12 @@ fun Navigation(
         }
         onDispose { }
     }
+    var loggedIn by remember { mutableStateOf(false) }
+    if(readFromCache(context,"mobNo.txt") !== "file not exist" &&
+        readFromCache(context, "mobNo.txt").isNotEmpty()){
+        loggedIn = true
+        customViewModel.setMobileNo(readFromCache(context,"mobNo.txt").toLong())
+    }
 
     val scaffoldState = rememberScaffoldState()
     val scope = rememberCoroutineScope()
@@ -57,6 +61,7 @@ fun Navigation(
 
 
     var appTitle by remember { mutableStateOf("") }
+    var languageSelect by remember { mutableStateOf(false) }
 
     val items = listOf(
         ParrywareTechnicianNavItems.Profile,
@@ -66,6 +71,7 @@ fun Navigation(
         ParrywareTechnicianNavItems.Notification
     )
     var navigationIcon = "Menu"
+
 
     Scaffold(
         scaffoldState = scaffoldState,
@@ -132,15 +138,22 @@ fun Navigation(
                     ),
                 ),
                 onItemClick = {
-                    navController.navigate(it.route) {
-                        popUpTo(navController.graph.startDestinationId)
-                        launchSingleTop = true
+                    if(it.route == "language"){
+                        languageSelect = true
                     }
-                    scope.launch {
-                        scaffoldState.drawerState.close()
+                    else{
+                        navController.navigate(it.route) {
+                            popUpTo(navController.graph.startDestinationId)
+                            launchSingleTop = true
+                        }
+                        scope.launch {
+                            scaffoldState.drawerState.close()
+                        }
+                        appTitle = it.title
                     }
-                    appTitle = it.title
-                })
+                },
+                context
+            )
         },
         bottomBar = {
             Log.d("current route", "$currentRoute")
@@ -171,7 +184,8 @@ fun Navigation(
                                     tint = if (currentRoute == it.route) Color.White else Color(rgb(139,146,152)),
                                     modifier = Modifier
                                         .padding(bottom = 5.dp)
-                                        .background(if (currentRoute == it.route) Blue100 else Color.Transparent,
+                                        .background(
+                                            if (currentRoute == it.route) Blue100 else Color.Transparent,
                                             RoundedCornerShape(10.dp)
                                         )
                                         .padding(4.dp)
@@ -193,7 +207,7 @@ fun Navigation(
                 }
             }
         }) {
-        NavigationController(navController = navController, context, customViewModel)
+        NavigationController(navController = navController, context, customViewModel,loggedIn)
     }
 }
 
@@ -202,12 +216,17 @@ fun Navigation(
 fun NavigationController(
     navController: NavHostController,
     context: Context,
-    customViewModel: CustomViewModel
+    customViewModel: CustomViewModel,
+    loggedIn: Boolean
 ) {
 
     NavHost(
         navController = navController,
-        startDestination = ParrywareTechnicianNavItems.Dashboard.route
+        startDestination =if (loggedIn) {
+            ParrywareTechnicianNavItems.Dashboard.route
+        } else {
+            ParrywareTechnicianRouteItems.Login.route
+        }
     ) {
 
         composable(ParrywareTechnicianNavItems.Profile.route) {

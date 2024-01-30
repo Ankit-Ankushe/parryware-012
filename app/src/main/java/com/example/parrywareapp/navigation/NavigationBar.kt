@@ -1,5 +1,9 @@
 package com.example.parrywareapp.navigation
 
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Color.rgb
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -7,25 +11,30 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.Icon
-import androidx.compose.material.IconButton
-import androidx.compose.material.Text
-import androidx.compose.material.TopAppBar
+import androidx.compose.material.*
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.Menu
-import androidx.compose.runtime.Composable
+import androidx.compose.material.icons.filled.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.toSize
 import androidx.navigation.NavHostController
 import com.example.parrywareapp.R
+import com.example.parrywareapp.readFromCache
+import com.example.parrywareapp.ui.components.ShowLoader
 import com.example.parrywareapp.ui.theme.Blue100
 import com.example.parrywareapp.ui.theme.Grey900
+import com.example.parrywareapp.writeToCache
 
 @Composable
 fun AppBar(
@@ -58,13 +67,18 @@ fun AppBar(
 
 @Composable
 fun DrawerHeader() {
-  Box(modifier = Modifier.fillMaxWidth().background(color = Grey900),
+  Box(modifier = Modifier
+    .fillMaxWidth()
+    .background(color = Grey900),
   ) {
     Row(modifier = Modifier.padding(2.dp)
     ) {
       Row(modifier = Modifier.padding(10.dp)
       ) {
-        Icon(painter = painterResource(id = R.drawable.myprofile), contentDescription = "Icon", modifier = Modifier.size(50.dp).background(Color.White, CircleShape).padding(5.dp),)
+        Icon(painter = painterResource(id = R.drawable.myprofile), contentDescription = "Icon", modifier = Modifier
+          .size(50.dp)
+          .background(Color.White, CircleShape)
+          .padding(5.dp),)
       }
       Column(modifier = Modifier.padding(10.dp)
       ) {
@@ -82,8 +96,11 @@ fun DrawerHeader() {
 @Composable
 fun DrawerBody(
   items: List<DrawerItem>,
-  onItemClick: (DrawerItem) -> Unit
+  onItemClick: (DrawerItem) -> Unit,
+  context: Context
 ) {
+  var showDialog by remember { mutableStateOf(false) }
+
   LazyColumn(modifier = Modifier.padding(vertical = 10.dp)) {
     items(items) { item ->
       Row(
@@ -108,6 +125,30 @@ fun DrawerBody(
       }
 
     }
+
+
+  }
+  Divider()
+  Row(
+    modifier = Modifier
+      .fillMaxWidth()
+      .clickable {
+        showDialog = true
+      }
+      .padding(10.dp),
+    verticalAlignment = Alignment.CenterVertically
+
+  ) {
+    Icon(
+      imageVector = Icons.Default.Language,
+      contentDescription = "language"
+    )
+    Spacer(modifier = Modifier.width(10.dp))
+    Text(
+      text = "Language",
+      modifier = Modifier.weight(1f)
+    )
+    Dropdown(context)
   }
 }
 
@@ -117,3 +158,68 @@ data class DrawerItem(
   val icon: ImageVector,
   val route: String
 )
+@Composable
+fun Dropdown(context: Context) {
+  var expanded by remember { mutableStateOf(false) }
+  val suggestions = listOf("English", "Hindi")
+  val lang = readFromCache(context,"lang.txt")
+  var selectedText by remember { mutableStateOf(lang) }
+  var selectedTextChanged by remember {
+    mutableStateOf(false)
+  }
+
+  var textfieldSize by remember { mutableStateOf(Size.Zero)}
+
+  val icon = if (expanded)
+    Icons.Filled.ArrowDropUp
+  else
+    Icons.Filled.ArrowDropDown
+
+  if(selectedTextChanged){
+    val context = LocalContext.current
+    val packageManager: PackageManager = context.packageManager
+    val intent: Intent = packageManager.getLaunchIntentForPackage(context.packageName)!!
+    val componentName: ComponentName = intent.component!!
+    val restartIntent: Intent = Intent.makeRestartActivityTask(componentName)
+    context.startActivity(restartIntent)
+    Runtime.getRuntime().exit(0)
+  }
+
+  Column(Modifier) {
+    OutlinedTextField(
+      value = selectedText,
+      readOnly = true,
+      onValueChange = { selectedText = it },
+      modifier = Modifier
+        .fillMaxWidth(0.5f)
+        .onGloballyPositioned { coordinates ->
+          textfieldSize = coordinates.size.toSize()
+        },
+      trailingIcon = {
+        Icon(icon,"contentDescription",
+          Modifier.clickable { expanded = !expanded })
+      },
+      colors = TextFieldDefaults.outlinedTextFieldColors(
+        focusedBorderColor = Color.Black,
+        unfocusedBorderColor = Color.Black // Customize the unfocused border color if needed
+      )
+    )
+    DropdownMenu(
+      expanded = expanded,
+      onDismissRequest = { expanded = false },
+      modifier = Modifier
+        .width(with(LocalDensity.current){textfieldSize.width.toDp()})
+    ) {
+      suggestions.forEach { label ->
+        DropdownMenuItem(onClick = {
+          selectedText = label
+          writeToCache(context,"lang.txt",label)
+          selectedTextChanged = true
+          expanded = false
+        }) {
+          Text(text = label)
+        }
+      }
+    }
+  }
+}
