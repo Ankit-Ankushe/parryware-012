@@ -46,6 +46,7 @@ fun AllocatedCalls(customViewModel: CustomViewModel, navController: NavHostContr
   fun onArrowClicked(){
     navController.navigate("serviceCallForm1")
   }
+
   Column(verticalArrangement = Arrangement.Center,horizontalAlignment = Alignment.CenterHorizontally) {
     if (appState.showLoader) {
       ShowLoader()
