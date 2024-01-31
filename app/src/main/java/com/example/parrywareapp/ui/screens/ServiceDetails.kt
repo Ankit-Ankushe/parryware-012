@@ -9,14 +9,10 @@ import androidx.navigation.NavHostController
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
 @Composable
-fun ServiceDetails(
-    customViewModel: CustomViewModel,
-    navHostController: NavHostController,
-    itemId: String?
-){
+fun ServiceDetails(customViewModel: CustomViewModel, navHostController: NavHostController){
     val appState by customViewModel._stateFlow.collectAsState()
     
     Box() {
-        Text(text = "Service Details for ${itemId}")
+        Text(text = "Service Details for")
     }
 }

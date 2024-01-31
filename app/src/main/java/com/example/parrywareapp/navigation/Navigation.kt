@@ -90,9 +90,9 @@ fun Navigation(
             }else if (currentRoute == "serviceCallForm2") {
                 appTitle = "Service Call"
                 navigationIcon = "Back"
-            }else if(currentRoute == "serviceDetails/{itemId}"){
+            }else if(currentRoute == "serviceDetails"){
                 appTitle = "Service Details"
-                navigationIcon = "BackArrow"
+                navigationIcon = "Back"
             }else if(currentRoute == "history"){
                 appTitle = "History"
             }
@@ -225,7 +225,7 @@ fun NavigationController(
         startDestination =if (loggedIn) {
             ParrywareTechnicianNavItems.Dashboard.route
         } else {
-            ParrywareTechnicianRouteItems.Login.route
+            ParrywareTechnicianNavItems.Dashboard.route
         }
     ) {
 
@@ -257,12 +257,8 @@ fun NavigationController(
             ServiceCallForm2(customViewModel, navController)
         }
 
-        composable(
-            ParrywareTechnicianNavItems.ServiceDetails.route,
-            arguments = listOf(navArgument("itemId") { type = NavType.StringType })
-        ){
-            val itemId = it.arguments?.getString("itemId")
-            ServiceDetails(customViewModel, navController,itemId = itemId)
+        composable(ParrywareTechnicianNavItems.ServiceDetails.route){
+            ServiceDetails(customViewModel, navController)
         }
     }
 }

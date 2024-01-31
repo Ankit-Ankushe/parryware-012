@@ -80,8 +80,13 @@ private fun ComplaintCard(complaint: Complaint, navController: NavHostController
                 Icon(
                     imageVector = Icons.Rounded.ArrowCircleRight,
                     contentDescription = "arrow right",
-                    modifier = Modifier.size(40.dp),
-                    tint = Blue100
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clickable{
+                                  navController.navigate("serviceDetails")
+                    },
+                    tint = Blue100,
+
                 )
             }
         }
