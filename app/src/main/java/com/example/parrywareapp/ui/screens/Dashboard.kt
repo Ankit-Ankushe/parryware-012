@@ -1,12 +1,9 @@
 package com.example.parrywareapp.ui.screens
 
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -20,23 +17,27 @@ import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
 @Composable
 fun Dashboard(customViewModel: CustomViewModel, navController: NavHostController) {
-    val appState by customViewModel._stateFlow.collectAsState()
-    LaunchedEffect(Unit){
-        customViewModel.getAllocatedAndRevisitCalls(1830)
+  val appState by customViewModel._stateFlow.collectAsState()
+  LaunchedEffect(Unit) {
+    customViewModel.getPlumberId(appState.mobileNo) { plumberId ->
+      if (plumberId != 0) {
+        customViewModel.getAllocatedAndRevisitCalls(plumberId)
+      }
     }
+  }
+  Column(
+    modifier = Modifier
+      .fillMaxSize()
+      .background(Color.White),
+    verticalArrangement = Arrangement.Center,
+    horizontalAlignment = Alignment.CenterHorizontally,
+  ) {
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color.White),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
+      modifier = Modifier.fillMaxSize(),
+      verticalArrangement = Arrangement.Center,
+      horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Column(
-            modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            TabbedScreen(customViewModel,navController)
-        }
+      TabbedScreen(customViewModel, navController)
     }
+  }
 }

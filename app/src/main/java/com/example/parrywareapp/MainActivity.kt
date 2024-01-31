@@ -35,6 +35,7 @@ class MainActivity : ComponentActivity() {
         if(readFromCache(newBase,"lang.txt") == "Hindi"){
             super.attachBaseContext(updateBaseContextLocale(newBase,"hi"))
         }else{
+            writeToCache(newBase,"lang.txt","English")
             super.attachBaseContext(updateBaseContextLocale(newBase,"en"))
         }
     }
