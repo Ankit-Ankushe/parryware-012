@@ -59,9 +59,7 @@ fun Navigation(
     val scope = rememberCoroutineScope()
     val appState by customViewModel._stateFlow.collectAsState()
 
-
     var appTitle by remember { mutableStateOf("") }
-    var languageSelect by remember { mutableStateOf(false) }
 
     val items = listOf(
         ParrywareTechnicianNavItems.Profile,
@@ -138,10 +136,6 @@ fun Navigation(
                     ),
                 ),
                 onItemClick = {
-                    if(it.route == "language"){
-                        languageSelect = true
-                    }
-                    else{
                         navController.navigate(it.route) {
                             popUpTo(navController.graph.startDestinationId)
                             launchSingleTop = true
@@ -150,7 +144,6 @@ fun Navigation(
                             scaffoldState.drawerState.close()
                         }
                         appTitle = it.title
-                    }
                 },
                 context
             )

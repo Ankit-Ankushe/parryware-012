@@ -38,7 +38,7 @@ fun History(customViewModel: CustomViewModel, navController: NavHostController) 
         customViewModel.historyDetails()
     }
 
-    Column {
+    Column(modifier = Modifier.background(Color.White)) {
         TabbedScreenHistory(customViewModel, navController)
     }
 }

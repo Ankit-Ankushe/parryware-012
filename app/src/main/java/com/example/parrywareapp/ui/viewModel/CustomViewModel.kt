@@ -122,6 +122,24 @@ class CustomViewModel : ViewModel() {
             }
         }
     }
+    fun getPlumberId(mobileNo: Long,callback: (Int) -> Unit){
+        viewModelScope.launch {
+            val response = retrofit.getProfileDetails(mobileNo)
+            val gson = GsonBuilder().setPrettyPrinting().create()
+
+            if (response.isSuccessful) {
+                val response = response.body()
+                if (response?.status == 200) {
+                    callback(response.Plumber[0].PlumberID.toInt())
+                } else {
+                    callback(0)
+                }
+            } else {
+                Log.d("error response", "${response.errorBody()}")
+                callback(0)
+            }
+        }
+    }
 
     fun getProfileDetails(mobileNo: Long){
         viewModelScope.launch {

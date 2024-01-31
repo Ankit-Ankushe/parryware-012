@@ -20,6 +20,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.example.parrywareapp.R
+import com.example.parrywareapp.ui.theme.Grey100
+import com.example.parrywareapp.ui.theme.Grey200
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
 @Composable
@@ -132,13 +134,13 @@ fun SearchBar() {
             .fillMaxWidth()
             .height(80.dp)
             .padding(5.dp),
-        color = MaterialTheme.colors.background,
+        color = Color.White,
         elevation = 8.dp
     ) {
         TextField(
             value = text.value,
             onValueChange = { text.value = it },
-            placeholder = { Text(text = stringResource(R.string.search_complaint_no)) },
+            placeholder = { Text(text = stringResource(R.string.search_complaint_no),color = Grey200) },
             leadingIcon = {
                 Icon(
                     imageVector = Icons.Default.Search,
