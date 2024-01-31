@@ -23,9 +23,9 @@ import com.example.parrywareapp.ui.theme.Grey900
 import java.util.*
 
 @Composable
-fun ComplaintDetails(){
+fun ComplaintDetails(history:Boolean){
   Column(
-    modifier = Modifier.fillMaxWidth(0.9f).shadow(elevation = 10.dp, RoundedCornerShape(5.dp)).background(Color.White).padding(7.dp,0.dp),
+    modifier = Modifier.fillMaxWidth(0.98f).shadow(elevation = 10.dp, RoundedCornerShape(5.dp)).background(Color.White).padding(7.dp,0.dp),
   ) {
     Column(modifier = Modifier.fillMaxWidth()
     ) {
@@ -123,5 +123,28 @@ fun ComplaintDetails(){
       Text(text = "", Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
     }
     Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
+    if(history == true){
+      Row(Modifier.fillMaxWidth()
+      ) {
+        Text(text = stringResource(R.string.brand_type).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
+        Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
+        Text(text = "PERRYWARE", Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
+      }
+      Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
+      Row(Modifier.fillMaxWidth()
+      ) {
+        Text(text = stringResource(R.string.warranty_status).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
+        Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
+        Text(text = "IN WARRANTY", Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
+      }
+      Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
+      Row(Modifier.fillMaxWidth()
+      ) {
+        Text(text = stringResource(R.string.no_of_products).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
+        Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
+        Text(text = "1", Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
+      }
+      Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
+    }
   }
 }

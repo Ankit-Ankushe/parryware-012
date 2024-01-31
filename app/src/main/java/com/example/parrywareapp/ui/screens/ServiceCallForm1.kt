@@ -37,7 +37,7 @@ fun ServiceCallForm1(customViewModel: CustomViewModel, navController: NavHostCon
     horizontalAlignment = Alignment.CenterHorizontally
   ) {
     Spacer(modifier = Modifier.height(20.dp))
-    ComplaintDetails()
+    ComplaintDetails(history = false)
     Spacer(modifier = Modifier.height(20.dp))
     ReplacementDetails()
     Spacer(modifier = Modifier.height(20.dp))
