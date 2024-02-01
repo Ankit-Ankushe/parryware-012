@@ -12,7 +12,6 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.toUpperCase
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.parrywareapp.R
@@ -23,7 +22,8 @@ import com.example.parrywareapp.ui.theme.DividerColor
 import com.example.parrywareapp.ui.theme.Grey900
 
 @Composable
-fun ComplaintDetails(selectedCall: Call) {
+fun ComplaintDetails(selectedCall: Call, history: Boolean) {
+
   Column(
     modifier = Modifier.fillMaxWidth(0.9f).shadow(elevation = 10.dp, RoundedCornerShape(5.dp)).background(Color.White).padding(7.dp,0.dp),
   ) {
@@ -123,5 +123,28 @@ fun ComplaintDetails(selectedCall: Call) {
       Text(text = "", Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
     }
     Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
+    if(history == true){
+      Row(Modifier.fillMaxWidth()
+      ) {
+        Text(text = stringResource(R.string.brand_type).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
+        Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
+        Text(text = "PERRYWARE", Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
+      }
+      Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
+      Row(Modifier.fillMaxWidth()
+      ) {
+        Text(text = stringResource(R.string.warranty_status).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
+        Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
+        Text(text = "IN WARRANTY", Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
+      }
+      Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
+      Row(Modifier.fillMaxWidth()
+      ) {
+        Text(text = stringResource(R.string.no_of_products).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
+        Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
+        Text(text = "1", Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
+      }
+      Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
+    }
   }
 }

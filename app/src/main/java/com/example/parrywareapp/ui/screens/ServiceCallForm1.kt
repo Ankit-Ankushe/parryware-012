@@ -38,7 +38,7 @@ fun ServiceCallForm1(
     horizontalAlignment = Alignment.CenterHorizontally
   ) {
     Spacer(modifier = Modifier.height(20.dp))
-    ComplaintDetails(appState.selectedCall)
+    ComplaintDetails(appState.selectedCall, true)
     Spacer(modifier = Modifier.height(20.dp))
     ReplacementDetails()
     Spacer(modifier = Modifier.height(20.dp))
