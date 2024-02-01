@@ -1,13 +1,14 @@
 package com.example.parrywareapp.ui.viewModel
 
+import android.net.Uri
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.parrywareapp.data.ApiInterfaceFactory
 import com.example.parrywareapp.data.GetAllocatedAndRevisitCallsRequest
+import com.example.parrywareapp.models.Call
 import com.example.parrywareapp.models.Complaint
 import com.google.gson.GsonBuilder
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -26,6 +27,23 @@ class CustomViewModel : ViewModel() {
         _uiState.update { currentState: AppState ->
             val newState = currentState.copy(
                 mobileNo = mobileNo
+            )
+            newState
+        }
+    }
+    // Non API Call functions or functions specific to App State
+    fun onCallSelected(call:Call){
+        _uiState.update { currentState: AppState ->
+            val newState = currentState.copy(
+                selectedCall = call
+            )
+            newState
+        }
+    }
+    fun onImageSelected(selectedImageUris: List<Uri>) {
+        _uiState.update { currentState: AppState ->
+            val newState = currentState.copy(
+                selectedImageUris = selectedImageUris
             )
             newState
         }
@@ -223,6 +241,28 @@ class CustomViewModel : ViewModel() {
                     )
                     newState
                 }
+        }
+    }
+
+    fun getDefectAndRepairCodes(){
+        viewModelScope.launch {
+            val response = retrofit.getDefectAndRepairCodes()
+            val gson = GsonBuilder().setPrettyPrinting().create()
+
+            if (response.isSuccessful) {
+                val response = response.body()
+                if (response?.Status == 200) {
+                    _uiState.update { currentState: AppState ->
+                        val newState = currentState.copy(
+                            defectCodes = response.Masters[0].Defects,
+                            repairCodes = response.Masters[0].Repairs,
+                        )
+                        newState
+                    }
+                }
+            } else {
+                Log.d("error response in defect & repair codes Api", "${response.errorBody()}")
+            }
         }
     }
 }

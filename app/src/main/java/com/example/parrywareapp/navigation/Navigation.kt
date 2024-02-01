@@ -232,7 +232,7 @@ fun NavigationController(
             Dashboard(customViewModel, navController)
         }
         composable(ParrywareTechnicianNavItems.Help.route) {
-            Help(customViewModel, navController)
+            Try(customViewModel, navController)
         }
         composable(ParrywareTechnicianNavItems.Notification.route) {
             Notification(customViewModel, navController)
@@ -244,7 +244,7 @@ fun NavigationController(
             Otp(customViewModel, navController,context)
         }
         composable(ParrywareTechnicianRouteItems.ServiceCallForm1.route) {
-            ServiceCallForm1(customViewModel, navController)
+            ServiceCallForm1(customViewModel, navController,context)
         }
         composable(ParrywareTechnicianRouteItems.ServiceCallForm2.route) {
             ServiceCallForm2(customViewModel, navController)

@@ -1,13 +1,8 @@
 package com.example.parrywareapp.ui.components
 
-import android.content.res.Configuration
-import android.graphics.Color.rgb
-import android.util.Log
-import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.layout.Arrangement.Absolute.Center
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Card
@@ -27,23 +22,19 @@ import androidx.navigation.NavHostController
 import com.example.parrywareapp.ui.theme.*
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment.Companion.CenterHorizontally
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.core.app.ActivityCompat.recreate
-import androidx.loader.content.Loader
 import com.example.parrywareapp.R
-import java.util.*
+import com.example.parrywareapp.models.Call
 
 @Composable
 fun AllocatedCalls(customViewModel: CustomViewModel, navController: NavHostController) {
   val appState by customViewModel._stateFlow.collectAsState()
   var showLoader by remember { mutableStateOf(false) }
 
-  fun onArrowClicked(){
+  fun onArrowClicked(call: Call) {
+    customViewModel.onCallSelected(call)
     navController.navigate("serviceCallForm1")
   }
 
@@ -54,9 +45,7 @@ fun AllocatedCalls(customViewModel: CustomViewModel, navController: NavHostContr
       if (appState.allocatedCalls.isEmpty()) {
         NoData()
       } else {
-        LazyColumn(
-          modifier = Modifier
-            .fillMaxHeight(0.89f)
+        LazyColumn(modifier = Modifier.fillMaxHeight(0.89f)
         ) {
           items(appState.allocatedCalls) {
             Column(modifier = Modifier.fillMaxWidth().padding(0.dp, 20.dp, 0.dp, 10.dp),horizontalAlignment = Alignment.CenterHorizontally
@@ -163,47 +152,21 @@ fun AllocatedCalls(customViewModel: CustomViewModel, navController: NavHostContr
                         }
                       }
                     }
-
                   }
                   Box(modifier = Modifier.fillMaxHeight(), contentAlignment = Alignment.CenterEnd
                   ) {
-                    Icon(imageVector = Icons.Rounded.ArrowCircleRight, contentDescription = "arrow right", modifier = Modifier.size(40.dp).clickable { onArrowClicked() }, tint = Blue100)
+                    Icon(imageVector = Icons.Rounded.ArrowCircleRight, contentDescription = "arrow right", modifier = Modifier.size(40.dp).clickable { onArrowClicked(it) }, tint = Blue100)
                   }
-
                 }
                 Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(topStart = 0.dp, topEnd = 0.dp, bottomStart = 16.dp, bottomEnd = 16.dp)
                 ) {
                   Row(modifier = Modifier.background(Grey100).fillMaxWidth().padding(0.dp, 10.dp), horizontalArrangement = Arrangement.SpaceAround
                   ) {
                     Icon(imageVector = Icons.Default.PermContactCalendar, contentDescription = "arrow right", tint = Blue700, modifier = Modifier.size(30.dp))
-                    Icon(
-                      imageVector = Icons.Default.Call,
-                      contentDescription = "arrow right",
-                      tint = Blue700,
-                      modifier = Modifier
-                        .size(30.dp)
-                    )
-                    Icon(
-                      imageVector = Icons.Default.LocationOn,
-                      contentDescription = "arrow right",
-                      tint = Blue700,
-                      modifier = Modifier
-                        .size(30.dp)
-                    )
-                    Icon(
-                      imageVector = Icons.Default.EventRepeat,
-                      contentDescription = "arrow right",
-                      tint = Blue700,
-                      modifier = Modifier
-                        .size(30.dp)
-                    )
-                    Icon(
-                      imageVector = Icons.Default.History,
-                      contentDescription = "arrow right",
-                      tint = Blue700,
-                      modifier = Modifier
-                        .size(30.dp)
-                    )
+                    Icon(imageVector = Icons.Default.Call, contentDescription = "arrow right", tint = Blue700, modifier = Modifier.size(30.dp))
+                    Icon(imageVector = Icons.Default.LocationOn, contentDescription = "arrow right", tint = Blue700, modifier = Modifier.size(30.dp))
+                    Icon(imageVector = Icons.Default.EventRepeat, contentDescription = "arrow right", tint = Blue700, modifier = Modifier.size(30.dp))
+                    Icon(imageVector = Icons.Default.History, contentDescription = "arrow right", tint = Blue700, modifier = Modifier.size(30.dp))
                   }
                 }
               }

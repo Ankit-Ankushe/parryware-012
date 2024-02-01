@@ -1,7 +1,9 @@
 package com.example.parrywareapp.ui.components.serviceCallForm1
 
+import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -9,7 +11,6 @@ import androidx.compose.material.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.PhotoCamera
-import androidx.compose.material3.Divider
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -22,12 +23,62 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.parrywareapp.R
+import com.example.parrywareapp.ui.components.AlertSingleChoiceView
+import com.example.parrywareapp.ui.components.BottomSheet
 import com.example.parrywareapp.ui.theme.*
+import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
 @Composable
-fun WorkDetails() {
+fun WorkDetails(customViewModel: CustomViewModel, context: Context) {
+  val appState by customViewModel._stateFlow.collectAsState()
+
+  LaunchedEffect(Unit){
+    customViewModel.getDefectAndRepairCodes()
+  }
+
+  val showSingleDialog = remember { mutableStateOf(false) }
+  val showBottomSheet = remember { mutableStateOf(false) }
+  val dialogTitle = remember { mutableStateOf("") }
+  val dialogOptionArray = remember { mutableStateListOf<String>() }
+  val (selectedDefectCode, setSelectedDefectCode) = remember { mutableStateOf("") }
+  val (selectedRepairCode, setSelectedRepairCode) = remember { mutableStateOf("") }
+  val (selectedVisitStatus, setSelectedVisitStatus) = remember { mutableStateOf("Closed") }
   var modelChange by remember { mutableStateOf("") }
   var remarks by remember { mutableStateOf("") }
+
+  fun onDropDownArrowClicked(title:String, optionArray: List<String> = listOf()){
+    showSingleDialog.value =true
+    dialogTitle.value = title
+    if(title == "DEFECT CODE"){
+      val defectNames = appState.defectCodes.map { it.DefectName }
+      dialogOptionArray.clear()
+      dialogOptionArray.addAll(defectNames)
+    }else if(title == "REPAIR CODE"){
+      val repairNames = appState.repairCodes.map { it.RepairDesc }
+      dialogOptionArray.clear()
+      dialogOptionArray.addAll(repairNames)
+    }else{
+      dialogOptionArray.clear()
+      dialogOptionArray.addAll(optionArray)
+    }
+  }
+
+  if(showSingleDialog.value){
+    Column(Modifier.fillMaxHeight(0.5f)) {
+      if(dialogTitle.value == "DEFECT CODE"){
+        AlertSingleChoiceView(state = showSingleDialog, title = dialogTitle.value, optionArray = dialogOptionArray, setSelectedOption = setSelectedDefectCode, selectedOption = selectedDefectCode)
+      }else if(dialogTitle.value == "REPAIR CODE"){
+        AlertSingleChoiceView(state = showSingleDialog, title = dialogTitle.value, optionArray = dialogOptionArray, setSelectedOption = setSelectedRepairCode, selectedOption = selectedRepairCode)
+      }else if(dialogTitle.value == "VISIT STATUS"){
+        AlertSingleChoiceView(state = showSingleDialog, title = dialogTitle.value, optionArray = dialogOptionArray, setSelectedOption = setSelectedVisitStatus, selectedOption = selectedVisitStatus)
+      }
+    }
+  }
+
+  if(showBottomSheet.value){
+    BottomSheet(showBottomSheet, "Product Details", customViewModel, context)
+  }
+
   Column(modifier = Modifier.fillMaxWidth(0.9f).shadow(elevation = 10.dp, RoundedCornerShape(5.dp)).background(Color.White).padding(7.dp, 0.dp),
   ) {
     Column(modifier = Modifier.fillMaxWidth()
@@ -35,48 +86,45 @@ fun WorkDetails() {
       Text(text = "WORK DETAILS", Modifier.padding(0.dp, 5.dp), Blue700, fontWeight = FontWeight.W700)
     }
     Spacer(modifier = Modifier.height(10.dp))
-    Row(Modifier.fillMaxWidth()
+    Row(Modifier.fillMaxWidth(),verticalAlignment = Alignment.CenterVertically
     ) {
       Text(text = stringResource(R.string.model_change).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
       Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
       Row(modifier = Modifier.height(40.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween
       ) {
-        BasicTextField(
-          modifier = Modifier.clip(RoundedCornerShape(50.dp)).border(1.dp, Grey700, RoundedCornerShape(50.dp)).padding(10.dp).background(Color.White, MaterialTheme.shapes.small,).fillMaxWidth(),
-          value = modelChange,
-          onValueChange = { modelChange = it },
-          singleLine = true,
-          cursorBrush = SolidColor(Color.Gray),
-          textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp, background = Color.White,),
-        )
+        BasicTextField(modifier = Modifier.clip(RoundedCornerShape(50.dp)).border(1.dp, Grey700, RoundedCornerShape(50.dp)).padding(10.dp).background(Color.White, MaterialTheme.shapes.small,).fillMaxWidth(), value = modelChange, onValueChange = { modelChange = it }, singleLine = true, cursorBrush = SolidColor(Color.Gray), textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp, background = Color.White,),)
       }
     }
     Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
-    Row(Modifier.fillMaxWidth()
+    //    Dialog Row
+    Row(Modifier.fillMaxWidth(),verticalAlignment = Alignment.CenterVertically
     ) {
       Text(text = stringResource(R.string.defect_code).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
       Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
-      Row(modifier = Modifier, horizontalArrangement = Arrangement.SpaceBetween
+      Row(modifier = Modifier.clickable { onDropDownArrowClicked("DEFECT CODE") }, horizontalArrangement = Arrangement.SpaceBetween
       ) {
-        Text(text = "-SELECT-", Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
+        val text = selectedDefectCode.takeIf { it.isNotEmpty() }?.toUpperCase() ?: "-SELECT-"
+        Text(text = text, Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
         Icon(imageVector = Icons.Default.ArrowDropDown, contentDescription = "drop down arrow",tint = Color.Black)
       }
     }
     Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
-    Row(Modifier.fillMaxWidth()
+    //    Dialog Row
+    Row(Modifier.fillMaxWidth(),verticalAlignment = Alignment.CenterVertically
     ) {
       Text(text = stringResource(R.string.repair_code).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
       Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
-      Row(modifier = Modifier, horizontalArrangement = Arrangement.SpaceBetween
+      Row(modifier = Modifier.clickable { onDropDownArrowClicked("REPAIR CODE",) }, horizontalArrangement = Arrangement.SpaceBetween
       ) {
-        Text(text = "-SELECT-", Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
+        val text = selectedRepairCode.takeIf { it.isNotEmpty() }?.toUpperCase() ?: "-SELECT-"
+        Text(text =text, Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
         Icon(imageVector = Icons.Default.ArrowDropDown, contentDescription = "drop down arrow",tint = Color.Black)
       }
     }
     Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
-    Row(Modifier.fillMaxWidth()
+    Row(Modifier.fillMaxWidth(),verticalAlignment = Alignment.CenterVertically
     ) {
-      Button(onClick = { /*TODO*/ }, colors = ButtonDefaults.buttonColors(Blue700)
+      Button(onClick = { showBottomSheet.value = true }, colors = ButtonDefaults.buttonColors(Blue700)
       ) {
         Row(verticalAlignment = Alignment.CenterVertically
         ) {
@@ -87,31 +135,26 @@ fun WorkDetails() {
       }
     }
     Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
-    Row(Modifier.fillMaxWidth()
+    //    Dialog Row
+    Row(Modifier.fillMaxWidth(),verticalAlignment = Alignment.CenterVertically
     ) {
       Text(text = stringResource(R.string.visit_status).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
       Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
-      Row(modifier = Modifier, horizontalArrangement = Arrangement.SpaceBetween
+      Row(modifier = Modifier.clickable { onDropDownArrowClicked("VISIT STATUS", listOf("Closed","Revisit","Cancelled")) }, horizontalArrangement = Arrangement.SpaceBetween
       ) {
-        Text(text = "CLOSED", Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
+        val text = selectedVisitStatus.takeIf { it.isNotEmpty() }?.toUpperCase() ?: "-SELECT-"
+        Text(text = text, Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
         Icon(imageVector = Icons.Default.ArrowDropDown, contentDescription = "drop down arrow",tint = Color.Black)
       }
     }
     Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
-    Row(Modifier.fillMaxWidth()
+    Row(Modifier.fillMaxWidth(),verticalAlignment = Alignment.CenterVertically
     ) {
       Text(text = stringResource(R.string.remarks).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
       Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
       Row(modifier = Modifier.height(40.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween
       ) {
-        BasicTextField(
-          modifier = Modifier.clip(RoundedCornerShape(50.dp)).border(1.dp, Grey700, RoundedCornerShape(50.dp)).padding(10.dp).background(Color.White, MaterialTheme.shapes.small,).fillMaxWidth(),
-          value = remarks,
-          onValueChange = { remarks = it },
-          singleLine = true,
-          cursorBrush = SolidColor(Grey900),
-          textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp),
-        )
+        BasicTextField(modifier = Modifier.clip(RoundedCornerShape(50.dp)).border(1.dp, Grey700, RoundedCornerShape(50.dp)).padding(10.dp).background(Color.White, MaterialTheme.shapes.small,).fillMaxWidth(), value = remarks, onValueChange = { remarks = it }, singleLine = true, cursorBrush = SolidColor(Grey900), textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp),)
       }
     }
     Divider(Modifier.padding(0.dp, 5.dp), DividerColor)

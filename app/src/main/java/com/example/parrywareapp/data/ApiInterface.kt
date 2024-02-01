@@ -33,6 +33,8 @@ public interface ApiInterface {
     suspend fun getAllocatedAndRevisitCalls(
         @Body requestBody: GetAllocatedAndRevisitCallsRequest
     ): Response<GetAllocatedAndRevisitCallsApiResponse>
+    @GET("/api/DefectRepair/GetData")
+    suspend fun getDefectAndRepairCodes(): Response<FetchDefectAndRepairCodesApiResponse>
 }
 
 object ApiInterfaceFactory {

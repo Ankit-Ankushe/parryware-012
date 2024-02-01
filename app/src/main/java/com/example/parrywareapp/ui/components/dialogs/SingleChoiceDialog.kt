@@ -1,7 +1,7 @@
 package com.example.parrywareapp.ui.components
 
+import android.util.Log
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
@@ -25,17 +25,28 @@ import com.example.parrywareapp.ui.theme.*
 @Composable
 fun AlertSingleChoiceView(
   state: MutableState<Boolean>,
+  optionArray: List<String>,
+  title: String,
+  setSelectedOption: (String) -> Unit,
+  selectedOption : String,
 ) {
-  CommonDialog(
-    title = "Select Status", state = state
-  ) { SingleChoiceView(state) }
+  Log.d("option array", optionArray.joinToString() + title)
+  CommonDialog(title = title, state = state) {
+    SingleChoiceView(state,optionArray,title,setSelectedOption,selectedOption)
+  }
 }
 
 @Composable
-fun SingleChoiceView(state: MutableState<Boolean>) {
-  val optionArray =
-    listOf<String>("open", "closed", "on hold", "closed", "on hold")
-  val (selectedOption, onOptionSelected) = remember { mutableStateOf("") }
+fun SingleChoiceView(
+  state: MutableState<Boolean>,
+  optionArray: List<String>,
+  title: String,
+  setSelectedOption: (String) -> Unit,
+  selectedOption : String,
+) {
+//  val optionArray =
+//    listOf<String>("open", "closed", "on hold", "closed", "on hold")
+//  val (selectedOption, onOptionSelected) = remember { mutableStateOf("") }
 
   fun getLengthOfOptionArray(): Boolean {
     return optionArray.size > 5
@@ -44,7 +55,7 @@ fun SingleChoiceView(state: MutableState<Boolean>) {
   ) {
     Column(modifier = Modifier.fillMaxWidth()) {
       Column(modifier = Modifier.padding(20.dp, 7.dp)) {
-        Text(text = "Select Status", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color.Black) }
+        Text(text = title, fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color.Black) }
         Divider(color = Grey200)
       }
     Column(modifier =
@@ -57,11 +68,13 @@ fun SingleChoiceView(state: MutableState<Boolean>) {
         Row(Modifier.fillMaxWidth()
             .selectable(
               selected = (text == selectedOption),
-              onClick = { onOptionSelected(text) }), verticalAlignment = Alignment.CenterVertically
+              onClick = {
+                setSelectedOption(text)
+              }), verticalAlignment = Alignment.CenterVertically
         ) {
           RadioButton(
             selected = (text == selectedOption),
-            onClick = { onOptionSelected(text) },
+            onClick = { setSelectedOption(text) },
             colors = RadioButtonDefaults.colors(Blue700, Grey700)
           )
           Text(
