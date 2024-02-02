@@ -40,10 +40,27 @@ class CustomViewModel : ViewModel() {
             newState
         }
     }
-    fun onImageSelected(selectedImageUris: List<Uri>) {
+    fun onImageSelected(sourceButton: String, selectedImageUris: List<Uri>) {
+        if(sourceButton == "Purchase Details"){
+            _uiState.update { currentState: AppState ->
+                val newState = currentState.copy(
+                    purchaseDetailsSelectedImageUris = selectedImageUris
+                )
+                newState
+            }
+        }else{
+            _uiState.update { currentState: AppState ->
+                val newState = currentState.copy(
+                    productDetailsSelectedImageUris = selectedImageUris
+                )
+                newState
+            }
+        }
+    }
+    fun onVideoSelected(selectedVideoUris: List<Uri>){
         _uiState.update { currentState: AppState ->
             val newState = currentState.copy(
-                selectedImageUris = selectedImageUris
+                productDetailsSelectedVideoUris = selectedVideoUris
             )
             newState
         }

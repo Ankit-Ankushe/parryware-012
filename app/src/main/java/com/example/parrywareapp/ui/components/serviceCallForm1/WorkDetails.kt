@@ -1,15 +1,22 @@
 package com.example.parrywareapp.ui.components.serviceCallForm1
 
 import android.content.Context
+import android.net.Uri
+import android.os.Build
+import androidx.annotation.RequiresApi
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.Cancel
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -18,16 +25,22 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
 import com.example.parrywareapp.R
+import com.example.parrywareapp.openVideoPlayer
 import com.example.parrywareapp.ui.components.AlertSingleChoiceView
 import com.example.parrywareapp.ui.components.BottomSheet
+import com.example.parrywareapp.ui.components.dialogs.ImageDialog
 import com.example.parrywareapp.ui.theme.*
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
+@RequiresApi(Build.VERSION_CODES.S)
 @Composable
 fun WorkDetails(customViewModel: CustomViewModel, context: Context) {
   val appState by customViewModel._stateFlow.collectAsState()
@@ -45,6 +58,8 @@ fun WorkDetails(customViewModel: CustomViewModel, context: Context) {
   val (selectedVisitStatus, setSelectedVisitStatus) = remember { mutableStateOf("Closed") }
   var modelChange by remember { mutableStateOf("") }
   var remarks by remember { mutableStateOf("") }
+  val (selectedPreviewUri,setSelectedPreviewUri) = remember { mutableStateOf<Uri?>(null) }
+  val showImageDialog = remember { mutableStateOf(false) }
 
   fun onDropDownArrowClicked(title:String, optionArray: List<String> = listOf()){
     showSingleDialog.value =true
@@ -78,8 +93,38 @@ fun WorkDetails(customViewModel: CustomViewModel, context: Context) {
   if(showBottomSheet.value){
     BottomSheet(showBottomSheet, "Product Details", customViewModel, context)
   }
+  fun removeImageFromSelectedImages(uri: Uri) {
+    val newArr :  MutableList<Uri> = mutableListOf()
+    appState.productDetailsSelectedImageUris.forEach {
+      if(it !== uri){
+        newArr.add(it)
+      }
+    }
+    customViewModel.onImageSelected("Product Details", newArr)
+  }
+  fun removeVideoFromSelectedVideos(uri: Uri){
+    val newArr :  MutableList<Uri> = mutableListOf()
+    appState.productDetailsSelectedVideoUris.forEach {
+      if(it !== uri){
+        newArr.add(it)
+      }
+    }
+    customViewModel.onVideoSelected( newArr)
 
-  Column(modifier = Modifier.fillMaxWidth(0.9f).shadow(elevation = 10.dp, RoundedCornerShape(5.dp)).background(Color.White).padding(7.dp, 0.dp),
+  }
+  fun showImagePreview(uri: Uri) {
+    setSelectedPreviewUri(uri)
+    showImageDialog.value = true
+  }
+  if(showImageDialog.value){
+    ImageDialog(uri = selectedPreviewUri!!, state = showImageDialog)
+  }
+
+  Column(modifier = Modifier
+    .fillMaxWidth(0.9f)
+    .shadow(elevation = 10.dp, RoundedCornerShape(5.dp))
+    .background(Color.White)
+    .padding(7.dp, 0.dp),
   ) {
     Column(modifier = Modifier.fillMaxWidth()
     ) {
@@ -92,7 +137,12 @@ fun WorkDetails(customViewModel: CustomViewModel, context: Context) {
       Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
       Row(modifier = Modifier.height(40.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween
       ) {
-        BasicTextField(modifier = Modifier.clip(RoundedCornerShape(50.dp)).border(1.dp, Grey700, RoundedCornerShape(50.dp)).padding(10.dp).background(Color.White, MaterialTheme.shapes.small,).fillMaxWidth(), value = modelChange, onValueChange = { modelChange = it }, singleLine = true, cursorBrush = SolidColor(Color.Gray), textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp, background = Color.White,),)
+        BasicTextField(modifier = Modifier
+          .clip(RoundedCornerShape(50.dp))
+          .border(1.dp, Grey700, RoundedCornerShape(50.dp))
+          .padding(10.dp)
+          .background(Color.White, MaterialTheme.shapes.small,)
+          .fillMaxWidth(), value = modelChange, onValueChange = { modelChange = it }, singleLine = true, cursorBrush = SolidColor(Color.Gray), textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp, background = Color.White,),)
       }
     }
     Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
@@ -121,19 +171,7 @@ fun WorkDetails(customViewModel: CustomViewModel, context: Context) {
         Icon(imageVector = Icons.Default.ArrowDropDown, contentDescription = "drop down arrow",tint = Color.Black)
       }
     }
-    Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
-    Row(Modifier.fillMaxWidth(),verticalAlignment = Alignment.CenterVertically
-    ) {
-      Button(onClick = { showBottomSheet.value = true }, colors = ButtonDefaults.buttonColors(Blue700)
-      ) {
-        Row(verticalAlignment = Alignment.CenterVertically
-        ) {
-          Icon(imageVector = Icons.Default.PhotoCamera, contentDescription = "Camera", tint = Color.White)
-          Spacer(modifier = Modifier.width(20.dp))
-          Text(text = "UPLOAD PRODUCT DETAILS", color = Color.White)
-        }
-      }
-    }
+
     Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
     //    Dialog Row
     Row(Modifier.fillMaxWidth(),verticalAlignment = Alignment.CenterVertically
@@ -154,9 +192,76 @@ fun WorkDetails(customViewModel: CustomViewModel, context: Context) {
       Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
       Row(modifier = Modifier.height(40.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween
       ) {
-        BasicTextField(modifier = Modifier.clip(RoundedCornerShape(50.dp)).border(1.dp, Grey700, RoundedCornerShape(50.dp)).padding(10.dp).background(Color.White, MaterialTheme.shapes.small,).fillMaxWidth(), value = remarks, onValueChange = { remarks = it }, singleLine = true, cursorBrush = SolidColor(Grey900), textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp),)
+        BasicTextField(modifier = Modifier
+          .clip(RoundedCornerShape(50.dp))
+          .border(1.dp, Grey700, RoundedCornerShape(50.dp))
+          .padding(10.dp)
+          .background(Color.White, MaterialTheme.shapes.small,)
+          .fillMaxWidth(), value = remarks, onValueChange = { remarks = it }, singleLine = true, cursorBrush = SolidColor(Grey900), textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp),)
       }
     }
+    Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
+    Row(Modifier.fillMaxWidth(),verticalAlignment = Alignment.CenterVertically
+    ) {
+      Button(onClick = { showBottomSheet.value = true }, colors = ButtonDefaults.buttonColors(Blue700)
+      ) {
+        Row(verticalAlignment = Alignment.CenterVertically
+        ) {
+          Icon(imageVector = Icons.Default.PhotoCamera, contentDescription = "Camera", tint = Color.White)
+          Spacer(modifier = Modifier.width(20.dp))
+          Text(text = "UPLOAD PRODUCT DETAILS", color = Color.White)
+        }
+      }
+    }
+    if(appState.productDetailsSelectedImageUris.isNotEmpty()||appState.productDetailsSelectedVideoUris.isNotEmpty()){
+      Spacer(modifier = Modifier.height(5.dp))
+      LazyRow(){
+        items(appState.productDetailsSelectedImageUris){ uri ->
+          Box(modifier = Modifier.clickable { showImagePreview(uri) }
+          ) {
+            AsyncImage(model = uri, contentDescription = null, modifier = Modifier.size(100.dp), contentScale = ContentScale.Crop)
+            Box(modifier = Modifier
+              .padding(75.dp, 0.dp, 0.dp, 0.dp)
+              .fillMaxWidth()
+              .clickable { removeImageFromSelectedImages(uri) }
+            ) {
+              Icon(imageVector = Icons.Filled.Cancel, contentDescription = null, tint = Color.White)
+            }
+          }
+          Spacer(modifier = Modifier.width(10.dp))
+        }
+      }
+      if(appState.productDetailsSelectedVideoUris.isNotEmpty()){
+        Spacer(modifier = Modifier.height(10.dp))
+        LazyRow(){
+          items(appState.productDetailsSelectedVideoUris){ uri ->
+            Box(modifier = Modifier.clickable {
+              uri.openVideoPlayer(context)
+            }
+              .background(Color.Black)
+            ) {
+              Image(
+                painter = painterResource(id = R.drawable.play_icon),
+                contentDescription = null,
+                modifier = Modifier.size(100.dp)
+                  .padding(20.dp),
+                contentScale = ContentScale.Crop
+              )
+              Box(modifier = Modifier
+                .padding(75.dp, 0.dp, 0.dp, 0.dp)
+                .fillMaxWidth()
+                .clickable { removeVideoFromSelectedVideos(uri) }
+              ) {
+                Icon(imageVector = Icons.Filled.Cancel, contentDescription = null, tint = Color.White)
+              }
+            }
+            Spacer(modifier = Modifier.width(10.dp))
+          }
+        }
+      }
+    }
+
+
     Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
   }
 }

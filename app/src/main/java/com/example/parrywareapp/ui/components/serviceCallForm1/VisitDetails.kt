@@ -2,8 +2,8 @@ package com.example.parrywareapp.ui.components.serviceCallForm1
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.media.AsyncPlayer
 import android.net.Uri
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -78,12 +78,12 @@ fun VisitDetails(customViewModel: CustomViewModel, context: Context) {
   }
   fun removeImageFromSelectedImages(uri: Uri) {
     val newArr :  MutableList<Uri> = mutableListOf()
-    appState.selectedImageUris.forEach {
+    appState.purchaseDetailsSelectedImageUris.forEach {
       if(it !== uri){
         newArr.add(it)
       }
     }
-    customViewModel.onImageSelected(newArr)
+    customViewModel.onImageSelected("Purchase Details", newArr)
   }
   fun showImagePreview(uri: Uri) {
     setSelectedPreviewUri(uri)
@@ -175,34 +175,18 @@ fun VisitDetails(customViewModel: CustomViewModel, context: Context) {
         }
       }
     }
-    Log.d("imagesUris",appState.selectedImageUris.joinToString())
-    if(appState.selectedImageUris.isNotEmpty()){
-      showBottomSheet.value = false
+    if(appState.purchaseDetailsSelectedImageUris.isNotEmpty()){
+      Spacer(modifier = Modifier.height(5.dp))
       LazyRow(){
-        items(appState.selectedImageUris){ uri ->
-          Box(
-            modifier = Modifier
-              .clickable {
-                showImagePreview(uri)
-              }
+        items(appState.purchaseDetailsSelectedImageUris){ uri ->
+          Box(modifier = Modifier.clickable { showImagePreview(uri) }
           ) {
-            AsyncImage(
-              model = uri,
-              contentDescription = null,
-              modifier = Modifier.size(100.dp),
-              contentScale = ContentScale.Crop
-            )
-            Box(modifier = Modifier
-              .padding(75.dp, 0.dp, 0.dp, 0.dp)
-              .fillMaxWidth()
-              .clickable {
-                removeImageFromSelectedImages(uri)
-              }
+            AsyncImage(model = uri, contentDescription = null, modifier = Modifier.size(100.dp), contentScale = ContentScale.Crop)
+            Box(modifier = Modifier.padding(75.dp, 0.dp, 0.dp, 0.dp).fillMaxWidth().clickable { removeImageFromSelectedImages(uri) }
             ) {
               Icon(imageVector = Icons.Filled.Cancel, contentDescription = null, tint = Color.White)
             }
           }
-
           Spacer(modifier = Modifier.width(10.dp))
         }
       }

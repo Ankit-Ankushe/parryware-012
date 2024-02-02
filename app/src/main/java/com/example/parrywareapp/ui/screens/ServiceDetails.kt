@@ -22,10 +22,11 @@ fun ServiceDetails(customViewModel: CustomViewModel, navHostController: NavHostC
         modifier = Modifier
             .fillMaxSize()
     ) {
+        Spacer(modifier = Modifier.height(20.dp))
         ComplaintDetails(appState.selectedCall, true)
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(20.dp))
         ReplacementDetails()
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(20.dp))
         ProductCategoryDetails()
     }
 }

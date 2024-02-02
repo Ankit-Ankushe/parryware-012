@@ -22,5 +22,7 @@ data class AppState(
     val selectedCall: Call = Call(),
     val defectCodes : List<Defect> = listOf(),
     val repairCodes : List<Repair> = listOf(),
-    val selectedImageUris: List<Uri> = listOf()
+    val purchaseDetailsSelectedImageUris: List<Uri> = listOf(),
+    val productDetailsSelectedImageUris: List<Uri> = listOf(),
+    val productDetailsSelectedVideoUris : List<Uri> = listOf(),
 )
