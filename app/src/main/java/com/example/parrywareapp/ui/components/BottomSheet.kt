@@ -7,6 +7,7 @@ import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Build
 import android.util.Log
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -100,6 +101,7 @@ fun Content(
       appState.productDetailsSelectedImageUris + uris
     }
     imageDone = true
+    Toast.makeText(context,"Image Added successfully", Toast.LENGTH_SHORT).show()
   }
 
   // CAMERA IMAGE CAPTURE
@@ -120,6 +122,7 @@ fun Content(
       appState.productDetailsSelectedImageUris + uri
     }
     imageDone = true
+    Toast.makeText(context,"Image Added successfully", Toast.LENGTH_SHORT).show()
   }
 
   // CAMERA Video CAPTURE
@@ -133,6 +136,7 @@ fun Content(
       videoCaptured = null
     }
     imageDone = true
+    Toast.makeText(context,"Video Added successfully", Toast.LENGTH_SHORT).show()
   }
   var videoFile by remember {
     mutableStateOf<File?>(null)

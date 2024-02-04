@@ -3,6 +3,7 @@ package com.example.parrywareapp.ui.components.serviceCallForm1
 import android.content.Context
 import android.net.Uri
 import android.os.Build
+import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -101,6 +102,7 @@ fun WorkDetails(customViewModel: CustomViewModel, context: Context) {
       }
     }
     customViewModel.onImageSelected("Product Details", newArr)
+    Toast.makeText(context,"Image removed successfully",Toast.LENGTH_SHORT).show()
   }
   fun removeVideoFromSelectedVideos(uri: Uri){
     val newArr :  MutableList<Uri> = mutableListOf()
@@ -110,7 +112,7 @@ fun WorkDetails(customViewModel: CustomViewModel, context: Context) {
       }
     }
     customViewModel.onVideoSelected( newArr)
-
+    Toast.makeText(context,"Video removed successfully",Toast.LENGTH_SHORT).show()
   }
   fun showImagePreview(uri: Uri) {
     setSelectedPreviewUri(uri)

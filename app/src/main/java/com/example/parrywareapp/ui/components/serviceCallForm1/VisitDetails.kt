@@ -4,6 +4,9 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.media.AsyncPlayer
 import android.net.Uri
+import android.os.Build
+import android.widget.Toast
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -40,6 +43,7 @@ import com.example.parrywareapp.ui.theme.Grey700
 import com.example.parrywareapp.ui.theme.Grey900
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
+@RequiresApi(Build.VERSION_CODES.S)
 @SuppressLint("UnrememberedMutableState")
 @Composable
 fun VisitDetails(customViewModel: CustomViewModel, context: Context) {
@@ -84,6 +88,7 @@ fun VisitDetails(customViewModel: CustomViewModel, context: Context) {
       }
     }
     customViewModel.onImageSelected("Purchase Details", newArr)
+    Toast.makeText(context,"Image removed successfully", Toast.LENGTH_SHORT).show()
   }
   fun showImagePreview(uri: Uri) {
     setSelectedPreviewUri(uri)

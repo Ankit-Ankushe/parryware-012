@@ -78,7 +78,6 @@ dependencies {
 //    implementation 'androidx.hilt:hilt-navigation-compose:1.1.0-alpha01'
 
     implementation("androidx.compose.material3:material3:1.0.1")
-//    implementation("androidx.compose.material3:material3:1.2.0-alpha01")
     implementation("androidx.compose.material3:material3-window-size-class:1.0.1")
 
     // google play service
