@@ -23,9 +23,9 @@ fun ServiceDetails(customViewModel: CustomViewModel, navHostController: NavHostC
             .fillMaxSize()
     ) {
         Spacer(modifier = Modifier.height(20.dp))
-        ComplaintDetails(appState.selectedCall, true)
+        ComplaintDetails(customViewModel, true)
         Spacer(modifier = Modifier.height(20.dp))
-        ReplacementDetails()
+        ReplacementDetails(customViewModel)
         Spacer(modifier = Modifier.height(20.dp))
         ProductCategoryDetails()
     }

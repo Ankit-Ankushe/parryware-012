@@ -1,6 +1,9 @@
 package com.example.parrywareapp.ui.screens
 
+import android.annotation.SuppressLint
 import android.content.Context
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -19,6 +22,8 @@ import com.example.parrywareapp.ui.components.serviceCallForm1.*
 import com.example.parrywareapp.ui.theme.Blue100
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
+@SuppressLint("SuspiciousIndentation")
+@RequiresApi(Build.VERSION_CODES.S)
 @Composable
 fun ServiceCallForm1(
   customViewModel: CustomViewModel,
@@ -26,7 +31,9 @@ fun ServiceCallForm1(
   context: Context
 ) {
   val appState by customViewModel._stateFlow.collectAsState()
-  val singleDialog = remember { mutableStateOf(false) }
+  val form1Submit = remember { mutableStateOf(false) }
+  val nextButtonClicked = remember { mutableStateOf(false) }
+  val showVisitDetails = remember { mutableStateOf(true) }
 
 
   Column(
@@ -38,38 +45,57 @@ fun ServiceCallForm1(
     horizontalAlignment = Alignment.CenterHorizontally
   ) {
     Spacer(modifier = Modifier.height(20.dp))
-    ComplaintDetails(appState.selectedCall, true)
+    ComplaintDetails(customViewModel, false)
     Spacer(modifier = Modifier.height(20.dp))
-    ReplacementDetails()
+    ReplacementDetails(customViewModel)
     Spacer(modifier = Modifier.height(20.dp))
-    OldBillsDetails()
+    OldBillsDetails(customViewModel)
     Spacer(modifier = Modifier.height(20.dp))
-    VisitDetails(customViewModel,context)
-    Spacer(modifier = Modifier.height(20.dp))
-    WorkDetails(customViewModel,context)
+    if(showVisitDetails.value){
+      VisitDetails(customViewModel,context,nextButtonClicked)
+      Spacer(modifier = Modifier.height(20.dp))
+    }
+    WorkDetails(customViewModel,context,showVisitDetails,form1Submit,nextButtonClicked)
     Spacer(modifier = Modifier.height(20.dp))
 
-    Column(
-      modifier = Modifier
-        .fillMaxWidth()
-        .background(Color.White)
-        .padding(0.dp, 10.dp),
-      horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-      Button(onClick = {singleDialog.value = true  },
-        modifier = Modifier
-          .fillMaxWidth(0.5f),
-        colors = ButtonDefaults.buttonColors(Blue100),
-        shape = RoundedCornerShape(50.dp)
-      ) {
-        Text(text = "SUBMIT",color = Color.White)
-      }
-    }
+   if(showVisitDetails.value){
+     Column(
+       modifier = Modifier
+         .fillMaxWidth()
+         .background(Color.White)
+         .padding(0.dp, 10.dp),
+       horizontalAlignment = Alignment.CenterHorizontally
+     ) {
+       Button(onClick = {
+         nextButtonClicked.value =true
+           navController.navigate("serviceCallForm2") },
+         modifier = Modifier
+           .fillMaxWidth(0.5f),
+         colors = ButtonDefaults.buttonColors(Blue100),
+         shape = RoundedCornerShape(50.dp)
+       ) {
+         Text(text = "NEXT",color = Color.White)
+       }
+     }
+   }else{
+     Column(
+       modifier = Modifier
+         .fillMaxWidth()
+         .background(Color.White)
+         .padding(0.dp, 10.dp),
+       horizontalAlignment = Alignment.CenterHorizontally
+     ) {
+       Button(onClick = {form1Submit.value = true },
+         modifier = Modifier
+           .fillMaxWidth(0.5f),
+         colors = ButtonDefaults.buttonColors(Blue100),
+         shape = RoundedCornerShape(50.dp)
+       ) {
+         Text(text = "SUBMIT",color = Color.White)
+       }
+     }
+   }
 
   }
-//  if(singleDialog.value){
-//    Column(Modifier.fillMaxHeight(0.5f)) {
-//      AlertSingleChoiceView(state = singleDialog, title = "dialogTitle", optionArray = listOf("in","out"))
-//    }
-//  }
+
 }

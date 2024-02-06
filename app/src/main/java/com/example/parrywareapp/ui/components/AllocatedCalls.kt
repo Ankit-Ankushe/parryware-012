@@ -34,8 +34,11 @@ fun AllocatedCalls(customViewModel: CustomViewModel, navController: NavHostContr
   var showLoader by remember { mutableStateOf(false) }
 
   fun onArrowClicked(call: Call) {
-    customViewModel.onCallSelected(call)
-    navController.navigate("serviceCallForm1")
+    customViewModel.getComplaintDetails(call.ComplaintID.toLong()){
+      if(it){
+        navController.navigate("serviceCallForm1")
+      }
+    }
   }
 
   Column(verticalArrangement = Arrangement.Center,horizontalAlignment = Alignment.CenterHorizontally) {

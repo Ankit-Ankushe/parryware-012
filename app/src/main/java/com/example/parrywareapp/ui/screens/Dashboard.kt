@@ -19,6 +19,11 @@ import com.example.parrywareapp.ui.viewModel.CustomViewModel
 fun Dashboard(customViewModel: CustomViewModel, navController: NavHostController) {
   val appState by customViewModel._stateFlow.collectAsState()
   LaunchedEffect(Unit) {
+   customViewModel.onImageSelected("Dashboard", listOf())
+    customViewModel.onVideoSelected(listOf())
+  }
+  LaunchedEffect(Unit) {
+    customViewModel.getProfileDetails(appState.mobileNo)
     customViewModel.getPlumberId(appState.mobileNo) { plumberId ->
       if (plumberId != 0) {
         customViewModel.getAllocatedAndRevisitCalls(plumberId)

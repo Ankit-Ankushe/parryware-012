@@ -25,4 +25,8 @@ data class AppState(
     val purchaseDetailsSelectedImageUris: List<Uri> = listOf(),
     val productDetailsSelectedImageUris: List<Uri> = listOf(),
     val productDetailsSelectedVideoUris : List<Uri> = listOf(),
+    val productCategoryDetails : ProductCategoryDetails = ProductCategoryDetails(),
+    val complaintDetails : ComplaintDetails = ComplaintDetails(),
+    val serviceCallWorkDetails : ServiceCallWorkDetails = ServiceCallWorkDetails(),
+    val serviceCallVisitDetails : ServiceCallVisitDetails = ServiceCallVisitDetails()
 )
