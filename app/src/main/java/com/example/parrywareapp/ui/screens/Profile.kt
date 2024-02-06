@@ -11,9 +11,12 @@ import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -42,12 +45,16 @@ fun Profile(customViewModel: CustomViewModel, navHostController: NavHostControll
 
 @Composable
 private fun ProfileDetailsCard(profileDetails: Plumber) {
+    val scrollState = rememberScrollState()
+
     Box(
         modifier = Modifier
             .fillMaxHeight(0.91f)
             .fillMaxWidth(1f)
             .background(color = Color.White)
             .padding(14.dp)
+            .verticalScroll(scrollState)
+
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -57,12 +64,19 @@ private fun ProfileDetailsCard(profileDetails: Plumber) {
             ProfileHeader(profileDetails.PlumberName)
             Spacer(modifier = Modifier.height(18.dp))
             ProfileContent(stringResource(R.string.contact_number), profileDetails.ContactNumber)
+            Spacer(modifier = Modifier.height(8.dp))
             ProfileContent(stringResource(R.string.address),profileDetails.Address)
+            Spacer(modifier = Modifier.height(8.dp))
             ProfileContent(stringResource(R.string.city),profileDetails.City)
+            Spacer(modifier = Modifier.height(8.dp))
             ProfileContent(stringResource(R.string.pincode), profileDetails.Pincode)
+            Spacer(modifier = Modifier.height(8.dp))
             ProfileContent(stringResource(R.string.landmark), "NA")
+            Spacer(modifier = Modifier.height(8.dp))
             ProfileContent(stringResource(R.string.alt_mobile_number), "NA")
-        }
+
+
+           }
     }
 }
 
