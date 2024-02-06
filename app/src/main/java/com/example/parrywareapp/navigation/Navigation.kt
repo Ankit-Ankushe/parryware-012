@@ -1,5 +1,6 @@
 package com.example.parrywareapp.navigation
 
+import Help
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Color.rgb
@@ -248,7 +249,7 @@ fun NavigationController(
       Dashboard(customViewModel, navController)
     }
     composable(ParrywareTechnicianNavItems.Help.route) {
-      Try(customViewModel, navController)
+      Help(customViewModel = customViewModel, navController = navController)
     }
     composable(ParrywareTechnicianNavItems.Notification.route) {
       Notification(customViewModel, navController)
