@@ -4,9 +4,10 @@ import android.content.Context
 import androidx.compose.runtime.Composable
 
 @Composable
-fun ShowAlertDialog(message:String,context:Context,onDismiss:()->Unit ){
+fun ShowAlertDialog(message: String, context: Context, onDismiss: () -> Unit, title: String? = null){
+
     AlertDialog.Builder(context)
-        .setTitle("ALERT")
+        .setTitle(title?:"ALERT")
         .setMessage(message)
         .setPositiveButton("DISMISS") { dialog, which ->
             onDismiss()

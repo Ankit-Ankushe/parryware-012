@@ -44,9 +44,7 @@ fun SingleChoiceView(
   setSelectedOption: (String) -> Unit,
   selectedOption : String,
 ) {
-//  val optionArray =
-//    listOf<String>("open", "closed", "on hold", "closed", "on hold")
-//  val (selectedOption, onOptionSelected) = remember { mutableStateOf("") }
+  val (selectedRow, onRowSelected) = remember { mutableStateOf(selectedOption) }
 
   fun getLengthOfOptionArray(): Boolean {
     return optionArray.size > 5
@@ -67,14 +65,14 @@ fun SingleChoiceView(
       optionArray.forEach { text ->
         Row(Modifier.fillMaxWidth()
             .selectable(
-              selected = (text == selectedOption),
+              selected = (text == selectedRow),
               onClick = {
-                setSelectedOption(text)
+                onRowSelected(text)
               }), verticalAlignment = Alignment.CenterVertically
         ) {
           RadioButton(
-            selected = (text == selectedOption),
-            onClick = { setSelectedOption(text) },
+            selected = (text == selectedRow),
+            onClick = { onRowSelected(text) },
             colors = RadioButtonDefaults.colors(Blue700, Grey700)
           )
           Text(
@@ -98,10 +96,12 @@ fun SingleChoiceView(
         }
         Spacer(modifier = Modifier.width(10.dp))
         Button(
-          onClick = { state.value = false },
+          onClick = {
+            state.value = false
+            setSelectedOption(selectedRow) },
           colors = ButtonDefaults.buttonColors(Blue700, disabledBackgroundColor = Grey200),
           shape = CircleShape,
-          enabled = selectedOption != ""
+          enabled = selectedRow != ""
         ) {
           Text(text = "Ok", color = Color.White)
         }

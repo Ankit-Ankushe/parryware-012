@@ -3,6 +3,7 @@ package com.example.parrywareapp.ui.components.serviceCallForm1
 import android.content.Context
 import android.net.Uri
 import android.os.Build
+import android.util.Log
 import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Image
@@ -34,6 +35,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.example.parrywareapp.R
+import com.example.parrywareapp.data.PostCancelledCallRequest
+import com.example.parrywareapp.data.PostRevisitCallRequest
 import com.example.parrywareapp.openVideoPlayer
 import com.example.parrywareapp.ui.components.AlertSingleChoiceView
 import com.example.parrywareapp.ui.components.BottomSheet
@@ -43,8 +46,16 @@ import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
 @RequiresApi(Build.VERSION_CODES.S)
 @Composable
-fun WorkDetails(customViewModel: CustomViewModel, context: Context) {
+fun WorkDetails(
+  customViewModel: CustomViewModel,
+  context: Context,
+  showVisitDetails: MutableState<Boolean>,
+  form1Submit: MutableState<Boolean>,
+  nextButtonClicked: MutableState<Boolean>
+) {
   val appState by customViewModel._stateFlow.collectAsState()
+
+  val selectedCallDetails = appState.complaintDetails.Complaint.firstOrNull()
 
   LaunchedEffect(Unit){
     customViewModel.getDefectAndRepairCodes()
@@ -57,10 +68,12 @@ fun WorkDetails(customViewModel: CustomViewModel, context: Context) {
   val (selectedDefectCode, setSelectedDefectCode) = remember { mutableStateOf("") }
   val (selectedRepairCode, setSelectedRepairCode) = remember { mutableStateOf("") }
   val (selectedVisitStatus, setSelectedVisitStatus) = remember { mutableStateOf("Closed") }
-  var modelChange by remember { mutableStateOf("") }
+  var productChange by remember { mutableStateOf("") }
   var remarks by remember { mutableStateOf("") }
   val (selectedPreviewUri,setSelectedPreviewUri) = remember { mutableStateOf<Uri?>(null) }
   val showImageDialog = remember { mutableStateOf(false) }
+
+  showVisitDetails.value = selectedVisitStatus === "Closed"
 
   fun onDropDownArrowClicked(title:String, optionArray: List<String> = listOf()){
     showSingleDialog.value =true
@@ -90,10 +103,13 @@ fun WorkDetails(customViewModel: CustomViewModel, context: Context) {
       }
     }
   }
-
   if(showBottomSheet.value){
     BottomSheet(showBottomSheet, "Product Details", customViewModel, context)
   }
+  if(showImageDialog.value){
+    ImageDialog(uri = selectedPreviewUri!!, state = showImageDialog)
+  }
+
   fun removeImageFromSelectedImages(uri: Uri) {
     val newArr :  MutableList<Uri> = mutableListOf()
     appState.productDetailsSelectedImageUris.forEach {
@@ -118,8 +134,68 @@ fun WorkDetails(customViewModel: CustomViewModel, context: Context) {
     setSelectedPreviewUri(uri)
     showImageDialog.value = true
   }
-  if(showImageDialog.value){
-    ImageDialog(uri = selectedPreviewUri!!, state = showImageDialog)
+
+  // IF SUBMIT BUTTON CLICKED MEANS VISIT STATUS = REVISIT/CANCELLED
+  var revisitFormDetails by remember { mutableStateOf<PostRevisitCallRequest?>(null) }
+  var cancelledFormDetails by remember { mutableStateOf<PostCancelledCallRequest?>(null) }
+  var defectId : Int = 0
+  var repairId : Int = 0
+  if(form1Submit.value){
+    if(selectedDefectCode.isNotEmpty()){
+      appState.defectCodes.forEach {
+        if(selectedDefectCode == it.DefectName){
+          defectId = it.DefectID.toInt()
+        }
+      }
+    }
+    if(selectedRepairCode.isNotEmpty()){
+      appState.repairCodes.forEach {
+        if(selectedRepairCode == it.RepairDesc){
+          repairId = it.RepairID.toInt()
+        }
+      }
+    }
+   if(selectedVisitStatus == "Revisit"){
+     selectedCallDetails?.let { selectedCall->
+       revisitFormDetails = PostRevisitCallRequest(
+         complaintID = selectedCall.ComplaintID.toInt(),
+         plumberID = appState.profileDetails.PlumberID.toInt(),
+         warrantyStatus = selectedCall.WarrantyStatus,
+         noOfProducts = selectedCall.NoofProducts.toInt(),
+         brandType = selectedCall.BrandType,
+         purchaseDetails = selectedCall.PurchaseDetails,
+         visitDate = "TODAYS DATE",
+         productChange = productChange,
+         defect = defectId,
+         repair = repairId,
+         imgUrl = "",
+         visitStatus = selectedVisitStatus,
+         promoCode = selectedCall.PromoCode,
+         remarks = remarks,
+         imageNames = arrayOf(""),
+         imageNamesProduct = arrayOf("")
+       )
+     }
+     Log.d("Revisit form details" ,revisitFormDetails.toString())
+   }else{
+     selectedCallDetails?.let { selectedCall->
+       cancelledFormDetails = PostCancelledCallRequest(
+         visitStatus = selectedVisitStatus,
+         remarks = remarks,
+         plumberid = appState.profileDetails.PlumberID.toInt(),
+         complaintid = selectedCall.ComplaintID.toInt()
+       )
+     }
+     Log.d("Cancelled form details" ,cancelledFormDetails.toString())
+   }
+//    revisitFormDetails?.let { customViewModel.postRevisitCall(it) }
+  }
+
+
+  //IF NEXT BUTTON CLICKED MEANS VISIT STATUS = CLOSED
+  //WE HAVE NOT ADDED IMAGE FILES HERE BECAUSE WE HAVE IT IN OTHER APP STATE
+  if(nextButtonClicked.value){
+    customViewModel.onServiceCallWorkDetailsEdit(productChange, defectId, repairId, selectedVisitStatus, remarks)
   }
 
   Column(modifier = Modifier
@@ -144,7 +220,7 @@ fun WorkDetails(customViewModel: CustomViewModel, context: Context) {
           .border(1.dp, Grey700, RoundedCornerShape(50.dp))
           .padding(10.dp)
           .background(Color.White, MaterialTheme.shapes.small,)
-          .fillMaxWidth(), value = modelChange, onValueChange = { modelChange = it }, singleLine = true, cursorBrush = SolidColor(Color.Gray), textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp, background = Color.White,),)
+          .fillMaxWidth(), value = productChange, onValueChange = { productChange = it }, singleLine = true, cursorBrush = SolidColor(Color.Gray), textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp, background = Color.White,),)
       }
     }
     Divider(Modifier.padding(0.dp, 5.dp), DividerColor)

@@ -13,9 +13,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.parrywareapp.ui.theme.Blue700
+import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
 @Composable
-fun OldBillsDetails(){
+fun OldBillsDetails(customViewModel: CustomViewModel) {
   Column(
     modifier = Modifier
       .fillMaxWidth(0.9f)

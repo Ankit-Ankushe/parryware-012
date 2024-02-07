@@ -1,29 +1,133 @@
 package com.example.parrywareapp.ui.screens
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
+import android.util.Log
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.Button
+import androidx.compose.material.ButtonDefaults
 import androidx.compose.material.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import com.example.parrywareapp.data.PostClosedCallRequestBody
+import com.example.parrywareapp.data.PostRevisitCallRequest
+import com.example.parrywareapp.ui.components.getTodaysDate
+import com.example.parrywareapp.ui.components.serviceCallForm2.BillDetailsForm
+import com.example.parrywareapp.ui.components.serviceCallForm2.ComplaintDetails2
+import com.example.parrywareapp.ui.components.serviceCallForm2.ProductCategoryDetailsForm
+import com.example.parrywareapp.ui.theme.Blue100
+import com.example.parrywareapp.ui.theme.ButtonColor
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
 @Composable
 fun ServiceCallForm2(customViewModel: CustomViewModel, navController: NavHostController) {
+  val appState by customViewModel._stateFlow.collectAsState()
+  val submitClicked = remember {mutableStateOf(false)}
+  val replacementProductDetails = remember { mutableStateOf("") }
+  val comment = remember { mutableStateOf("") }
+  val (billNos, setBillNos) = remember { mutableStateOf<List<String>>(listOf()) }
+  val (billAmounts, setBillAmounts) = remember { mutableStateOf<List<String>>(listOf()) }
+  val (PCQuantities, setPCQuantities) = remember { mutableStateOf<List<String>>(listOf()) }
+  val (PCRemarks, setPCRemarks) = remember { mutableStateOf<List<String>>(listOf()) }
+  val selectedCallDetails = appState.complaintDetails.Complaint.firstOrNull()
+
+  var closedFormDetails by remember { mutableStateOf<PostClosedCallRequestBody?>(null) }
+
+  if (submitClicked.value){
+      selectedCallDetails?.let { selectedCall->
+        closedFormDetails = PostClosedCallRequestBody(
+          complaintId = selectedCall.ComplaintID.toInt(),
+          plumberId = appState.profileDetails.PlumberID.toInt(),
+          warrantyStatus = selectedCall.WarrantyStatus,
+          noOfProducts = selectedCall.NoofProducts.toInt(),
+          brandType = selectedCall.BrandType,
+          purchaseDetails = selectedCall.PurchaseDetails,
+          visitDate = getTodaysDate(),
+          productChange = appState.serviceCallWorkDetails.productChange,
+          defect = appState.serviceCallWorkDetails.defectCode,
+          repair = appState.serviceCallWorkDetails.repairCode,
+          imageUrl = "",
+          visitStatus = "Closed",
+          promoCode = selectedCall.PromoCode,
+          remarks = appState.serviceCallWorkDetails.remarks,
+          labourBillNo = billNos[0],
+          labourAmount = billAmounts[0],
+          productBillNo = billNos[1],
+          productAmount = billAmounts[1],
+          spareBillNo = billNos[2],
+          spareAmount = billAmounts[2],
+          ccBillNo = billNos[3],
+          ccAmount = billAmounts[3],
+          otherBillNo = billNos[4],
+          otherAmount = billAmounts[4],
+          qty1 = PCQuantities[0].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
+          qty2 = PCQuantities[1].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
+          qty3 = PCQuantities[2].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
+          qty4 = PCQuantities[3].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
+          qty5 = PCQuantities[4].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
+          qty6 = PCQuantities[5].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
+          qty7 = PCQuantities[6].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
+          qty8 = PCQuantities[7].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
+          qty9 = PCQuantities[8].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
+          qty10 = PCQuantities[9].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
+          pcRemarks1 = PCRemarks[0],
+          pcRemarks2 = PCRemarks[1],
+          pcRemarks3 = PCRemarks[2],
+          pcRemarks4 = PCRemarks[3],
+          pcRemarks5 = PCRemarks[4],
+          pcRemarks6 = PCRemarks[5],
+          pcRemarks7 = PCRemarks[6],
+          pcRemarks8 = PCRemarks[7],
+          pcRemarks9 = PCRemarks[8],
+          pcRemarks10 = PCRemarks[9],
+          replacementDetails = replacementProductDetails.value,
+          otpCode = "",
+          closeRemarks = comment.value,
+          imageNames = listOf(),
+          imageNamesProduct = listOf()
+        )
+      }
+//        closedFormDetails?.let { customViewModel.postClosedCall(it) }
+          Log.d("closed form details" ,closedFormDetails.toString())
+  }
+
+
   Column(
-    modifier = Modifier.fillMaxSize(),
-    verticalArrangement = Arrangement.Center,
+    modifier = Modifier
+      .fillMaxSize()
+      .background(Color.White)
+      .verticalScroll(rememberScrollState()),
     horizontalAlignment = Alignment.CenterHorizontally
   ) {
+    Spacer(modifier = Modifier.height(20.dp))
+    ComplaintDetails2(customViewModel)
+    Spacer(modifier = Modifier.height(20.dp))
+    BillDetailsForm(customViewModel,submitClicked,setBillNos,setBillAmounts)
+    Spacer(modifier = Modifier.height(20.dp))
+    ProductCategoryDetailsForm(customViewModel,submitClicked,replacementProductDetails,comment,setPCQuantities,setPCRemarks)
+    Spacer(modifier = Modifier.height(20.dp))
+
     Column(
-      modifier = Modifier.fillMaxSize(),
-      verticalArrangement = Arrangement.Center,
+      modifier = Modifier
+        .fillMaxWidth()
+        .background(Color.White)
+        .padding(0.dp, 10.dp),
       horizontalAlignment = Alignment.CenterHorizontally
     ) {
-      Text(text = "ServiceCallForm2")
-
+      Button(onClick = {submitClicked.value = true},
+        modifier = Modifier
+          .fillMaxWidth(0.7f),
+        colors = ButtonDefaults.buttonColors(ButtonColor),
+        shape = RoundedCornerShape(50.dp)
+      ) {
+        Text(text = "SUBMIT",color = Color.White)
+      }
     }
   }
 }

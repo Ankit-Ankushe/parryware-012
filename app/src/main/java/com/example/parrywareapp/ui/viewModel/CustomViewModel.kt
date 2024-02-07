@@ -4,10 +4,8 @@ import android.net.Uri
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.parrywareapp.data.ApiInterfaceFactory
-import com.example.parrywareapp.data.GetAllocatedAndRevisitCallsRequest
-import com.example.parrywareapp.models.Call
-import com.example.parrywareapp.models.Complaint
+import com.example.parrywareapp.data.*
+import com.example.parrywareapp.models.*
 import com.google.gson.GsonBuilder
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -23,6 +21,7 @@ class CustomViewModel : ViewModel() {
     private val retrofit = ApiInterfaceFactory.instance
     val gson = GsonBuilder().setPrettyPrinting().create()
 
+    // Non API Call functions or functions specific to App State
     fun setMobileNo(mobileNo: Long) {
         _uiState.update { currentState: AppState ->
             val newState = currentState.copy(
@@ -31,7 +30,6 @@ class CustomViewModel : ViewModel() {
             newState
         }
     }
-    // Non API Call functions or functions specific to App State
     fun onCallSelected(call:Call){
         _uiState.update { currentState: AppState ->
             val newState = currentState.copy(
@@ -48,10 +46,18 @@ class CustomViewModel : ViewModel() {
                 )
                 newState
             }
-        }else{
+        }else if(sourceButton == "Product Details"){
             _uiState.update { currentState: AppState ->
                 val newState = currentState.copy(
                     productDetailsSelectedImageUris = selectedImageUris
+                )
+                newState
+            }
+        }else if(sourceButton == "Dashboard"){
+            _uiState.update { currentState: AppState ->
+                val newState = currentState.copy(
+                    purchaseDetailsSelectedImageUris = listOf(),
+                    productDetailsSelectedImageUris = listOf()
                 )
                 newState
             }
@@ -65,7 +71,44 @@ class CustomViewModel : ViewModel() {
             newState
         }
     }
-
+    fun onProductCategoryDetailsEdit(productCategory:String, qty: Int? = null, remark: String? = null ){
+        if(productCategory == ""){
+            _uiState.update { currentState: AppState ->
+                val newState = currentState.copy(
+                    productCategoryDetails = ProductCategoryDetails()
+                )
+                newState
+            }
+        }
+    }
+    fun onServiceCallWorkDetailsEdit(productChange : String, defectCode : Int, repairCode : Int, visitStatus:String, remarks : String){
+        _uiState.update { currentState: AppState ->
+            val newState = currentState.copy(
+                serviceCallWorkDetails = ServiceCallWorkDetails(
+                    productChange,
+                    defectCode,
+                    repairCode,
+                    visitStatus,
+                    remarks
+                )
+            )
+            newState
+        }
+    }
+    fun onServiceCallVisitDetailsEdit(purchaseDetails : String, brandType : String, noOfProducts : String, warrantyStatus:String){
+        _uiState.update { currentState: AppState ->
+            val newState = currentState.copy(
+                serviceCallVisitDetails = ServiceCallVisitDetails(
+                    purchaseDetails = purchaseDetails,
+                    brandType = brandType,
+                    noOfProducts = noOfProducts,
+                    warrantyStatus = warrantyStatus
+                )
+            )
+            newState
+        }
+    }
+    //API CALL FUNCTIONS
     fun getProductCategories() {
         viewModelScope.launch {
             val response = retrofit.getProductCategories()
@@ -164,6 +207,12 @@ class CustomViewModel : ViewModel() {
 
             if (response.isSuccessful) {
                 val response = response.body()
+                _uiState.update { currentState: AppState ->
+                    val newState = currentState.copy(
+                        profileDetails = response!!.Plumber[0]
+                    )
+                    newState
+                }
                 if (response?.status == 200) {
                     callback(response.Plumber[0].PlumberID.toInt())
                 } else {
@@ -279,6 +328,76 @@ class CustomViewModel : ViewModel() {
                 }
             } else {
                 Log.d("error response in defect & repair codes Api", "${response.errorBody()}")
+            }
+        }
+    }
+    fun getComplaintDetails(complaintId:Long,callback: (Boolean) -> Unit ){
+        viewModelScope.launch {
+            val response = retrofit.getComplaintDetails(complaintId)
+            val gson = GsonBuilder().setPrettyPrinting().create()
+
+            if (response.isSuccessful) {
+                val response = response.body()
+                if (response?.status == 200) {
+                    _uiState.update { currentState: AppState ->
+                        val newState = currentState.copy(
+                           complaintDetails = response
+                        )
+                        newState
+                    }
+                    callback(true)
+                }
+            } else {
+                callback(false)
+                Log.d("error response in get complaint details Api", "${response.errorBody()}")
+            }
+        }
+    }
+
+    fun postRevisitCall(postRevisitCallsRequest: PostRevisitCallRequest){
+        viewModelScope.launch {
+            val response = retrofit.postRevisitCall(postRevisitCallsRequest)
+            val gson = GsonBuilder().setPrettyPrinting().create()
+
+            if (response.isSuccessful) {
+                val response = response.body()
+            } else {
+                Log.d("error response", "${response.errorBody()}")
+            }
+        }
+    }
+    fun postCancelledCall(postCancelledCall: PostCancelledCallRequest){
+        viewModelScope.launch {
+            val response = retrofit.postCancelledCall(postCancelledCall)
+            val gson = GsonBuilder().setPrettyPrinting().create()
+
+            if (response.isSuccessful) {
+                val response = response.body()
+            } else {
+                Log.d("error response", "${response.errorBody()}")
+            }
+        }
+    }
+
+    fun postClosedCall(postClosedCallRequest: PostClosedCallRequestBody){
+        viewModelScope.launch {
+            val response = retrofit.postClosedCall(postClosedCallRequest)
+            val gson = GsonBuilder().setPrettyPrinting().create()
+            if (response.isSuccessful) {
+                val response = response.body()
+            } else {
+                Log.d("error response", "${response.errorBody()}")
+            }
+        }
+    }
+    fun postRescheduledCall(postRescheduledCallRequest : ReschedulingRequestBody){
+        viewModelScope.launch {
+            val response = retrofit.postRescheduledCall(postRescheduledCallRequest)
+            val gson = GsonBuilder().setPrettyPrinting().create()
+            if (response.isSuccessful) {
+                val response = response.body()
+            } else {
+                Log.d("error response", "${response.errorBody()}")
             }
         }
     }

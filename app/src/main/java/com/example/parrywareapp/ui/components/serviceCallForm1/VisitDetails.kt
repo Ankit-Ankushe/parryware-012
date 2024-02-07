@@ -2,9 +2,9 @@ package com.example.parrywareapp.ui.components.serviceCallForm1
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.media.AsyncPlayer
 import android.net.Uri
 import android.os.Build
+import android.util.Log
 import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
@@ -37,6 +37,7 @@ import com.example.parrywareapp.R
 import com.example.parrywareapp.ui.components.AlertSingleChoiceView
 import com.example.parrywareapp.ui.components.BottomSheet
 import com.example.parrywareapp.ui.components.dialogs.ImageDialog
+import com.example.parrywareapp.ui.components.getTodaysDate
 import com.example.parrywareapp.ui.theme.Blue700
 import com.example.parrywareapp.ui.theme.DividerColor
 import com.example.parrywareapp.ui.theme.Grey700
@@ -46,17 +47,22 @@ import com.example.parrywareapp.ui.viewModel.CustomViewModel
 @RequiresApi(Build.VERSION_CODES.S)
 @SuppressLint("UnrememberedMutableState")
 @Composable
-fun VisitDetails(customViewModel: CustomViewModel, context: Context) {
+fun VisitDetails(
+  customViewModel: CustomViewModel,
+  context: Context,
+  nextButtonClicked: MutableState<Boolean>,
+) {
   val appState by customViewModel._stateFlow.collectAsState()
+  val selectedCall = appState.complaintDetails.Complaint.firstOrNull()
 
   var purchaseDetails by remember { mutableStateOf("") }
   val showSingleDialog = remember { mutableStateOf(false) }
   val showBottomSheet = remember { mutableStateOf(false) }
   val dialogTitle = remember { mutableStateOf("") }
   val dialogOptionArray = remember { mutableStateListOf<String>() }
-  val (selectedBrandType, setSelectedBrandType) = remember { mutableStateOf(appState.selectedCall.BrandType) }
-  val (selectedWarranty,setSelectedWarranty) = remember { mutableStateOf("In Warranty") }
-  val (selectedNoOfProducts,setSelectedNoOfProducts) = remember { mutableStateOf("1") }
+  val (selectedBrandType, setSelectedBrandType) = remember { mutableStateOf(selectedCall?.BrandType ?: "-SELECT-") }
+  val (selectedWarranty,setSelectedWarranty) = remember { mutableStateOf(selectedCall?.WarrantyStatus ?: "-SELECT-") }
+  val (selectedNoOfProducts,setSelectedNoOfProducts) = remember { mutableStateOf(selectedCall?.NoofProducts ?: "-SELECT-") }
   val (selectedPreviewUri,setSelectedPreviewUri) = remember { mutableStateOf<Uri?>(null) }
   val showImageDialog = remember { mutableStateOf(false) }
 
@@ -97,18 +103,28 @@ fun VisitDetails(customViewModel: CustomViewModel, context: Context) {
   if(showImageDialog.value){
     ImageDialog(uri = selectedPreviewUri!!, state = showImageDialog)
   }
+
+  //IF NEXT BUTTON CLICKED MEANS VISIT STATUS = CLOSED
+  //WE HAVE NOT ADDED IMAGE FILES HERE BECAUSE WE HAVE IT IN OTHER APP STATE
+  if(nextButtonClicked.value){
+    customViewModel.onServiceCallVisitDetailsEdit(purchaseDetails,selectedBrandType,selectedNoOfProducts, selectedWarranty)
+  }
   Column(modifier = Modifier
     .fillMaxWidth(0.9f)
     .shadow(elevation = 10.dp, RoundedCornerShape(5.dp))
     .background(Color.White)
     .padding(7.dp, 0.dp),
   ) {
+    Column(modifier = Modifier.fillMaxWidth()
+    ) {
+      Text(text = "VISIT DETAILS", Modifier.padding(0.dp, 5.dp), Blue700, fontWeight = FontWeight.W700)
+    }
     Spacer(modifier = Modifier.height(10.dp))
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically
     ) {
       Text(text = stringResource(R.string.visit_date).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700, fontSize = 12.sp)
       Text(text = ":", Modifier.padding(20.dp, 0.dp), Grey900, fontWeight = FontWeight.W700, fontSize = 12.sp)
-      Text(text = "30/01/2024", Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91, 166, 224)), fontWeight = FontWeight.W700, fontSize = 12.sp)
+      Text(text = getTodaysDate(), Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91, 166, 224)), fontWeight = FontWeight.W700, fontSize = 12.sp)
     }
     Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically
@@ -117,7 +133,7 @@ fun VisitDetails(customViewModel: CustomViewModel, context: Context) {
       Text(text = ":", Modifier.padding(20.dp, 0.dp), Grey900, fontWeight = FontWeight.W700, fontSize = 12.sp)
       Row(modifier = Modifier.clickable { onDropDownArrowClicked("BRAND TYPE", listOf("Parryware","Roca","Johnson Pedder","Laufen/Armani")) }, horizontalArrangement = Arrangement.SpaceBetween
       ) {
-        val text = selectedBrandType.takeIf { it.isNotEmpty() }?.toUpperCase() ?: "-SELECT-"
+        val text = selectedBrandType.toUpperCase()
         Text(text = text, Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91, 166, 224)), fontWeight = FontWeight.W700, fontSize = 12.sp)
         Icon(imageVector = Icons.Default.ArrowDropDown, contentDescription = "drop down arrow",tint = Color.Black)
       }
