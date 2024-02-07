@@ -22,6 +22,7 @@ import com.example.parrywareapp.ui.components.serviceCallForm2.BillDetailsForm
 import com.example.parrywareapp.ui.components.serviceCallForm2.ComplaintDetails2
 import com.example.parrywareapp.ui.components.serviceCallForm2.ProductCategoryDetailsForm
 import com.example.parrywareapp.ui.theme.Blue100
+import com.example.parrywareapp.ui.theme.ButtonColor
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
 @Composable
@@ -121,8 +122,8 @@ fun ServiceCallForm2(customViewModel: CustomViewModel, navController: NavHostCon
     ) {
       Button(onClick = {submitClicked.value = true},
         modifier = Modifier
-          .fillMaxWidth(0.5f),
-        colors = ButtonDefaults.buttonColors(Blue100),
+          .fillMaxWidth(0.7f),
+        colors = ButtonDefaults.buttonColors(ButtonColor),
         shape = RoundedCornerShape(50.dp)
       ) {
         Text(text = "SUBMIT",color = Color.White)

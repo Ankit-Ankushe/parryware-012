@@ -1,5 +1,8 @@
 package com.example.parrywareapp.ui.components
 
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -29,10 +32,17 @@ import com.example.parrywareapp.R
 import com.example.parrywareapp.models.Call
 
 @Composable
-fun AllocatedCalls(customViewModel: CustomViewModel, navController: NavHostController) {
+fun AllocatedCalls(
+  customViewModel: CustomViewModel,
+  navController: NavHostController,
+  context: Context
+) {
   val appState by customViewModel._stateFlow.collectAsState()
   var showLoader by remember { mutableStateOf(false) }
+  var showAlertDialog by remember { mutableStateOf(false) }
 
+  val location = "13.082680,80.270721"
+  val url = "https://www.google.com/maps/search/?api=1&query=$location"
   fun onArrowClicked(call: Call) {
     customViewModel.getComplaintDetails(call.ComplaintID.toLong()){
       if(it){
@@ -40,6 +50,17 @@ fun AllocatedCalls(customViewModel: CustomViewModel, navController: NavHostContr
       }
     }
   }
+  fun onRescheduleClicked(call: Call){
+    customViewModel.getComplaintDetails(call.ComplaintID.toLong()){
+      if(it){
+        navController.navigate("rescheduleCall")
+      }
+    }
+  }
+ if(showAlertDialog){
+   ShowAlertDialog(message = "Customer doesn't have call history", context = context,onDismiss = { showAlertDialog = false },title ="INFO")
+ }
+
 
   Column(verticalArrangement = Arrangement.Center,horizontalAlignment = Alignment.CenterHorizontally) {
     if (appState.showLoader) {
@@ -51,44 +72,100 @@ fun AllocatedCalls(customViewModel: CustomViewModel, navController: NavHostContr
         LazyColumn(modifier = Modifier.fillMaxHeight(0.89f)
         ) {
           items(appState.allocatedCalls) {
-            Column(modifier = Modifier.fillMaxWidth().padding(0.dp, 20.dp, 0.dp, 10.dp),horizontalAlignment = Alignment.CenterHorizontally
+            Column(modifier = Modifier
+              .fillMaxWidth()
+              .padding(0.dp, 20.dp, 0.dp, 10.dp),horizontalAlignment = Alignment.CenterHorizontally
             ) {
               Column(
-                modifier = Modifier.fillMaxWidth(0.9f).shadow( elevation = 10.dp,RoundedCornerShape(topStart = 16.dp,topEnd = 16.dp,bottomStart = 16.dp,bottomEnd = 16.dp)).background(Color.White),
+                modifier = Modifier
+                  .fillMaxWidth(0.9f)
+                  .shadow(
+                    elevation = 10.dp,
+                    RoundedCornerShape(
+                      topStart = 16.dp,
+                      topEnd = 16.dp,
+                      bottomStart = 16.dp,
+                      bottomEnd = 16.dp
+                    )
+                  )
+                  .background(Color.White),
               ) {
-                Card(modifier = Modifier.height(IntrinsicSize.Min).fillMaxWidth(), shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp, bottomStart = 0.dp, bottomEnd = 0.dp)
+                Card(modifier = Modifier
+                  .height(IntrinsicSize.Min)
+                  .fillMaxWidth(), shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp, bottomStart = 0.dp, bottomEnd = 0.dp)
                 ) {
-                  Row(modifier = Modifier.fillMaxSize().background(Color.White)
+                  Row(modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.White)
                   ) {
-                    Box(modifier = Modifier.weight(0.5f).fillMaxHeight()
+                    Box(modifier = Modifier
+                      .weight(0.5f)
+                      .fillMaxHeight()
                     ) {
                       Column(Modifier.fillMaxWidth()) {
-                        Column(modifier = Modifier.fillMaxWidth().padding(5.dp, 0.dp, 0.dp, 0.dp)
+                        Column(modifier = Modifier
+                          .fillMaxWidth()
+                          .padding(5.dp, 0.dp, 0.dp, 0.dp)
                           .drawWithContent {
                             drawContent()
-                            drawLine(color = Grey100, start = Offset(size.width, 0f), end = Offset(size.width,size.height), strokeWidth = 1.dp.toPx())
-                            drawLine(color = Grey100, start = Offset(0f, size.height), end = Offset(size.width,size.height), strokeWidth = 1.dp.toPx())
-                          }.padding(10.dp)
+                            drawLine(
+                              color = Grey100,
+                              start = Offset(size.width, 0f),
+                              end = Offset(size.width, size.height),
+                              strokeWidth = 1.dp.toPx()
+                            )
+                            drawLine(
+                              color = Grey100,
+                              start = Offset(0f, size.height),
+                              end = Offset(size.width, size.height),
+                              strokeWidth = 1.dp.toPx()
+                            )
+                          }
+                          .padding(10.dp)
                         ) {
                           Text(text =  stringResource(R.string.complaint_no), color = Grey700, modifier = Modifier.padding(0.dp, 0.dp, 0.dp, 5.dp), fontSize = 15.sp)
                           Text(text = it.ComplaintNo, color = Blue500, fontSize = 15.sp)
                         }
-                        Column(modifier = Modifier.fillMaxWidth()
+                        Column(modifier = Modifier
+                          .fillMaxWidth()
                           .drawWithContent {
                             drawContent()
-                            drawLine(color = Grey100,start = Offset(size.width, 0f), end = Offset(size.width,size.height), strokeWidth = 1.dp.toPx())
-                            drawLine(color = Grey100, start = Offset(0f, size.height), end = Offset(size.width,size.height), strokeWidth = 1.dp.toPx())
-                          }.padding(10.dp)
+                            drawLine(
+                              color = Grey100,
+                              start = Offset(size.width, 0f),
+                              end = Offset(size.width, size.height),
+                              strokeWidth = 1.dp.toPx()
+                            )
+                            drawLine(
+                              color = Grey100,
+                              start = Offset(0f, size.height),
+                              end = Offset(size.width, size.height),
+                              strokeWidth = 1.dp.toPx()
+                            )
+                          }
+                          .padding(10.dp)
                         ) {
                           Text(text = stringResource(R.string.brand_type), color = Grey700, modifier = Modifier.padding(0.dp, 0.dp, 0.dp, 5.dp), fontSize = 15.sp)
                           Text(text = it.BrandType, color = Blue500, fontSize = 15.sp)
                         }
-                        Column(modifier = Modifier.fillMaxWidth()
+                        Column(modifier = Modifier
+                          .fillMaxWidth()
                           .drawWithContent {
                             drawContent()
-                            drawLine(color = Grey100, start = Offset(size.width, 0f), end = Offset(size.width,size.height), strokeWidth = 1.dp.toPx())
-                            drawLine(color = Grey100, start = Offset(0f, size.height), end = Offset(size.width,size.height), strokeWidth = 1.dp.toPx())
-                          }.padding(10.dp)
+                            drawLine(
+                              color = Grey100,
+                              start = Offset(size.width, 0f),
+                              end = Offset(size.width, size.height),
+                              strokeWidth = 1.dp.toPx()
+                            )
+                            drawLine(
+                              color = Grey100,
+                              start = Offset(0f, size.height),
+                              end = Offset(size.width, size.height),
+                              strokeWidth = 1.dp.toPx()
+                            )
+                          }
+                          .padding(10.dp)
                         ) {
                           Text(text = stringResource(R.string.complaint_date), color = Grey700, modifier = Modifier.padding(0.dp, 0.dp, 0.dp, 5.dp), fontSize = 15.sp)
                           Text(text = convertToFormattedDate(it.ComplaintDate), color = Blue500, fontSize = 15.sp)
@@ -98,9 +175,20 @@ fun AllocatedCalls(customViewModel: CustomViewModel, navController: NavHostContr
                             .fillMaxWidth()
                             .drawWithContent {
                               drawContent()
-                              drawLine(color = Grey100, start = Offset(size.width, 0f), end = Offset(size.width,size.height), strokeWidth = 1.dp.toPx())
-                              drawLine(color = Grey100, start = Offset(0f, size.height), end = Offset(size.width,size.height), strokeWidth = 1.dp.toPx())
-                            }.padding(10.dp)
+                              drawLine(
+                                color = Grey100,
+                                start = Offset(size.width, 0f),
+                                end = Offset(size.width, size.height),
+                                strokeWidth = 1.dp.toPx()
+                              )
+                              drawLine(
+                                color = Grey100,
+                                start = Offset(0f, size.height),
+                                end = Offset(size.width, size.height),
+                                strokeWidth = 1.dp.toPx()
+                              )
+                            }
+                            .padding(10.dp)
                         ) {
                           Text(text = stringResource(R.string.nature_of_complaint), color = Grey700, modifier = Modifier.padding(0.dp, 0.dp, 0.dp, 5.dp), fontSize = 15.sp)
                           Text(text = it.ComplaintNature, color = Blue500, fontSize = 15.sp)
@@ -109,7 +197,9 @@ fun AllocatedCalls(customViewModel: CustomViewModel, navController: NavHostContr
 
                     }
 
-                    Box(modifier = Modifier.weight(0.5f).fillMaxHeight()
+                    Box(modifier = Modifier
+                      .weight(0.5f)
+                      .fillMaxHeight()
                     ) {
                       Column(Modifier.fillMaxWidth()) {
                         Column(
@@ -117,38 +207,65 @@ fun AllocatedCalls(customViewModel: CustomViewModel, navController: NavHostContr
                             .fillMaxWidth()
                             .drawWithContent {
                               drawContent()
-                              drawLine(color = Grey100, start = Offset(0f, size.height), end = Offset( size.width,size.height), strokeWidth = 1.dp.toPx())
-                            }.padding(10.dp)
+                              drawLine(
+                                color = Grey100,
+                                start = Offset(0f, size.height),
+                                end = Offset(size.width, size.height),
+                                strokeWidth = 1.dp.toPx()
+                              )
+                            }
+                            .padding(10.dp)
                         ) {
                           Text(text = stringResource(R.string.customer_name), color = Grey700, modifier = Modifier.padding(0.dp, 0.dp, 0.dp, 5.dp), fontSize = 15.sp)
                           Text(text = it.CustomerName, color = Blue500, fontSize = 15.sp)
                         }
                         Column(
-                          modifier = Modifier.fillMaxWidth()
+                          modifier = Modifier
+                            .fillMaxWidth()
                             .drawWithContent {
                               drawContent()
-                              drawLine(color = Grey100, start = Offset(0f, size.height), end = Offset(size.width,size.height), strokeWidth = 1.dp.toPx())
-                            }.padding(10.dp)
+                              drawLine(
+                                color = Grey100,
+                                start = Offset(0f, size.height),
+                                end = Offset(size.width, size.height),
+                                strokeWidth = 1.dp.toPx()
+                              )
+                            }
+                            .padding(10.dp)
                         ) {
                           Text(text = stringResource(R.string.pincode), color = Grey700, modifier = Modifier.padding(0.dp, 0.dp, 0.dp, 5.dp), fontSize = 15.sp)
                           Text(text = it.Pincode, color = Blue500, fontSize = 15.sp)
                         }
                         Column(
-                          modifier = Modifier.fillMaxWidth()
+                          modifier = Modifier
+                            .fillMaxWidth()
                             .drawWithContent {
                               drawContent()
-                              drawLine(color = Grey100, start = Offset(0f, size.height), end = Offset(size.width,size.height), strokeWidth = 1.dp.toPx())
-                            }.padding(10.dp)
+                              drawLine(
+                                color = Grey100,
+                                start = Offset(0f, size.height),
+                                end = Offset(size.width, size.height),
+                                strokeWidth = 1.dp.toPx()
+                              )
+                            }
+                            .padding(10.dp)
                         ) {
                           Text(text = stringResource(R.string.area), color = Grey700, modifier = Modifier.padding(0.dp, 0.dp, 0.dp, 5.dp), fontSize = 15.sp)
                           Text(text = it.Area, color = Blue500, fontSize = 15.sp)
                         }
                         Column(
-                          modifier = Modifier.fillMaxWidth()
+                          modifier = Modifier
+                            .fillMaxWidth()
                             .drawWithContent {
                               drawContent()
-                              drawLine(color = Grey100, start = Offset(0f, size.height), end = Offset(size.width,size.height), strokeWidth = 1.dp.toPx())
-                            }.padding(10.dp)
+                              drawLine(
+                                color = Grey100,
+                                start = Offset(0f, size.height),
+                                end = Offset(size.width, size.height),
+                                strokeWidth = 1.dp.toPx()
+                              )
+                            }
+                            .padding(10.dp)
                         ) {
                           Text(text = stringResource(R.string.total_amount), color = Grey700, modifier = Modifier.padding(0.dp, 0.dp, 0.dp, 5.dp), fontSize = 15.sp)
                           Text(text = it.Total, color = Blue500, fontSize = 15.sp)
@@ -158,18 +275,40 @@ fun AllocatedCalls(customViewModel: CustomViewModel, navController: NavHostContr
                   }
                   Box(modifier = Modifier.fillMaxHeight(), contentAlignment = Alignment.CenterEnd
                   ) {
-                    Icon(imageVector = Icons.Rounded.ArrowCircleRight, contentDescription = "arrow right", modifier = Modifier.size(40.dp).clickable { onArrowClicked(it) }, tint = Blue100)
+                    Icon(imageVector = Icons.Rounded.ArrowCircleRight, contentDescription = "arrow right", modifier = Modifier
+                      .size(40.dp)
+                      .clickable { onArrowClicked(it) }, tint = Blue100)
                   }
                 }
                 Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(topStart = 0.dp, topEnd = 0.dp, bottomStart = 16.dp, bottomEnd = 16.dp)
                 ) {
-                  Row(modifier = Modifier.background(Grey100).fillMaxWidth().padding(0.dp, 10.dp), horizontalArrangement = Arrangement.SpaceAround
+                  Row(modifier = Modifier
+                    .background(Grey100)
+                    .fillMaxWidth()
+                    .padding(0.dp, 10.dp), horizontalArrangement = Arrangement.SpaceAround
                   ) {
-                    Icon(imageVector = Icons.Default.PermContactCalendar, contentDescription = "arrow right", tint = Blue700, modifier = Modifier.size(30.dp))
-                    Icon(imageVector = Icons.Default.Call, contentDescription = "arrow right", tint = Blue700, modifier = Modifier.size(30.dp))
-                    Icon(imageVector = Icons.Default.LocationOn, contentDescription = "arrow right", tint = Blue700, modifier = Modifier.size(30.dp))
-                    Icon(imageVector = Icons.Default.EventRepeat, contentDescription = "arrow right", tint = Blue700, modifier = Modifier.size(30.dp))
-                    Icon(imageVector = Icons.Default.History, contentDescription = "arrow right", tint = Blue700, modifier = Modifier.size(30.dp))
+                    Icon(imageVector = Icons.Default.PermContactCalendar, contentDescription = "arrow right", tint = Blue700, modifier = Modifier
+                      .size(30.dp)
+                      .clickable { showAlertDialog = true })
+                      Icon(imageVector = Icons.Default.Call, contentDescription = "arrow right", tint = Blue700, modifier = Modifier
+                        .size(30.dp)
+                        .clickable {
+                          val intent =
+                            Intent(Intent.ACTION_DIAL, Uri.parse("tel:${it.TelephoneNo}"))
+                          context.startActivity(intent)
+                        })
+                    Icon(imageVector = Icons.Default.LocationOn, contentDescription = "arrow right", tint = Blue700, modifier = Modifier
+                      .size(30.dp)
+                      .clickable {
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                        context.startActivity(intent)
+                      })
+                    Icon(imageVector = Icons.Default.EventRepeat, contentDescription = "arrow right", tint = Blue700, modifier = Modifier
+                      .size(30.dp)
+                      .clickable { onRescheduleClicked(it) })
+                    Icon(imageVector = Icons.Default.History, contentDescription = "arrow right", tint = Blue700, modifier = Modifier
+                      .size(30.dp)
+                      .clickable { showAlertDialog = true })
                   }
                 }
               }
@@ -180,3 +319,4 @@ fun AllocatedCalls(customViewModel: CustomViewModel, navController: NavHostContr
     }
   }
 }
+

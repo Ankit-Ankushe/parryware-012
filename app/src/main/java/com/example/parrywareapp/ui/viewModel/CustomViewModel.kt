@@ -390,4 +390,15 @@ class CustomViewModel : ViewModel() {
             }
         }
     }
+    fun postRescheduledCall(postRescheduledCallRequest : ReschedulingRequestBody){
+        viewModelScope.launch {
+            val response = retrofit.postRescheduledCall(postRescheduledCallRequest)
+            val gson = GsonBuilder().setPrettyPrinting().create()
+            if (response.isSuccessful) {
+                val response = response.body()
+            } else {
+                Log.d("error response", "${response.errorBody()}")
+            }
+        }
+    }
 }

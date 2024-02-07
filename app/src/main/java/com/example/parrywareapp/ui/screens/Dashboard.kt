@@ -1,5 +1,6 @@
 package com.example.parrywareapp.ui.screens
 
+import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -16,7 +17,7 @@ import com.example.parrywareapp.ui.components.TabbedScreen
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
 @Composable
-fun Dashboard(customViewModel: CustomViewModel, navController: NavHostController) {
+fun Dashboard(customViewModel: CustomViewModel, navController: NavHostController, context: Context) {
   val appState by customViewModel._stateFlow.collectAsState()
   LaunchedEffect(Unit) {
    customViewModel.onImageSelected("Dashboard", listOf())
@@ -42,7 +43,7 @@ fun Dashboard(customViewModel: CustomViewModel, navController: NavHostController
       verticalArrangement = Arrangement.Center,
       horizontalAlignment = Alignment.CenterHorizontally
     ) {
-      TabbedScreen(customViewModel, navController)
+      TabbedScreen(customViewModel, navController,context)
     }
   }
 }

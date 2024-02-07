@@ -8,7 +8,6 @@ import android.os.Build
 import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.*
@@ -23,15 +22,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
-import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import androidx.navigation.navArgument
 import com.example.parrywareapp.readFromCache
 import com.example.parrywareapp.ui.screens.*
 import com.example.parrywareapp.ui.theme.Blue100
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 import kotlinx.coroutines.launch
+
 
 @RequiresApi(Build.VERSION_CODES.O)
 @SuppressLint("UnusedMaterialScaffoldPaddingParameter", "UnrememberedMutableState")
@@ -57,6 +55,7 @@ fun Navigation(
     loggedIn = true
     customViewModel.setMobileNo(readFromCache(context,"mobNo.txt").toLong())
   }
+
 
   val scaffoldState = rememberScaffoldState()
   val scope = rememberCoroutineScope()
@@ -96,6 +95,9 @@ fun Navigation(
         navigationIcon = "Back"
       }else if(currentRoute == "history"){
         appTitle = "History"
+      }else if(currentRoute == "rescheduleCall"){
+        appTitle = "Reschedule Appointment"
+        navigationIcon = "Back"
       }
       AppBar(
         navController = navController,
@@ -116,7 +118,7 @@ fun Navigation(
           DrawerItem(
             id = "dashboard",
             title = "Dashboard",
-            icon = Icons.Default.Home,
+            icon = Icons.Default.Dashboard,
             route = "dashboard"
           ),
           DrawerItem(
@@ -128,27 +130,24 @@ fun Navigation(
           DrawerItem(
             id = "history",
             title = "History",
-            icon = Icons.Default.List,
+            icon = Icons.Default.History,
             route = "history"
-          ),
-          DrawerItem(
-            id = "logout",
-            title = "Logout",
-            icon = Icons.Default.Warning,
-            route = "login"
           ),
         ),
         onItemClick = {
-          navController.navigate(it.route) {
-            popUpTo(navController.graph.startDestinationId)
-            launchSingleTop = true
+            navController.navigate(it.route) {
+              popUpTo(navController.graph.startDestinationId)
+              launchSingleTop = true
           }
           scope.launch {
             scaffoldState.drawerState.close()
           }
           appTitle = it.title
         },
-        context
+        context,
+        navController,
+        scaffoldState,
+        scope
       )
     },
     bottomBar = {
@@ -246,7 +245,7 @@ fun NavigationController(
       History(customViewModel, navController)
     }
     composable(ParrywareTechnicianNavItems.Dashboard.route) {
-      Dashboard(customViewModel, navController)
+      Dashboard(customViewModel, navController,context)
     }
     composable(ParrywareTechnicianNavItems.Help.route) {
       Help(customViewModel = customViewModel, navController = navController)
@@ -269,6 +268,9 @@ fun NavigationController(
 
     composable(ParrywareTechnicianNavItems.ServiceDetails.route){
       ServiceDetails(customViewModel, navController)
+    }
+    composable(ParrywareTechnicianRouteItems.RescheduleCall.route){
+      RescheduleCall(customViewModel,navController)
     }
   }
 }

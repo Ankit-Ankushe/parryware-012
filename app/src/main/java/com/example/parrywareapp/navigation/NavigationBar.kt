@@ -1,5 +1,6 @@
 package com.example.parrywareapp.navigation
 
+import android.annotation.SuppressLint
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -31,10 +32,12 @@ import androidx.compose.ui.unit.toSize
 import androidx.navigation.NavHostController
 import com.example.parrywareapp.R
 import com.example.parrywareapp.readFromCache
-import com.example.parrywareapp.ui.components.ShowLoader
+import com.example.parrywareapp.ui.components.dialogs.ShowLogoutAlertDialog
 import com.example.parrywareapp.ui.theme.Blue100
 import com.example.parrywareapp.ui.theme.Grey900
 import com.example.parrywareapp.writeToCache
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
 
 @Composable
 fun AppBar(
@@ -93,61 +96,59 @@ fun DrawerHeader() {
   }
 }
 
+@SuppressLint("CoroutineCreationDuringComposition")
 @Composable
 fun DrawerBody(
   items: List<DrawerItem>,
   onItemClick: (DrawerItem) -> Unit,
-  context: Context
+  context: Context,
+  navController: NavHostController,
+  scaffoldState: ScaffoldState,
+  scope: CoroutineScope
 ) {
   var showDialog by remember { mutableStateOf(false) }
+  var showLogoutAlert by remember { mutableStateOf(false) }
+
+  fun onLogoutClickedYes(){
+    scope.launch {
+      scaffoldState.drawerState.close()
+    }
+    navController.navigate("login")
+  }
+  fun onLogoutClickedNo(){
+    scope.launch {
+      scaffoldState.drawerState.close()
+    }
+  }
+  if(showLogoutAlert){
+    ShowLogoutAlertDialog(context = context, onYes = { onLogoutClickedYes() },{showLogoutAlert = false},onNo = {onLogoutClickedNo()})
+  }
 
   LazyColumn(modifier = Modifier.padding(vertical = 10.dp)) {
     items(items) { item ->
-      Row(
-        modifier = Modifier
-          .fillMaxWidth()
-          .clickable {
-            onItemClick(item)
-          }
-          .padding(10.dp)
-
+      Row(modifier = Modifier
+        .fillMaxWidth()
+        .clickable { onItemClick(item) }
+        .padding(10.dp)
       ) {
-        Icon(
-          imageVector = item.icon,
-          contentDescription = item.route
-
-        )
+        Icon(imageVector = item.icon, contentDescription = item.route)
         Spacer(modifier = Modifier.width(10.dp))
-        Text(
-          text = item.title,
-          modifier = Modifier.weight(1f)
-        )
+        Text(text = item.title, modifier = Modifier.weight(1f))
       }
-
     }
-
-
+  }
+  Row(modifier = Modifier.fillMaxWidth().clickable { showLogoutAlert = true }.padding(10.dp, 0.dp, 0.dp, 10.dp)
+  ) {
+    Icon(imageVector = Icons.Default.ExitToApp, contentDescription = "alert")
+    Spacer(modifier = Modifier.width(10.dp))
+    Text(text = "Logout", modifier = Modifier.weight(1f))
   }
   Divider()
-  Row(
-    modifier = Modifier
-      .fillMaxWidth()
-      .clickable {
-        showDialog = true
-      }
-      .padding(10.dp),
-    verticalAlignment = Alignment.CenterVertically
-
+  Row(modifier = Modifier.fillMaxWidth().clickable { showDialog = true }.padding(10.dp), verticalAlignment = Alignment.CenterVertically
   ) {
-    Icon(
-      imageVector = Icons.Default.Language,
-      contentDescription = "language"
-    )
+    Icon(imageVector = Icons.Default.Language, contentDescription = "language")
     Spacer(modifier = Modifier.width(10.dp))
-    Text(
-      text = "Language",
-      modifier = Modifier.weight(1f)
-    )
+    Text(text = "Language", modifier = Modifier.weight(1f))
     Dropdown(context)
   }
 }

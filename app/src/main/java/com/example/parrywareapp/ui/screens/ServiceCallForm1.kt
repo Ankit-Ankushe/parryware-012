@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.example.parrywareapp.ui.components.serviceCallForm1.*
 import com.example.parrywareapp.ui.theme.Blue100
+import com.example.parrywareapp.ui.theme.ButtonColor
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
 @SuppressLint("SuspiciousIndentation")
@@ -70,8 +71,8 @@ fun ServiceCallForm1(
          nextButtonClicked.value =true
            navController.navigate("serviceCallForm2") },
          modifier = Modifier
-           .fillMaxWidth(0.5f),
-         colors = ButtonDefaults.buttonColors(Blue100),
+           .fillMaxWidth(0.7f),
+         colors = ButtonDefaults.buttonColors(ButtonColor),
          shape = RoundedCornerShape(50.dp)
        ) {
          Text(text = "NEXT",color = Color.White)
@@ -87,8 +88,8 @@ fun ServiceCallForm1(
      ) {
        Button(onClick = {form1Submit.value = true },
          modifier = Modifier
-           .fillMaxWidth(0.5f),
-         colors = ButtonDefaults.buttonColors(Blue100),
+           .fillMaxWidth(0.7f),
+         colors = ButtonDefaults.buttonColors(ButtonColor),
          shape = RoundedCornerShape(50.dp)
        ) {
          Text(text = "SUBMIT",color = Color.White)

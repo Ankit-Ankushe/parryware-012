@@ -3,7 +3,6 @@ package com.example.parrywareapp.ui.screens
 import android.content.Context
 import android.graphics.Color.rgb
 import android.util.Log
-import android.widget.Spinner
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border

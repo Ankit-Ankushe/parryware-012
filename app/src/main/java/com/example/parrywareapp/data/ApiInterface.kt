@@ -50,6 +50,14 @@ public interface ApiInterface {
     suspend fun postClosedCall(
         @Body requestBody: PostClosedCallRequestBody
     ): Response<PostRevisitCallApiResponse>
+    @POST("/api/StoreServiceDetails/StoreServiceClosed")
+    suspend fun postRescheduledCall(
+        @Body requestBody: ReschedulingRequestBody
+    ): Response<PostRevisitCallApiResponse>
+    @GET("/api/ComplaintHistory/GetCustomerComplaintHistory/{complaintId}")
+    suspend fun getCustomerComplaintHistory(){
+
+    }
 }
 
 object ApiInterfaceFactory {

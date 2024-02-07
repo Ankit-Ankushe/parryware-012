@@ -84,3 +84,18 @@ data class PostClosedCallRequestBody(
     @SerializedName("imagenames") val imageNames: List<String>,  // Using List for clarity
     @SerializedName("imagenamesproduct") val imageNamesProduct: List<String>
 )
+
+data class ReschedulingRequestBody(
+    @SerializedName("complaintid") val complaintId: Int,
+    @SerializedName("plumberid") val plumberId: Int,
+    @SerializedName("WarrantyStatus") val warrantyStatus: String? = null, // Optional, set if known
+    @SerializedName("PurchaseDetails") val purchaseDetails: String? = null, // Optional, set if known
+    @SerializedName("VisitDate") val visitDate: String, // Assuming Datetime is represented as a string
+    @SerializedName("productChange") val productChange: String? = null, // Optional, set if applicable
+    @SerializedName("defect") val defect: String? = "0", // Optional, override if needed
+    @SerializedName("repair") val repair: String? = "0", // Optional, override if needed
+    @SerializedName("Imgurl") val imageUrl: String? = null, // Optional, set if available
+    @SerializedName("visitStatus") val visitStatus: String = "REAPPOINTMENT", // Fixed to required value
+    @SerializedName("remarks") val remarks: String
+)
+
