@@ -21,11 +21,7 @@ import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
 
 @Composable
-fun BillDetailsForm(
-  customViewModel: CustomViewModel,
-  submitClicked: MutableState<Boolean>,
-  setBillNos: (List<String>) -> Unit,
-  setAmounts: (List<String>) -> Unit,
+fun BillDetailsForm(customViewModel: CustomViewModel, submitClicked: MutableState<Boolean>, setBillNos: (List<String>) -> Unit, setAmounts: (List<String>) -> Unit,
 ) {
   val billTypesArray = listOf("labour","products","spares","cc expenses","others")
   var billNumbers by remember { mutableStateOf(List(5) { "" }) }

@@ -49,14 +49,9 @@ fun ProductCategoryDetailsForm(
       setPCQuantities(quantities)
       setPCRemarks(remarks)
     }
-    Column(modifier = Modifier
-      .fillMaxWidth(0.9f)
-      .shadow(elevation = 10.dp, RoundedCornerShape(5.dp))
-      .background(Color.White)
-      .padding(7.dp, 0.dp),
+    Column(modifier = Modifier.fillMaxWidth(0.9f).shadow(elevation = 10.dp, RoundedCornerShape(5.dp)).background(Color.White).padding(7.dp, 0.dp),
     ) {
-      Column(
-        modifier = Modifier.fillMaxWidth()
+      Column(modifier = Modifier.fillMaxWidth()
       ) {
         Text(text = "PRODUCT CATEGORY DETAILS", Modifier.padding(0.dp, 5.dp), Blue700, fontWeight = FontWeight.W700)
       }
@@ -67,8 +62,7 @@ fun ProductCategoryDetailsForm(
         Spacer(modifier = Modifier.width(10.dp))
         Text(text = "QTY", Modifier.weight(0.2f), Grey900, fontWeight = FontWeight.W700, fontSize = 12.sp)
         Spacer(modifier = Modifier.width(10.dp))
-        Text(text = "REMARK", Modifier.weight(0.4f),
-          Grey900, fontWeight = FontWeight.W700, fontSize = 12.sp)
+        Text(text = "REMARK", Modifier.weight(0.4f), Grey900, fontWeight = FontWeight.W700, fontSize = 12.sp)
       }
       Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
       if(appState.productCategories.isNotEmpty()){
@@ -77,25 +71,14 @@ fun ProductCategoryDetailsForm(
           ) {
             Text(text = it.ProductCategoryName.toUpperCase(),Modifier.weight(0.4f), Blue400, fontWeight = FontWeight.W700, fontSize = 12.sp)
             Spacer(modifier = Modifier.width(10.dp))
-            BasicTextField(modifier = Modifier
-              .clip(RoundedCornerShape(5.dp))
-              .weight(0.2f)
-              .border(1.dp, Grey700, RoundedCornerShape(5.dp))
-              .padding(10.dp)
-              .background(Color.White, MaterialTheme.shapes.small,),
+            BasicTextField(modifier = Modifier.clip(RoundedCornerShape(5.dp)).weight(0.2f).border(1.dp, Grey700, RoundedCornerShape(5.dp)).padding(10.dp).background(Color.White, MaterialTheme.shapes.small,),
               value = quantities[index], onValueChange = { newValue ->
                 quantities = quantities.toMutableList().also {
                   it[index] = newValue
                 }}, singleLine = true, cursorBrush = SolidColor(Grey900), textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp,),
-              keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
-              )
+              keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
             Spacer(modifier = Modifier.width(10.dp))
-            BasicTextField(modifier = Modifier
-              .clip(RoundedCornerShape(5.dp))
-              .weight(0.4f)
-              .border(1.dp, Grey700, RoundedCornerShape(5.dp))
-              .padding(10.dp)
-              .background(Color.White, MaterialTheme.shapes.small,),
+            BasicTextField(modifier = Modifier.clip(RoundedCornerShape(5.dp)).weight(0.4f).border(1.dp, Grey700, RoundedCornerShape(5.dp)).padding(10.dp).background(Color.White, MaterialTheme.shapes.small,),
               value = remarks[index], onValueChange = {newValue ->
                 remarks = remarks.toMutableList().also {
                   it[index] = newValue
@@ -108,13 +91,7 @@ fun ProductCategoryDetailsForm(
       Column {
         Text(text = "REPLACEMENT PRODUCT DETAILS", Modifier, Grey900, fontWeight = FontWeight.W700, fontSize = 12.sp)
         Spacer(modifier = Modifier.height(5.dp))
-        BasicTextField(modifier = Modifier
-          .clip(RoundedCornerShape(20.dp))
-          .fillMaxWidth()
-          .height(50.dp)
-          .border(1.dp, Grey700, RoundedCornerShape(20.dp))
-          .padding(10.dp)
-          .background(Color.White, MaterialTheme.shapes.large,),
+        BasicTextField(modifier = Modifier.clip(RoundedCornerShape(20.dp)).fillMaxWidth().height(50.dp).border(1.dp, Grey700, RoundedCornerShape(20.dp)).padding(10.dp).background(Color.White, MaterialTheme.shapes.large,),
           value = replacementProductDetails.value, onValueChange = {replacementProductDetails.value = it}, singleLine = true, cursorBrush = SolidColor(Grey900), textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp,),)
       }
       Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
@@ -122,14 +99,7 @@ fun ProductCategoryDetailsForm(
       Column {
         Text(text = "WRITE YOUR COMMENT", Modifier, Grey900, fontWeight = FontWeight.W700, fontSize = 12.sp)
         Spacer(modifier = Modifier.height(5.dp))
-        BasicTextField(modifier = Modifier
-          .clip(RoundedCornerShape(20.dp))
-          .fillMaxWidth()
-          .height(120.dp)
-          .border(1.dp, Grey700, RoundedCornerShape(20.dp))
-          .padding(10.dp)
-          .background(Color.White, MaterialTheme.shapes.large,)
-          .verticalScroll((rememberScrollState())),
+        BasicTextField(modifier = Modifier.clip(RoundedCornerShape(20.dp)).fillMaxWidth().height(120.dp).border(1.dp, Grey700, RoundedCornerShape(20.dp)).padding(10.dp).background(Color.White, MaterialTheme.shapes.large,).verticalScroll((rememberScrollState())),
           value = comment.value, maxLines = 10, onValueChange = {comment.value = it}, singleLine = false, cursorBrush = SolidColor(Grey900), textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp,),)
       }
       Spacer(modifier = Modifier.height(10.dp))

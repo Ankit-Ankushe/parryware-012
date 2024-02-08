@@ -19,7 +19,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.example.parrywareapp.ui.components.serviceCallForm1.*
-import com.example.parrywareapp.ui.theme.Blue100
 import com.example.parrywareapp.ui.theme.ButtonColor
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
@@ -35,7 +34,12 @@ fun ServiceCallForm1(
   val form1Submit = remember { mutableStateOf(false) }
   val nextButtonClicked = remember { mutableStateOf(false) }
   val showVisitDetails = remember { mutableStateOf(true) }
+  val navigateToForm2 = remember { mutableStateOf(false) }
 
+  fun onNextButtonClicked(){
+    nextButtonClicked.value = true
+    navController.navigate("serviceCallForm2")
+  }
 
   Column(
     modifier = Modifier
@@ -56,7 +60,7 @@ fun ServiceCallForm1(
       VisitDetails(customViewModel,context,nextButtonClicked)
       Spacer(modifier = Modifier.height(20.dp))
     }
-    WorkDetails(customViewModel,context,showVisitDetails,form1Submit,nextButtonClicked)
+    WorkDetails(customViewModel,context,showVisitDetails,form1Submit,nextButtonClicked,navController)
     Spacer(modifier = Modifier.height(20.dp))
 
    if(showVisitDetails.value){
@@ -67,9 +71,7 @@ fun ServiceCallForm1(
          .padding(0.dp, 10.dp),
        horizontalAlignment = Alignment.CenterHorizontally
      ) {
-       Button(onClick = {
-         nextButtonClicked.value =true
-           navController.navigate("serviceCallForm2") },
+       Button(onClick = { onNextButtonClicked() },
          modifier = Modifier
            .fillMaxWidth(0.7f),
          colors = ButtonDefaults.buttonColors(ButtonColor),

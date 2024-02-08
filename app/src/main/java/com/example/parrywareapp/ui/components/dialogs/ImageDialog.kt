@@ -40,22 +40,12 @@ fun ImageDialog(
 
 @Composable
 fun ImageContent(uri: Uri, state: MutableState<Boolean>){
-  Box(
-    modifier =Modifier.padding(10.dp)
-      .background(Color(rgb(23,23,23))),
-    contentAlignment = Alignment.Center,
+  Box(modifier =Modifier.padding(10.dp).background(Color(rgb(23,23,23))), contentAlignment = Alignment.Center,
   ) {
-    AsyncImage(
-      model = uri,
-      contentDescription = null,
-      modifier = Modifier.fillMaxSize(),
-      contentScale = ContentScale.Fit
-    )
-    Box(modifier = Modifier
-      .fillMaxWidth()
-      .align(Alignment.TopEnd),
+    AsyncImage(model = uri, contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
+    Box(modifier = Modifier.fillMaxWidth().align(Alignment.TopEnd),
     ) {
-      Icon(imageVector = Icons.Outlined.Cancel, contentDescription = null, tint = Color.White, modifier = Modifier.align(
+        Icon(imageVector = Icons.Outlined.Cancel, contentDescription = null, tint = Color.White, modifier = Modifier.align(
         Alignment.TopEnd).clickable { state.value =false }.size(40.dp))
     }
   }

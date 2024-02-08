@@ -263,7 +263,7 @@ fun NavigationController(
       ServiceCallForm1(customViewModel, navController,context)
     }
     composable(ParrywareTechnicianRouteItems.ServiceCallForm2.route) {
-      ServiceCallForm2(customViewModel, navController)
+      ServiceCallForm2(customViewModel, navController,context)
     }
 
     composable(ParrywareTechnicianNavItems.ServiceDetails.route){

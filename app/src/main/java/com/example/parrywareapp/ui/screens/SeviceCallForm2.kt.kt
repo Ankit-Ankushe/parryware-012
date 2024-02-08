@@ -1,6 +1,8 @@
 package com.example.parrywareapp.ui.screens
 
+import android.content.Context
 import android.util.Log
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -16,17 +18,19 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.example.parrywareapp.data.PostClosedCallRequestBody
-import com.example.parrywareapp.data.PostRevisitCallRequest
 import com.example.parrywareapp.ui.components.getTodaysDate
 import com.example.parrywareapp.ui.components.serviceCallForm2.BillDetailsForm
 import com.example.parrywareapp.ui.components.serviceCallForm2.ComplaintDetails2
 import com.example.parrywareapp.ui.components.serviceCallForm2.ProductCategoryDetailsForm
-import com.example.parrywareapp.ui.theme.Blue100
 import com.example.parrywareapp.ui.theme.ButtonColor
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
 @Composable
-fun ServiceCallForm2(customViewModel: CustomViewModel, navController: NavHostController) {
+fun ServiceCallForm2(
+  customViewModel: CustomViewModel,
+  navController: NavHostController,
+  context: Context
+) {
   val appState by customViewModel._stateFlow.collectAsState()
   val submitClicked = remember {mutableStateOf(false)}
   val replacementProductDetails = remember { mutableStateOf("") }
@@ -37,35 +41,50 @@ fun ServiceCallForm2(customViewModel: CustomViewModel, navController: NavHostCon
   val (PCRemarks, setPCRemarks) = remember { mutableStateOf<List<String>>(listOf()) }
   val selectedCallDetails = appState.complaintDetails.Complaint.firstOrNull()
 
-  var closedFormDetails by remember { mutableStateOf<PostClosedCallRequestBody?>(null) }
 
   if (submitClicked.value){
+    var defectId : Int = 0
+    var repairId : Int = 0
+    if(appState.serviceCallWorkDetails.defectCode.isNotEmpty()){
+      appState.defectCodes.forEach {
+        if(appState.serviceCallWorkDetails.defectCode == it.DefectName){
+          defectId = it.DefectID.toInt()
+        }
+      }
+    }
+    if(appState.serviceCallWorkDetails.repairCode.isNotEmpty()){
+      appState.repairCodes.forEach {
+        if(appState.serviceCallWorkDetails.repairCode == it.RepairDesc){
+          repairId = it.RepairID.toInt()
+        }
+      }
+    }
       selectedCallDetails?.let { selectedCall->
-        closedFormDetails = PostClosedCallRequestBody(
+        val closedFormDetails = PostClosedCallRequestBody(
           complaintId = selectedCall.ComplaintID.toInt(),
           plumberId = appState.profileDetails.PlumberID.toInt(),
-          warrantyStatus = selectedCall.WarrantyStatus,
-          noOfProducts = selectedCall.NoofProducts.toInt(),
-          brandType = selectedCall.BrandType,
-          purchaseDetails = selectedCall.PurchaseDetails,
+          warrantyStatus = if (appState.serviceCallVisitDetails.warrantyStatus == "In Warranty") "I" else "O",
+          noOfProducts =appState.serviceCallVisitDetails.noOfProducts.toInt(),
+          brandType = appState.serviceCallVisitDetails.brandType,
+          purchaseDetails = appState.serviceCallVisitDetails.purchaseDetails,
           visitDate = getTodaysDate(),
           productChange = appState.serviceCallWorkDetails.productChange,
-          defect = appState.serviceCallWorkDetails.defectCode,
-          repair = appState.serviceCallWorkDetails.repairCode,
+          defect = defectId,
+          repair = repairId,
           imageUrl = "",
           visitStatus = "Closed",
           promoCode = selectedCall.PromoCode,
           remarks = appState.serviceCallWorkDetails.remarks,
           labourBillNo = billNos[0],
-          labourAmount = billAmounts[0],
+          labourAmount = billAmounts[0].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
           productBillNo = billNos[1],
-          productAmount = billAmounts[1],
+          productAmount = billAmounts[1].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
           spareBillNo = billNos[2],
-          spareAmount = billAmounts[2],
+          spareAmount = billAmounts[2].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
           ccBillNo = billNos[3],
-          ccAmount = billAmounts[3],
+          ccAmount = billAmounts[3].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
           otherBillNo = billNos[4],
-          otherAmount = billAmounts[4],
+          otherAmount = billAmounts[4].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
           qty1 = PCQuantities[0].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
           qty2 = PCQuantities[1].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
           qty3 = PCQuantities[2].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
@@ -92,9 +111,21 @@ fun ServiceCallForm2(customViewModel: CustomViewModel, navController: NavHostCon
           imageNames = listOf(),
           imageNamesProduct = listOf()
         )
+        Log.d("closed from details",closedFormDetails.toString())
+//        customViewModel.postClosedCall(closedFormDetails){
+//          if(it){
+//            customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt()){
+//              if(it){
+//                navController.navigate("dashboard")
+//              }
+//            }
+//            Toast.makeText(context,"Request successful", Toast.LENGTH_SHORT).show()
+//          }else{
+//            Toast.makeText(context,"Request unsuccessful", Toast.LENGTH_SHORT).show()
+//
+//          }
+//        }
       }
-//        closedFormDetails?.let { customViewModel.postClosedCall(it) }
-          Log.d("closed form details" ,closedFormDetails.toString())
   }
 
 
