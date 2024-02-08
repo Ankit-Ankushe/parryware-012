@@ -199,30 +199,17 @@ class CustomViewModel : ViewModel() {
     }
 
     fun historyDetails() {
-        val pfrcomplaints = listOf(
-            Complaint(1,"C001", "John Doe", "123-456-7890", "Area A", "Alice", "PFR - Through App", "14/01/2024", "15/01/2024"),
-            Complaint(2,"C002", "Jane Smith", "987-654-3210", "Area B", "Bob", "PFR - Through App", "18/01/2024", "19/01/2024"),
-        )
 
-        val closedComplaints = listOf(
-            Complaint(3,"C002", "Jane Smith", "987-654-3210", "Area B", "Bob", "Closed - Through App", "18/01/2024", "19/01/2024"),
-            Complaint(4,"C002", "Jane Smith", "987-654-3210", "Area B", "Bob", "Closed - Through App", "18/01/2024", "19/01/2024"),
-        )
 
-        val wcCnComplaints = listOf(
-            Complaint(5,"C002", "Jane Smith", "987-654-3210", "Area B", "Bob", "WC/CN - Through App", "18/01/2024", "19/01/2024"),
-            Complaint(5,"C002", "Jane Smith", "987-654-3210", "Area B", "Bob", "WC/CN - Through App", "18/01/2024", "19/01/2024"),
-        )
-
-        viewModelScope.launch {
-                _uiState.update { currentState: AppState ->
-                    val newState = currentState.copy(
-                        pfrComplaint = pfrcomplaints,
-                        wcCnComplaint = wcCnComplaints,
-                        closedComplaint = closedComplaints
-                    )
-                    newState
-                }
-        }
+//        viewModelScope.launch {
+//                _uiState.update { currentState: AppState ->
+//                    val newState = currentState.copy(
+//                        pfrComplaint = pfrcomplaints,
+//                        wcCnComplaint = wcCnComplaints,
+//                        closedComplaint = closedComplaints
+//                    )
+//                    newState
+//                }
+//        }
     }
 }

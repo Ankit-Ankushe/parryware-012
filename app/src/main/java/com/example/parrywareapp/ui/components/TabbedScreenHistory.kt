@@ -112,52 +112,11 @@ fun TabbedScreenHistory(customViewModel: CustomViewModel,navController: NavHostC
 
             }
 
-            // Content based on selected tab
-            Spacer(modifier = Modifier.height(5.dp))
-            SearchBar()
             when (selectedTabIndex) {
                 0 -> PfrHistoryTab(customViewModel,navController)
                 1 -> WcCnHistoryTab(customViewModel,navController)
                 2 -> ClosedHistoryTab(customViewModel, navController)
             }
         }
-    }
-}
-
-
-@Composable
-fun SearchBar() {
-    val text = remember { mutableStateOf("") }
-
-    Surface(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(80.dp)
-            .padding(5.dp),
-        color = Color.White,
-        elevation = 8.dp
-    ) {
-        TextField(
-            value = text.value,
-            onValueChange = { text.value = it },
-            placeholder = { Text(text = stringResource(R.string.search_complaint_no),color = Grey200) },
-            leadingIcon = {
-                Icon(
-                    imageVector = Icons.Default.Search,
-                    contentDescription = null,
-                    tint = Color.Gray
-                )
-            },
-            colors = TextFieldDefaults.textFieldColors(
-                focusedIndicatorColor = Color.Transparent,
-                unfocusedIndicatorColor = Color.Transparent,
-                backgroundColor = Color.White,
-                textColor = Color.Black
-            ),
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(60.dp)
-                .padding(5.dp)
-        )
     }
 }

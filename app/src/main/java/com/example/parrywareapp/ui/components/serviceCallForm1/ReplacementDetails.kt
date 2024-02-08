@@ -16,7 +16,7 @@ import com.example.parrywareapp.ui.theme.Blue700
 fun ReplacementDetails(){
   Column(
     modifier = Modifier
-      .fillMaxWidth(0.98f)
+      .fillMaxWidth(0.9f)
       .shadow(
         elevation = 10.dp,
         RoundedCornerShape(5.dp)

@@ -25,7 +25,7 @@ import java.util.*
 @Composable
 fun ComplaintDetails(history:Boolean){
   Column(
-    modifier = Modifier.fillMaxWidth(0.98f).shadow(elevation = 10.dp, RoundedCornerShape(5.dp)).background(Color.White).padding(7.dp,0.dp),
+    modifier = Modifier.fillMaxWidth(0.9f).shadow(elevation = 10.dp, RoundedCornerShape(5.dp)).background(Color.White).padding(7.dp,0.dp),
   ) {
     Column(modifier = Modifier.fillMaxWidth()
     ) {
