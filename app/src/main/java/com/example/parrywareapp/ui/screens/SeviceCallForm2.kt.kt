@@ -20,18 +20,23 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.example.parrywareapp.R
 import com.example.parrywareapp.data.PostClosedCallRequestBody
+import com.example.parrywareapp.ui.components.GetLocation
 import com.example.parrywareapp.ui.components.getTodaysDate
 import com.example.parrywareapp.ui.components.serviceCallForm2.BillDetailsForm
 import com.example.parrywareapp.ui.components.serviceCallForm2.ComplaintDetails2
 import com.example.parrywareapp.ui.components.serviceCallForm2.ProductCategoryDetailsForm
 import com.example.parrywareapp.ui.theme.ButtonColor
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
+import com.google.android.gms.location.FusedLocationProviderClient
+import com.google.android.gms.location.LocationCallback
 
 @Composable
 fun ServiceCallForm2(
   customViewModel: CustomViewModel,
   navController: NavHostController,
-  context: Context
+  context: Context,
+  fusedLocationClient: FusedLocationProviderClient,
+  locationCallback: LocationCallback
 ) {
   val appState by customViewModel._stateFlow.collectAsState()
   val submitClicked = remember {mutableStateOf(false)}
@@ -45,74 +50,79 @@ fun ServiceCallForm2(
 
 
   if (submitClicked.value){
-    var defectId : Int = 0
-    var repairId : Int = 0
-    if(appState.serviceCallWorkDetails.defectCode.isNotEmpty()){
-      appState.defectCodes.forEach {
-        if(appState.serviceCallWorkDetails.defectCode == it.DefectName){
-          defectId = it.DefectID.toInt()
+    GetLocation(fusedLocationClient = fusedLocationClient, customViewModel = customViewModel,context,locationCallback,){
+      if(it){
+        val longitude = appState.userCurrentLocation?.longitude.toString()
+        val latitude = appState.userCurrentLocation?.latitude.toString()
+        Log.d("Finally here","${latitude}-${longitude}")
+        var defectId : Int = 0
+        var repairId : Int = 0
+        if(appState.serviceCallWorkDetails.defectCode.isNotEmpty()){
+          appState.defectCodes.forEach {
+            if(appState.serviceCallWorkDetails.defectCode == it.DefectName){
+              defectId = it.DefectID.toInt()
+            }
+          }
         }
-      }
-    }
-    if(appState.serviceCallWorkDetails.repairCode.isNotEmpty()){
-      appState.repairCodes.forEach {
-        if(appState.serviceCallWorkDetails.repairCode == it.RepairDesc){
-          repairId = it.RepairID.toInt()
+        if(appState.serviceCallWorkDetails.repairCode.isNotEmpty()){
+          appState.repairCodes.forEach {
+            if(appState.serviceCallWorkDetails.repairCode == it.RepairDesc){
+              repairId = it.RepairID.toInt()
+            }
+          }
         }
-      }
-    }
-      selectedCallDetails?.let { selectedCall->
-        val closedFormDetails = PostClosedCallRequestBody(
-          complaintId = selectedCall.ComplaintID.toInt(),
-          plumberId = appState.profileDetails.PlumberID.toInt(),
-          warrantyStatus = if (appState.serviceCallVisitDetails.warrantyStatus == "In Warranty") "I" else "O",
-          noOfProducts =appState.serviceCallVisitDetails.noOfProducts.toInt(),
-          brandType = appState.serviceCallVisitDetails.brandType,
-          purchaseDetails = appState.serviceCallVisitDetails.purchaseDetails,
-          visitDate = getTodaysDate(),
-          productChange = appState.serviceCallWorkDetails.productChange,
-          defect = defectId,
-          repair = repairId,
-          imageUrl = "",
-          visitStatus = "Closed",
-          promoCode = selectedCall.PromoCode,
-          remarks = appState.serviceCallWorkDetails.remarks,
-          labourBillNo = billNos[0],
-          labourAmount = billAmounts[0].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
-          productBillNo = billNos[1],
-          productAmount = billAmounts[1].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
-          spareBillNo = billNos[2],
-          spareAmount = billAmounts[2].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
-          ccBillNo = billNos[3],
-          ccAmount = billAmounts[3].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
-          otherBillNo = billNos[4],
-          otherAmount = billAmounts[4].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
-          qty1 = PCQuantities[0].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
-          qty2 = PCQuantities[1].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
-          qty3 = PCQuantities[2].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
-          qty4 = PCQuantities[3].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
-          qty5 = PCQuantities[4].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
-          qty6 = PCQuantities[5].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
-          qty7 = PCQuantities[6].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
-          qty8 = PCQuantities[7].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
-          qty9 = PCQuantities[8].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
-          qty10 = PCQuantities[9].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
-          pcRemarks1 = PCRemarks[0],
-          pcRemarks2 = PCRemarks[1],
-          pcRemarks3 = PCRemarks[2],
-          pcRemarks4 = PCRemarks[3],
-          pcRemarks5 = PCRemarks[4],
-          pcRemarks6 = PCRemarks[5],
-          pcRemarks7 = PCRemarks[6],
-          pcRemarks8 = PCRemarks[7],
-          pcRemarks9 = PCRemarks[8],
-          pcRemarks10 = PCRemarks[9],
-          replacementDetails = replacementProductDetails.value,
-          otpCode = "",
-          closeRemarks = comment.value,
-          imageNames = listOf(),
-          imageNamesProduct = listOf()
-        )
+        selectedCallDetails?.let { selectedCall->
+          val closedFormDetails = PostClosedCallRequestBody(
+            complaintId = selectedCall.ComplaintID.toInt(),
+            plumberId = appState.profileDetails.PlumberID.toInt(),
+            warrantyStatus = if (appState.serviceCallVisitDetails.warrantyStatus == "In Warranty") "I" else "O",
+            noOfProducts =appState.serviceCallVisitDetails.noOfProducts.toInt(),
+            brandType = appState.serviceCallVisitDetails.brandType,
+            purchaseDetails = appState.serviceCallVisitDetails.purchaseDetails,
+            visitDate = getTodaysDate(),
+            productChange = appState.serviceCallWorkDetails.productChange,
+            defect = defectId,
+            repair = repairId,
+            imageUrl = "",
+            visitStatus = "Closed",
+            promoCode = selectedCall.PromoCode,
+            remarks = appState.serviceCallWorkDetails.remarks,
+            labourBillNo = billNos[0],
+            labourAmount = billAmounts[0].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
+            productBillNo = billNos[1],
+            productAmount = billAmounts[1].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
+            spareBillNo = billNos[2],
+            spareAmount = billAmounts[2].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
+            ccBillNo = billNos[3],
+            ccAmount = billAmounts[3].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
+            otherBillNo = billNos[4],
+            otherAmount = billAmounts[4].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
+            qty1 = PCQuantities[0].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
+            qty2 = PCQuantities[1].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
+            qty3 = PCQuantities[2].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
+            qty4 = PCQuantities[3].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
+            qty5 = PCQuantities[4].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
+            qty6 = PCQuantities[5].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
+            qty7 = PCQuantities[6].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
+            qty8 = PCQuantities[7].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
+            qty9 = PCQuantities[8].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
+            qty10 = PCQuantities[9].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
+            pcRemarks1 = PCRemarks[0],
+            pcRemarks2 = PCRemarks[1],
+            pcRemarks3 = PCRemarks[2],
+            pcRemarks4 = PCRemarks[3],
+            pcRemarks5 = PCRemarks[4],
+            pcRemarks6 = PCRemarks[5],
+            pcRemarks7 = PCRemarks[6],
+            pcRemarks8 = PCRemarks[7],
+            pcRemarks9 = PCRemarks[8],
+            pcRemarks10 = PCRemarks[9],
+            replacementDetails = replacementProductDetails.value,
+            otpCode = "",
+            closeRemarks = comment.value,
+            imageNames = listOf(),
+            imageNamesProduct = listOf(),
+          )
         customViewModel.postClosedCall(closedFormDetails){
           if(it){
             customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt()){
@@ -126,9 +136,14 @@ fun ServiceCallForm2(
 
           }
         }
+        }
       }
+    }
   }
 
+  GetLocation(fusedLocationClient = fusedLocationClient, customViewModel = customViewModel,context,locationCallback,){
+    it
+  }
 
   Column(
     modifier = Modifier
@@ -152,7 +167,7 @@ fun ServiceCallForm2(
         .padding(0.dp, 10.dp),
       horizontalAlignment = Alignment.CenterHorizontally
     ) {
-      Button(onClick = {submitClicked.value = true},
+      Button(onClick = { submitClicked.value = true },
         modifier = Modifier
           .fillMaxWidth(0.7f),
         colors = ButtonDefaults.buttonColors(ButtonColor),

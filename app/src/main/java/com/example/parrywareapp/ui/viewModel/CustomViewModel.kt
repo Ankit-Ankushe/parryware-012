@@ -1,5 +1,6 @@
 package com.example.parrywareapp.ui.viewModel
 
+import android.location.Location
 import android.net.Uri
 import android.util.Log
 import androidx.lifecycle.ViewModel
@@ -30,6 +31,15 @@ class CustomViewModel : ViewModel() {
             newState
         }
     }
+    fun updateUserCurrentLocation(currentLocation: Location) {
+        _uiState.update { currentState: AppState ->
+            val newState = currentState.copy(
+                userCurrentLocation = currentLocation
+            )
+            newState
+        }
+    }
+
     fun onCallSelected(call:Call){
         _uiState.update { currentState: AppState ->
             val newState = currentState.copy(

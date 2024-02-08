@@ -6,24 +6,29 @@ import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.input.key.Key.Companion.LanguageSwitch
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.example.parrywareapp.MainActivity
 import com.example.parrywareapp.navigation.Navigation
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
+import com.google.android.gms.location.FusedLocationProviderClient
+import com.google.android.gms.location.LocationCallback
 
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
-fun  AppScreen(context: Context, customViewModel: CustomViewModel = viewModel()){
+fun  AppScreen(
+  context: Context,
+  customViewModel: CustomViewModel = viewModel(),
+  fusedLocationClient: FusedLocationProviderClient,
+  locationCallback: LocationCallback
+){
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
     Log.d("CurrentRouteInAppScreen","$currentRoute")
 
 //    GetLocation(fusedLocationClient, customViewModel)
-    Navigation(navController, currentRoute, context, customViewModel)
+    Navigation(navController, currentRoute, context, customViewModel,fusedLocationClient,locationCallback)
 }
 

@@ -28,6 +28,8 @@ import com.example.parrywareapp.readFromCache
 import com.example.parrywareapp.ui.screens.*
 import com.example.parrywareapp.ui.theme.Blue100
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
+import com.google.android.gms.location.FusedLocationProviderClient
+import com.google.android.gms.location.LocationCallback
 import kotlinx.coroutines.launch
 
 
@@ -38,7 +40,9 @@ fun Navigation(
   navController: NavHostController,
   currentRoute: String?,
   context: Context,
-  customViewModel: CustomViewModel
+  customViewModel: CustomViewModel,
+  fusedLocationClient: FusedLocationProviderClient,
+  locationCallback: LocationCallback
 ) {
   DisposableEffect(currentRoute) {
     if (currentRoute == "login") {
@@ -216,7 +220,7 @@ fun Navigation(
         }
       }
     }) {
-    NavigationController(navController = navController, context, customViewModel,loggedIn)
+    NavigationController(navController = navController, context, customViewModel,loggedIn,fusedLocationClient,locationCallback)
   }
 }
 
@@ -226,7 +230,9 @@ fun NavigationController(
   navController: NavHostController,
   context: Context,
   customViewModel: CustomViewModel,
-  loggedIn: Boolean
+  loggedIn: Boolean,
+  fusedLocationClient: FusedLocationProviderClient,
+  locationCallback: LocationCallback
 ) {
 
   NavHost(
@@ -260,12 +266,11 @@ fun NavigationController(
       Otp(customViewModel, navController,context)
     }
     composable(ParrywareTechnicianRouteItems.ServiceCallForm1.route) {
-      ServiceCallForm1(customViewModel, navController,context)
+      ServiceCallForm1(customViewModel, navController,context,fusedLocationClient,locationCallback)
     }
     composable(ParrywareTechnicianRouteItems.ServiceCallForm2.route) {
-      ServiceCallForm2(customViewModel, navController,context)
+      ServiceCallForm2(customViewModel, navController,context,fusedLocationClient,locationCallback)
     }
-
     composable(ParrywareTechnicianNavItems.ServiceDetails.route){
       ServiceDetails(customViewModel, navController)
     }
