@@ -15,8 +15,10 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import com.example.parrywareapp.R
 import com.example.parrywareapp.data.PostClosedCallRequestBody
 import com.example.parrywareapp.ui.components.getTodaysDate
 import com.example.parrywareapp.ui.components.serviceCallForm2.BillDetailsForm
@@ -111,20 +113,19 @@ fun ServiceCallForm2(
           imageNames = listOf(),
           imageNamesProduct = listOf()
         )
-        Log.d("closed from details",closedFormDetails.toString())
-//        customViewModel.postClosedCall(closedFormDetails){
-//          if(it){
-//            customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt()){
-//              if(it){
-//                navController.navigate("dashboard")
-//              }
-//            }
-//            Toast.makeText(context,"Request successful", Toast.LENGTH_SHORT).show()
-//          }else{
-//            Toast.makeText(context,"Request unsuccessful", Toast.LENGTH_SHORT).show()
-//
-//          }
-//        }
+        customViewModel.postClosedCall(closedFormDetails){
+          if(it){
+            customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt()){
+              if(it){
+                navController.navigate("dashboard")
+              }
+            }
+            Toast.makeText(context,"Request successful", Toast.LENGTH_SHORT).show()
+          }else{
+            Toast.makeText(context,"Request unsuccessful", Toast.LENGTH_SHORT).show()
+
+          }
+        }
       }
   }
 
@@ -157,7 +158,7 @@ fun ServiceCallForm2(
         colors = ButtonDefaults.buttonColors(ButtonColor),
         shape = RoundedCornerShape(50.dp)
       ) {
-        Text(text = "SUBMIT",color = Color.White)
+        Text(text = stringResource(R.string.submit).toUpperCase(),color = Color.White)
       }
     }
   }

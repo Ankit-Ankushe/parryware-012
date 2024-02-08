@@ -34,7 +34,7 @@ fun ComplaintDetails2(customViewModel: CustomViewModel) {
     ) {
       Column(modifier = Modifier.fillMaxWidth()
       ) {
-        Text(text = "COMPLAINT DETAILS", Modifier.padding(0.dp,5.dp), Blue700, fontWeight = FontWeight.W700)
+        Text(text = stringResource(R.string.complaint_details).toUpperCase(), Modifier.padding(0.dp,5.dp), Blue700, fontWeight = FontWeight.W700)
       }
       Spacer(modifier = Modifier.height(10.dp))
       Row(

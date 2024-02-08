@@ -19,10 +19,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.parrywareapp.R
 import com.example.parrywareapp.ui.components.generateDetails
 import com.example.parrywareapp.ui.theme.*
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
@@ -53,16 +55,16 @@ fun ProductCategoryDetailsForm(
     ) {
       Column(modifier = Modifier.fillMaxWidth()
       ) {
-        Text(text = "PRODUCT CATEGORY DETAILS", Modifier.padding(0.dp, 5.dp), Blue700, fontWeight = FontWeight.W700)
+        Text(text = stringResource(R.string.product_category_details).toUpperCase(), Modifier.padding(0.dp, 5.dp), Blue700, fontWeight = FontWeight.W700)
       }
       Spacer(modifier = Modifier.height(10.dp))
       Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
       ) {
-        Text(text = "PRODUCT CATEGORY", Modifier.weight(0.4f), Grey900, fontWeight = FontWeight.W700, fontSize = 12.sp)
+        Text(text = stringResource(R.string.product_category).toUpperCase(), Modifier.weight(0.4f), Grey900, fontWeight = FontWeight.W700, fontSize = 12.sp)
         Spacer(modifier = Modifier.width(10.dp))
-        Text(text = "QTY", Modifier.weight(0.2f), Grey900, fontWeight = FontWeight.W700, fontSize = 12.sp)
+        Text(text = stringResource(R.string.qty).toUpperCase(), Modifier.weight(0.2f), Grey900, fontWeight = FontWeight.W700, fontSize = 12.sp)
         Spacer(modifier = Modifier.width(10.dp))
-        Text(text = "REMARK", Modifier.weight(0.4f), Grey900, fontWeight = FontWeight.W700, fontSize = 12.sp)
+        Text(text = stringResource(R.string.remark).toUpperCase(), Modifier.weight(0.4f), Grey900, fontWeight = FontWeight.W700, fontSize = 12.sp)
       }
       Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
       if(appState.productCategories.isNotEmpty()){
@@ -89,7 +91,7 @@ fun ProductCategoryDetailsForm(
       }
       Spacer(modifier = Modifier.height(10.dp))
       Column {
-        Text(text = "REPLACEMENT PRODUCT DETAILS", Modifier, Grey900, fontWeight = FontWeight.W700, fontSize = 12.sp)
+        Text(text =stringResource(R.string.replacement_product_details).toUpperCase(), Modifier, Grey900, fontWeight = FontWeight.W700, fontSize = 12.sp)
         Spacer(modifier = Modifier.height(5.dp))
         BasicTextField(modifier = Modifier.clip(RoundedCornerShape(20.dp)).fillMaxWidth().height(50.dp).border(1.dp, Grey700, RoundedCornerShape(20.dp)).padding(10.dp).background(Color.White, MaterialTheme.shapes.large,),
           value = replacementProductDetails.value, onValueChange = {replacementProductDetails.value = it}, singleLine = true, cursorBrush = SolidColor(Grey900), textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp,),)
@@ -97,7 +99,7 @@ fun ProductCategoryDetailsForm(
       Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
       Spacer(modifier = Modifier.height(10.dp))
       Column {
-        Text(text = "WRITE YOUR COMMENT", Modifier, Grey900, fontWeight = FontWeight.W700, fontSize = 12.sp)
+        Text(text = stringResource(R.string.write_your_comment).toUpperCase(), Modifier, Grey900, fontWeight = FontWeight.W700, fontSize = 12.sp)
         Spacer(modifier = Modifier.height(5.dp))
         BasicTextField(modifier = Modifier.clip(RoundedCornerShape(20.dp)).fillMaxWidth().height(120.dp).border(1.dp, Grey700, RoundedCornerShape(20.dp)).padding(10.dp).background(Color.White, MaterialTheme.shapes.large,).verticalScroll((rememberScrollState())),
           value = comment.value, maxLines = 10, onValueChange = {comment.value = it}, singleLine = false, cursorBrush = SolidColor(Grey900), textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp,),)

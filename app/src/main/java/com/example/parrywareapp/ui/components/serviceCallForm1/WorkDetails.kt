@@ -31,6 +31,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.toUpperCase
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
@@ -167,7 +168,7 @@ fun WorkDetails(customViewModel: CustomViewModel, context: Context, showVisitDet
   ) {
     Column(modifier = Modifier.fillMaxWidth()
     ) {
-      Text(text = "WORK DETAILS", Modifier.padding(0.dp, 5.dp), Blue700, fontWeight = FontWeight.W700)
+      Text(text = stringResource(R.string.work_details).toUpperCase(), Modifier.padding(0.dp, 5.dp), Blue700, fontWeight = FontWeight.W700)
     }
     Spacer(modifier = Modifier.height(10.dp))
     Row(Modifier.fillMaxWidth(),verticalAlignment = Alignment.CenterVertically
@@ -238,7 +239,7 @@ fun WorkDetails(customViewModel: CustomViewModel, context: Context, showVisitDet
         ) {
           Icon(imageVector = Icons.Default.PhotoCamera, contentDescription = "Camera", tint = Color.White)
           Spacer(modifier = Modifier.width(20.dp))
-          Text(text = "UPLOAD PRODUCT DETAILS", color = Color.White)
+          Text(text = stringResource(R.string.upload_product_details).toUpperCase(), color = Color.White)
         }
       }
     }

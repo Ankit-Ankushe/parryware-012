@@ -16,8 +16,11 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.toUpperCase
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import com.example.parrywareapp.R
 import com.example.parrywareapp.ui.components.serviceCallForm1.*
 import com.example.parrywareapp.ui.theme.ButtonColor
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
@@ -77,7 +80,7 @@ fun ServiceCallForm1(
          colors = ButtonDefaults.buttonColors(ButtonColor),
          shape = RoundedCornerShape(50.dp)
        ) {
-         Text(text = "NEXT",color = Color.White)
+         Text(text = stringResource(R.string.next).toUpperCase(),color = Color.White)
        }
      }
    }else{
@@ -94,7 +97,7 @@ fun ServiceCallForm1(
          colors = ButtonDefaults.buttonColors(ButtonColor),
          shape = RoundedCornerShape(50.dp)
        ) {
-         Text(text = "SUBMIT",color = Color.White)
+         Text(text = stringResource(R.string.submit).toUpperCase(),color = Color.White)
        }
      }
    }

@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.toUpperCase
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
@@ -113,7 +114,7 @@ fun VisitDetails(customViewModel: CustomViewModel, context: Context, nextButtonC
   ){
     Column(modifier = Modifier.fillMaxWidth()
     ) {
-      Text(text = "VISIT DETAILS", Modifier.padding(0.dp, 5.dp), Blue700, fontWeight = FontWeight.W700)
+      Text(text =stringResource(R.string.visit_details).toUpperCase(), Modifier.padding(0.dp, 5.dp), Blue700, fontWeight = FontWeight.W700)
     }
     Spacer(modifier = Modifier.height(10.dp))
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically
@@ -179,7 +180,7 @@ fun VisitDetails(customViewModel: CustomViewModel, context: Context, nextButtonC
         ) {
           Icon(imageVector = Icons.Default.PhotoCamera, contentDescription = "Camera", tint = Color.White)
           Spacer(modifier = Modifier.width(20.dp))
-          Text(text = "UPLOAD PURCHASE DETAILS",color = Color.White)
+          Text(text = stringResource(R.string.upload_purchase_details).toUpperCase(),color = Color.White)
         }
       }
     }

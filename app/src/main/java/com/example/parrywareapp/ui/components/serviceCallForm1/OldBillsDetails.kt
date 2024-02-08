@@ -10,8 +10,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.parrywareapp.R
 import com.example.parrywareapp.ui.theme.Blue700
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
@@ -33,7 +35,7 @@ fun OldBillsDetails(customViewModel: CustomViewModel) {
         .fillMaxWidth()
     ) {
       Text(
-        text = "OLD BILLS AVAILABLE - (${10})",
+        text = stringResource(R.string.old_bills_available),
         Modifier.padding(0.dp, 5.dp),
         Blue700,
         fontWeight = FontWeight.W700
