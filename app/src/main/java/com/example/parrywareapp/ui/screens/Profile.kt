@@ -62,14 +62,33 @@ private fun ProfileDetailsCard(profileDetails: Plumber) {
                 .fillMaxWidth()
         ) {
             ProfileHeader(profileDetails.PlumberName)
-            Spacer(modifier = Modifier.height(18.dp))
+            Spacer(modifier = Modifier.height(15.dp))
+            Divider(modifier = Modifier.fillMaxWidth().height(1.dp),
+                    color = Color.Gray.copy(alpha = 0.5f))
+            Spacer(modifier = Modifier.height(10.dp))
             ProfileContent(stringResource(R.string.contact_number), profileDetails.ContactNumber)
             Spacer(modifier = Modifier.height(8.dp))
             ProfileContent(stringResource(R.string.address),profileDetails.Address)
             Spacer(modifier = Modifier.height(8.dp))
-            ProfileContent(stringResource(R.string.city),profileDetails.City)
-            Spacer(modifier = Modifier.height(8.dp))
-            ProfileContent(stringResource(R.string.pincode), profileDetails.Pincode)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Box( modifier = Modifier.weight(.5f)){
+                    ProfileContent(
+                        stringResource(R.string.city),
+                        profileDetails.City,
+                        )
+                }
+                Box( modifier = Modifier.weight(.5f)){
+                    ProfileContent(
+                        stringResource(R.string.pincode),
+                        profileDetails.Pincode,
+                    )
+                }
+
+            }
+
             Spacer(modifier = Modifier.height(8.dp))
             ProfileContent(stringResource(R.string.landmark), "NA")
             Spacer(modifier = Modifier.height(8.dp))
@@ -122,32 +141,29 @@ private fun ProfileHeader (name:String) {
 
 @Composable
 private fun ProfileContent(label: String, value: String) {
-    ElevatedCard(
-        elevation = CardDefaults.elevatedCardElevation(10.dp),
-        colors = CardDefaults.cardColors(Color.White),
-        shape = RoundedCornerShape(10.dp),
+    Column(
         modifier = Modifier
-            .height(75.dp)
-            .padding(0.dp, 0.dp, 0.dp, 5.dp),
-
-        ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(12.dp)
-        ) {
-            Text(
-                text = label,
-                color = Color.Gray,
-                fontWeight = FontWeight.Bold,
-                fontSize = 14.sp
+            .fillMaxSize()
+            .padding(12.dp)
+            .border(
+                width = 1.dp,
+                color = Color.Gray.copy(alpha = 0.5f),
+                shape = RoundedCornerShape(10.dp)
             )
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = value,
-                color = Color.DarkGray,
-                fontSize = 16.sp
-            )
-        }
+            .padding(8.dp)
+    ) {
+        Text(
+            text = label,
+            color = Color.Gray,
+            fontWeight = FontWeight.Bold,
+            fontSize = 14.sp
+        )
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            text = value,
+            color = Color.DarkGray,
+            fontSize = 16.sp
+        )
     }
 }
+
