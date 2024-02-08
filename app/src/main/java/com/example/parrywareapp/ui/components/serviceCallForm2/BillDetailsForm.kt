@@ -13,19 +13,17 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.parrywareapp.R
 import com.example.parrywareapp.ui.theme.*
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
 
 @Composable
-fun BillDetailsForm(
-  customViewModel: CustomViewModel,
-  submitClicked: MutableState<Boolean>,
-  setBillNos: (List<String>) -> Unit,
-  setAmounts: (List<String>) -> Unit,
+fun BillDetailsForm(customViewModel: CustomViewModel, submitClicked: MutableState<Boolean>, setBillNos: (List<String>) -> Unit, setAmounts: (List<String>) -> Unit,
 ) {
   val billTypesArray = listOf("labour","products","spares","cc expenses","others")
   var billNumbers by remember { mutableStateOf(List(5) { "" }) }
@@ -46,16 +44,16 @@ fun BillDetailsForm(
     Column(
       modifier = Modifier.fillMaxWidth()
     ) {
-      Text(text = "BILL DETAILS", Modifier.padding(0.dp, 5.dp), Blue700, fontWeight = FontWeight.W700)
+      Text(text = stringResource(R.string.bill_details).toUpperCase(), Modifier.padding(0.dp, 5.dp), Blue700, fontWeight = FontWeight.W700)
     }
     Spacer(modifier = Modifier.height(10.dp))
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
     ) {
-      Text(text = "BILL TYPE", Modifier.weight(0.33f), Grey900, fontWeight = FontWeight.W700, fontSize = 12.sp)
+      Text(text = stringResource(R.string.bill_type).toUpperCase(), Modifier.weight(0.33f), Grey900, fontWeight = FontWeight.W700, fontSize = 12.sp)
       Spacer(modifier = Modifier.width(10.dp))
-      Text(text = "BILL NO", Modifier.weight(0.33f), Grey900, fontWeight = FontWeight.W700, fontSize = 12.sp)
+      Text(text = stringResource(R.string.bill_no).toUpperCase(), Modifier.weight(0.33f), Grey900, fontWeight = FontWeight.W700, fontSize = 12.sp)
       Spacer(modifier = Modifier.width(10.dp))
-      Text(text = "AMOUNT", Modifier.weight(0.33f),Grey900, fontWeight = FontWeight.W700, fontSize = 12.sp)
+      Text(text = stringResource(R.string.amount).toUpperCase(), Modifier.weight(0.33f),Grey900, fontWeight = FontWeight.W700, fontSize = 12.sp)
     }
     Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
     billTypesArray.forEachIndexed { index, it ->

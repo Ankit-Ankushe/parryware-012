@@ -39,6 +39,9 @@
     <string name="purchase_details">Purchase Details</string>
     <string name="purchase_date">Purchase Date</string>
     <string name="replacement_details">Replacement Details</string>
+    <string name="complaint_details">Complaint Details</string>
+    <string name="old_bills_available">Old Bills Available</string>
+    <string name="visit_details">Visit Details</string>
     <string name="visit_date">Visit Date</string>
     <string name="warranty_status">Warranty Status</string>
     <string name="no_of_products">No of Products</string>
@@ -51,6 +54,17 @@
     <string name="visit_status">Visit Status</string>
     <string name="remarks">Remarks</string>
     <string name="submit">Submit</string>
+    <string name="next">Next</string>
+    <string name="bill_details">Bill Details</string>
+    <string name="bill_type">Bill Type</string>
+    <string name="bill_no">Bill No</string>
+    <string name="amount">Amount</string>
+    <string name="product_category_details">Product Category Details</string>
+    <string name="product_category">Product Category</string>
+    <string name="qty">Qty</string>
+    <string name="remark">Remark</string>
+    <string name="replacement_product_details">Replacement Product Details</string>
+    <string name="write_your_comment">Write Your Comment</string>
     <!--    Additional  -->
     <string name="no_data_found">No Data Found</string>
 

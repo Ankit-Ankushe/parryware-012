@@ -1,5 +1,6 @@
 package com.example.parrywareapp.ui.viewModel
 
+import android.location.Location
 import android.net.Uri
 import android.util.Log
 import androidx.lifecycle.ViewModel
@@ -30,6 +31,15 @@ class CustomViewModel : ViewModel() {
             newState
         }
     }
+    fun updateUserCurrentLocation(currentLocation: Location) {
+        _uiState.update { currentState: AppState ->
+            val newState = currentState.copy(
+                userCurrentLocation = currentLocation
+            )
+            newState
+        }
+    }
+
     fun onCallSelected(call:Call){
         _uiState.update { currentState: AppState ->
             val newState = currentState.copy(
@@ -81,7 +91,7 @@ class CustomViewModel : ViewModel() {
             }
         }
     }
-    fun onServiceCallWorkDetailsEdit(productChange : String, defectCode : Int, repairCode : Int, visitStatus:String, remarks : String){
+    fun onServiceCallWorkDetailsEdit(productChange : String, defectCode : String, repairCode : String, visitStatus:String, remarks : String){
         _uiState.update { currentState: AppState ->
             val newState = currentState.copy(
                 serviceCallWorkDetails = ServiceCallWorkDetails(
@@ -245,7 +255,7 @@ class CustomViewModel : ViewModel() {
             }
         }
     }
-    fun getAllocatedAndRevisitCalls(plumberId : Int){
+    fun getAllocatedAndRevisitCalls(plumberId : Int,callback: (Boolean) -> Unit){
 
         _uiState.update { currentState: AppState ->
             val newState = currentState.copy(
@@ -276,7 +286,9 @@ class CustomViewModel : ViewModel() {
                         newState
                     }
                 }
+                callback(true)
             } else {
+                callback(false)
                 Log.d("error response", "${response.errorBody()}")
             }
         }
@@ -354,38 +366,52 @@ class CustomViewModel : ViewModel() {
         }
     }
 
-    fun postRevisitCall(postRevisitCallsRequest: PostRevisitCallRequest){
-        viewModelScope.launch {
+    fun postRevisitCall(postRevisitCallsRequest: PostRevisitCallRequest,callback: (Boolean) -> Unit ){
+            viewModelScope.launch {
             val response = retrofit.postRevisitCall(postRevisitCallsRequest)
             val gson = GsonBuilder().setPrettyPrinting().create()
 
             if (response.isSuccessful) {
-                val response = response.body()
+                if(response.body() == "Successfull") {
+                    callback(true)
+                }else{
+                    callback(false)
+                }
             } else {
+                callback(false)
                 Log.d("error response", "${response.errorBody()}")
             }
         }
     }
-    fun postCancelledCall(postCancelledCall: PostCancelledCallRequest){
+    fun postCancelledCall(postCancelledCall: PostCancelledCallRequest,callback: (Boolean) -> Unit){
         viewModelScope.launch {
             val response = retrofit.postCancelledCall(postCancelledCall)
             val gson = GsonBuilder().setPrettyPrinting().create()
-
             if (response.isSuccessful) {
-                val response = response.body()
+                if(response.body()?.toString() == "Successfull"){
+                    callback(true)
+                }else{
+                    callback(false)
+                }
             } else {
+                callback(false)
                 Log.d("error response", "${response.errorBody()}")
             }
         }
     }
 
-    fun postClosedCall(postClosedCallRequest: PostClosedCallRequestBody){
+    fun postClosedCall(postClosedCallRequest: PostClosedCallRequestBody,callback: (Boolean) -> Unit){
         viewModelScope.launch {
             val response = retrofit.postClosedCall(postClosedCallRequest)
             val gson = GsonBuilder().setPrettyPrinting().create()
             if (response.isSuccessful) {
-                val response = response.body()
+                if(response.body()?.toString() == "Successfull"){
+                    callback(true)
+                }else{
+                    callback(false)
+                }
             } else {
+                callback(false)
                 Log.d("error response", "${response.errorBody()}")
             }
         }

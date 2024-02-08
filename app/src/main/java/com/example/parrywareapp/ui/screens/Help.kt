@@ -9,13 +9,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.ArrowRight
 import androidx.compose.material.icons.filled.Circle
-import androidx.compose.material.icons.filled.List
-import androidx.compose.material.icons.filled.PermContactCalendar
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusDirection.Companion.In
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -23,18 +21,17 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
-import com.example.parrywareapp.ui.theme.Blue100
-import com.example.parrywareapp.ui.theme.Blue700
+import com.example.parrywareapp.R
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
 @Composable
 fun Help(customViewModel: CustomViewModel, navController: NavHostController) {
     // Define data for each box
     val boxData = listOf(
-        BoxData("DASHBOARD", "Description 1", { BoxContent1() }),
-        BoxData("CLOSE/RESCHEDULE CALLS", "Description 2", { BoxContent2() }),
-        BoxData("FOOTER", "Description 3", { BoxContent3() }),
-        BoxData("SIDE MENU", "Description 4", { BoxContent4() })
+        BoxData(stringResource(R.string.dashboard), "Description 1", { BoxContent1() }),
+        BoxData(stringResource(R.string.closed_calls), "Description 2", { BoxContent2() }),
+        BoxData(stringResource(R.string.footer), "Description 3", { BoxContent3() }),
+        BoxData(stringResource(R.string.side_menu), "Description 4", { BoxContent4() })
     )
 
     var expandedBox by remember { mutableStateOf<BoxData?>(null) }

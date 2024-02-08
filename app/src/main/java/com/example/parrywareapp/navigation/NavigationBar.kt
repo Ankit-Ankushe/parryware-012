@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color.rgb
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -78,10 +79,9 @@ fun DrawerHeader() {
     ) {
       Row(modifier = Modifier.padding(10.dp)
       ) {
-        Icon(painter = painterResource(id = R.drawable.myprofile), contentDescription = "Icon", modifier = Modifier
-          .size(50.dp)
-          .background(Color.White, CircleShape)
-          .padding(5.dp),)
+        Image(painter = painterResource(id = R.drawable.man), contentDescription = "Icon", modifier = Modifier
+          .size(60.dp)
+          .padding(5.dp))
       }
       Column(modifier = Modifier.padding(10.dp)
       ) {

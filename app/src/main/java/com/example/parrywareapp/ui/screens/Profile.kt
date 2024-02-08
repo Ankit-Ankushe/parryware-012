@@ -67,9 +67,7 @@ private fun ProfileDetailsCard(profileDetails: Plumber) {
                     color = Color.Gray.copy(alpha = 0.5f))
             Spacer(modifier = Modifier.height(10.dp))
             ProfileContent(stringResource(R.string.contact_number), profileDetails.ContactNumber)
-            Spacer(modifier = Modifier.height(8.dp))
             ProfileContent(stringResource(R.string.address),profileDetails.Address)
-            Spacer(modifier = Modifier.height(8.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
@@ -88,12 +86,8 @@ private fun ProfileDetailsCard(profileDetails: Plumber) {
                 }
 
             }
-
-            Spacer(modifier = Modifier.height(8.dp))
             ProfileContent(stringResource(R.string.landmark), "NA")
-            Spacer(modifier = Modifier.height(8.dp))
             ProfileContent(stringResource(R.string.alt_mobile_number), "NA")
-
 
            }
     }

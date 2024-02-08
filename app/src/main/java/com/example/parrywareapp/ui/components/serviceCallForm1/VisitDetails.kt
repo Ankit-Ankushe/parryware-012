@@ -30,12 +30,14 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.toUpperCase
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.example.parrywareapp.R
 import com.example.parrywareapp.ui.components.AlertSingleChoiceView
 import com.example.parrywareapp.ui.components.BottomSheet
+import com.example.parrywareapp.ui.components.ShowAlertDialog
 import com.example.parrywareapp.ui.components.dialogs.ImageDialog
 import com.example.parrywareapp.ui.components.getTodaysDate
 import com.example.parrywareapp.ui.theme.Blue700
@@ -47,22 +49,19 @@ import com.example.parrywareapp.ui.viewModel.CustomViewModel
 @RequiresApi(Build.VERSION_CODES.S)
 @SuppressLint("UnrememberedMutableState")
 @Composable
-fun VisitDetails(
-  customViewModel: CustomViewModel,
-  context: Context,
-  nextButtonClicked: MutableState<Boolean>,
+fun VisitDetails(customViewModel: CustomViewModel, context: Context, nextButtonClicked: MutableState<Boolean>,
 ) {
   val appState by customViewModel._stateFlow.collectAsState()
   val selectedCall = appState.complaintDetails.Complaint.firstOrNull()
 
-  var purchaseDetails by remember { mutableStateOf("") }
+  var purchaseDetails by remember { mutableStateOf(appState.serviceCallVisitDetails.purchaseDetails) }
   val showSingleDialog = remember { mutableStateOf(false) }
   val showBottomSheet = remember { mutableStateOf(false) }
   val dialogTitle = remember { mutableStateOf("") }
   val dialogOptionArray = remember { mutableStateListOf<String>() }
-  val (selectedBrandType, setSelectedBrandType) = remember { mutableStateOf(selectedCall?.BrandType ?: "-SELECT-") }
-  val (selectedWarranty,setSelectedWarranty) = remember { mutableStateOf(selectedCall?.WarrantyStatus ?: "-SELECT-") }
-  val (selectedNoOfProducts,setSelectedNoOfProducts) = remember { mutableStateOf(selectedCall?.NoofProducts ?: "-SELECT-") }
+  val (selectedBrandType, setSelectedBrandType) = remember { mutableStateOf(if (appState.serviceCallVisitDetails.brandType.isEmpty()) selectedCall?.BrandType ?: "" else appState.serviceCallVisitDetails.brandType) }
+  val (selectedWarranty,setSelectedWarranty) = remember { mutableStateOf(if (appState.serviceCallVisitDetails.warrantyStatus.isEmpty()) selectedCall?.WarrantyStatus ?: "" else appState.serviceCallVisitDetails.warrantyStatus)}
+  val (selectedNoOfProducts,setSelectedNoOfProducts) = remember { mutableStateOf(if (appState.serviceCallVisitDetails.noOfProducts.isEmpty()) selectedCall?.NoofProducts ?: "" else appState.serviceCallVisitDetails.noOfProducts) }
   val (selectedPreviewUri,setSelectedPreviewUri) = remember { mutableStateOf<Uri?>(null) }
   val showImageDialog = remember { mutableStateOf(false) }
 
@@ -86,6 +85,7 @@ fun VisitDetails(
   if(showBottomSheet.value){
     BottomSheet(showBottomSheet, "Purchase Details",customViewModel,context)
   }
+
   fun removeImageFromSelectedImages(uri: Uri) {
     val newArr :  MutableList<Uri> = mutableListOf()
     appState.purchaseDetailsSelectedImageUris.forEach {
@@ -110,14 +110,11 @@ fun VisitDetails(
     customViewModel.onServiceCallVisitDetailsEdit(purchaseDetails,selectedBrandType,selectedNoOfProducts, selectedWarranty)
   }
   Column(modifier = Modifier
-    .fillMaxWidth(0.9f)
-    .shadow(elevation = 10.dp, RoundedCornerShape(5.dp))
-    .background(Color.White)
-    .padding(7.dp, 0.dp),
-  ) {
+    .fillMaxWidth(0.9f).shadow(elevation = 10.dp, RoundedCornerShape(5.dp)).background(Color.White).padding(7.dp, 0.dp),
+  ){
     Column(modifier = Modifier.fillMaxWidth()
     ) {
-      Text(text = "VISIT DETAILS", Modifier.padding(0.dp, 5.dp), Blue700, fontWeight = FontWeight.W700)
+      Text(text =stringResource(R.string.visit_details).toUpperCase(), Modifier.padding(0.dp, 5.dp), Blue700, fontWeight = FontWeight.W700)
     }
     Spacer(modifier = Modifier.height(10.dp))
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically
@@ -171,16 +168,7 @@ fun VisitDetails(
       Text(text = ":", Modifier.padding(20.dp, 0.dp), Grey900, fontWeight = FontWeight.W700, fontSize = 12.sp)
       Row(modifier = Modifier.height(40.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween
       ) {
-        BasicTextField(modifier = Modifier
-          .clip(RoundedCornerShape(50.dp))
-          .border(1.dp, Grey700, RoundedCornerShape(50.dp))
-          .padding(10.dp)
-          .background(Color.White, MaterialTheme.shapes.small,)
-          .fillMaxWidth(),
-          value = purchaseDetails, onValueChange = { purchaseDetails = it },
-          singleLine = true, cursorBrush = SolidColor(Grey900),
-          textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp,),
-        )
+        BasicTextField(modifier = Modifier.clip(RoundedCornerShape(50.dp)).border(1.dp, Grey700, RoundedCornerShape(50.dp)).padding(10.dp).background(Color.White, MaterialTheme.shapes.small,).fillMaxWidth(), value = purchaseDetails, onValueChange = { purchaseDetails = it }, singleLine = true, cursorBrush = SolidColor(Grey900), textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp,),)
       }
     }
     Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
@@ -192,7 +180,7 @@ fun VisitDetails(
         ) {
           Icon(imageVector = Icons.Default.PhotoCamera, contentDescription = "Camera", tint = Color.White)
           Spacer(modifier = Modifier.width(20.dp))
-          Text(text = "UPLOAD PURCHASE DETAILS",color = Color.White)
+          Text(text = stringResource(R.string.upload_purchase_details).toUpperCase(),color = Color.White)
         }
       }
     }
@@ -215,5 +203,3 @@ fun VisitDetails(
     Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
   }
 }
-
-

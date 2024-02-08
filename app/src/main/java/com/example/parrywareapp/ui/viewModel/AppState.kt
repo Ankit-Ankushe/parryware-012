@@ -1,5 +1,6 @@
 package com.example.parrywareapp.ui.viewModel
 
+import android.location.Location
 import android.net.Uri
 import com.example.parrywareapp.models.*
 import java.math.BigInteger
@@ -28,5 +29,6 @@ data class AppState(
     val productCategoryDetails : ProductCategoryDetails = ProductCategoryDetails(),
     val complaintDetails : ComplaintDetails = ComplaintDetails(),
     val serviceCallWorkDetails : ServiceCallWorkDetails = ServiceCallWorkDetails(),
-    val serviceCallVisitDetails : ServiceCallVisitDetails = ServiceCallVisitDetails()
+    val serviceCallVisitDetails : ServiceCallVisitDetails = ServiceCallVisitDetails(),
+    val userCurrentLocation : Location? = null,
 )
