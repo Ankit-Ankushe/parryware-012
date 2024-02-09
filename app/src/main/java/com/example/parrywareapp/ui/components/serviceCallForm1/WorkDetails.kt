@@ -1,15 +1,25 @@
 package com.example.parrywareapp.ui.components.serviceCallForm1
 
+import android.content.Context
+import android.net.Uri
+import android.os.Build
+import android.util.Log
+import android.widget.Toast
+import androidx.annotation.RequiresApi
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.Cancel
 import androidx.compose.material.icons.filled.PhotoCamera
-import androidx.compose.material3.Divider
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -17,66 +27,261 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
 import com.example.parrywareapp.R
+import com.example.parrywareapp.data.PostCancelledCallRequest
+import com.example.parrywareapp.data.PostRevisitCallRequest
+import com.example.parrywareapp.openVideoPlayer
+import com.example.parrywareapp.ui.components.AlertSingleChoiceView
+import com.example.parrywareapp.ui.components.BottomSheet
+import com.example.parrywareapp.ui.components.dialogs.ImageDialog
 import com.example.parrywareapp.ui.theme.*
+import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
+@RequiresApi(Build.VERSION_CODES.S)
 @Composable
-fun WorkDetails() {
-  var modelChange by remember { mutableStateOf("") }
+fun WorkDetails(
+  customViewModel: CustomViewModel,
+  context: Context,
+  showVisitDetails: MutableState<Boolean>,
+  form1Submit: MutableState<Boolean>,
+  nextButtonClicked: MutableState<Boolean>
+) {
+  val appState by customViewModel._stateFlow.collectAsState()
+
+  val selectedCallDetails = appState.complaintDetails.Complaint.firstOrNull()
+
+  LaunchedEffect(Unit){
+    customViewModel.getDefectAndRepairCodes()
+  }
+
+  val showSingleDialog = remember { mutableStateOf(false) }
+  val showBottomSheet = remember { mutableStateOf(false) }
+  val dialogTitle = remember { mutableStateOf("") }
+  val dialogOptionArray = remember { mutableStateListOf<String>() }
+  val (selectedDefectCode, setSelectedDefectCode) = remember { mutableStateOf("") }
+  val (selectedRepairCode, setSelectedRepairCode) = remember { mutableStateOf("") }
+  val (selectedVisitStatus, setSelectedVisitStatus) = remember { mutableStateOf("Closed") }
+  var productChange by remember { mutableStateOf("") }
   var remarks by remember { mutableStateOf("") }
-  Column(modifier = Modifier.fillMaxWidth(0.9f).shadow(elevation = 10.dp, RoundedCornerShape(5.dp)).background(Color.White).padding(7.dp, 0.dp),
+  val (selectedPreviewUri,setSelectedPreviewUri) = remember { mutableStateOf<Uri?>(null) }
+  val showImageDialog = remember { mutableStateOf(false) }
+
+  showVisitDetails.value = selectedVisitStatus === "Closed"
+
+  fun onDropDownArrowClicked(title:String, optionArray: List<String> = listOf()){
+    showSingleDialog.value =true
+    dialogTitle.value = title
+    if(title == "DEFECT CODE"){
+      val defectNames = appState.defectCodes.map { it.DefectName }
+      dialogOptionArray.clear()
+      dialogOptionArray.addAll(defectNames)
+    }else if(title == "REPAIR CODE"){
+      val repairNames = appState.repairCodes.map { it.RepairDesc }
+      dialogOptionArray.clear()
+      dialogOptionArray.addAll(repairNames)
+    }else{
+      dialogOptionArray.clear()
+      dialogOptionArray.addAll(optionArray)
+    }
+  }
+
+  if(showSingleDialog.value){
+    Column(Modifier.fillMaxHeight(0.5f)) {
+      if(dialogTitle.value == "DEFECT CODE"){
+        AlertSingleChoiceView(state = showSingleDialog, title = dialogTitle.value, optionArray = dialogOptionArray, setSelectedOption = setSelectedDefectCode, selectedOption = selectedDefectCode)
+      }else if(dialogTitle.value == "REPAIR CODE"){
+        AlertSingleChoiceView(state = showSingleDialog, title = dialogTitle.value, optionArray = dialogOptionArray, setSelectedOption = setSelectedRepairCode, selectedOption = selectedRepairCode)
+      }else if(dialogTitle.value == "VISIT STATUS"){
+        AlertSingleChoiceView(state = showSingleDialog, title = dialogTitle.value, optionArray = dialogOptionArray, setSelectedOption = setSelectedVisitStatus, selectedOption = selectedVisitStatus)
+      }
+    }
+  }
+  if(showBottomSheet.value){
+    BottomSheet(showBottomSheet, "Product Details", customViewModel, context)
+  }
+  if(showImageDialog.value){
+    ImageDialog(uri = selectedPreviewUri!!, state = showImageDialog)
+  }
+
+  fun removeImageFromSelectedImages(uri: Uri) {
+    val newArr :  MutableList<Uri> = mutableListOf()
+    appState.productDetailsSelectedImageUris.forEach {
+      if(it !== uri){
+        newArr.add(it)
+      }
+    }
+    customViewModel.onImageSelected("Product Details", newArr)
+    Toast.makeText(context,"Image removed successfully",Toast.LENGTH_SHORT).show()
+  }
+  fun removeVideoFromSelectedVideos(uri: Uri){
+    val newArr :  MutableList<Uri> = mutableListOf()
+    appState.productDetailsSelectedVideoUris.forEach {
+      if(it !== uri){
+        newArr.add(it)
+      }
+    }
+    customViewModel.onVideoSelected( newArr)
+    Toast.makeText(context,"Video removed successfully",Toast.LENGTH_SHORT).show()
+  }
+  fun showImagePreview(uri: Uri) {
+    setSelectedPreviewUri(uri)
+    showImageDialog.value = true
+  }
+
+  // IF SUBMIT BUTTON CLICKED MEANS VISIT STATUS = REVISIT/CANCELLED
+  var revisitFormDetails by remember { mutableStateOf<PostRevisitCallRequest?>(null) }
+  var cancelledFormDetails by remember { mutableStateOf<PostCancelledCallRequest?>(null) }
+  var defectId : Int = 0
+  var repairId : Int = 0
+  if(form1Submit.value){
+    if(selectedDefectCode.isNotEmpty()){
+      appState.defectCodes.forEach {
+        if(selectedDefectCode == it.DefectName){
+          defectId = it.DefectID.toInt()
+        }
+      }
+    }
+    if(selectedRepairCode.isNotEmpty()){
+      appState.repairCodes.forEach {
+        if(selectedRepairCode == it.RepairDesc){
+          repairId = it.RepairID.toInt()
+        }
+      }
+    }
+   if(selectedVisitStatus == "Revisit"){
+     selectedCallDetails?.let { selectedCall->
+       revisitFormDetails = PostRevisitCallRequest(
+         complaintID = selectedCall.ComplaintID.toInt(),
+         plumberID = appState.profileDetails.PlumberID.toInt(),
+         warrantyStatus = selectedCall.WarrantyStatus,
+         noOfProducts = selectedCall.NoofProducts.toInt(),
+         brandType = selectedCall.BrandType,
+         purchaseDetails = selectedCall.PurchaseDetails,
+         visitDate = "TODAYS DATE",
+         productChange = productChange,
+         defect = defectId,
+         repair = repairId,
+         imgUrl = "",
+         visitStatus = selectedVisitStatus,
+         promoCode = selectedCall.PromoCode,
+         remarks = remarks,
+         imageNames = arrayOf(""),
+         imageNamesProduct = arrayOf("")
+       )
+     }
+     Log.d("Revisit form details" ,revisitFormDetails.toString())
+   }else{
+     selectedCallDetails?.let { selectedCall->
+       cancelledFormDetails = PostCancelledCallRequest(
+         visitStatus = selectedVisitStatus,
+         remarks = remarks,
+         plumberid = appState.profileDetails.PlumberID.toInt(),
+         complaintid = selectedCall.ComplaintID.toInt()
+       )
+     }
+     Log.d("Cancelled form details" ,cancelledFormDetails.toString())
+   }
+//    revisitFormDetails?.let { customViewModel.postRevisitCall(it) }
+  }
+
+
+  //IF NEXT BUTTON CLICKED MEANS VISIT STATUS = CLOSED
+  //WE HAVE NOT ADDED IMAGE FILES HERE BECAUSE WE HAVE IT IN OTHER APP STATE
+  if(nextButtonClicked.value){
+    customViewModel.onServiceCallWorkDetailsEdit(productChange, defectId, repairId, selectedVisitStatus, remarks)
+  }
+
+  Column(modifier = Modifier
+    .fillMaxWidth(0.9f)
+    .shadow(elevation = 10.dp, RoundedCornerShape(5.dp))
+    .background(Color.White)
+    .padding(7.dp, 0.dp),
   ) {
     Column(modifier = Modifier.fillMaxWidth()
     ) {
       Text(text = "WORK DETAILS", Modifier.padding(0.dp, 5.dp), Blue700, fontWeight = FontWeight.W700)
     }
     Spacer(modifier = Modifier.height(10.dp))
-    Row(Modifier.fillMaxWidth()
+    Row(Modifier.fillMaxWidth(),verticalAlignment = Alignment.CenterVertically
     ) {
       Text(text = stringResource(R.string.model_change).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
       Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
       Row(modifier = Modifier.height(40.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween
       ) {
-        BasicTextField(
-          modifier = Modifier.clip(RoundedCornerShape(50.dp)).border(1.dp, Grey700, RoundedCornerShape(50.dp)).padding(10.dp).background(Color.White, MaterialTheme.shapes.small,).fillMaxWidth(),
-          value = modelChange,
-          onValueChange = { modelChange = it },
-          singleLine = true,
-          cursorBrush = SolidColor(Color.Gray),
-          textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp, background = Color.White,),
-        )
+        BasicTextField(modifier = Modifier
+          .clip(RoundedCornerShape(50.dp))
+          .border(1.dp, Grey700, RoundedCornerShape(50.dp))
+          .padding(10.dp)
+          .background(Color.White, MaterialTheme.shapes.small,)
+          .fillMaxWidth(), value = productChange, onValueChange = { productChange = it }, singleLine = true, cursorBrush = SolidColor(Color.Gray), textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp, background = Color.White,),)
       }
     }
     Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
-    Row(Modifier.fillMaxWidth()
+    //    Dialog Row
+    Row(Modifier.fillMaxWidth(),verticalAlignment = Alignment.CenterVertically
     ) {
       Text(text = stringResource(R.string.defect_code).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
       Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
-      Row(modifier = Modifier, horizontalArrangement = Arrangement.SpaceBetween
+      Row(modifier = Modifier.clickable { onDropDownArrowClicked("DEFECT CODE") }, horizontalArrangement = Arrangement.SpaceBetween
       ) {
-        Text(text = "-SELECT-", Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
+        val text = selectedDefectCode.takeIf { it.isNotEmpty() }?.toUpperCase() ?: "-SELECT-"
+        Text(text = text, Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
         Icon(imageVector = Icons.Default.ArrowDropDown, contentDescription = "drop down arrow",tint = Color.Black)
       }
     }
     Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
-    Row(Modifier.fillMaxWidth()
+    //    Dialog Row
+    Row(Modifier.fillMaxWidth(),verticalAlignment = Alignment.CenterVertically
     ) {
       Text(text = stringResource(R.string.repair_code).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
       Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
-      Row(modifier = Modifier, horizontalArrangement = Arrangement.SpaceBetween
+      Row(modifier = Modifier.clickable { onDropDownArrowClicked("REPAIR CODE",) }, horizontalArrangement = Arrangement.SpaceBetween
       ) {
-        Text(text = "-SELECT-", Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
+        val text = selectedRepairCode.takeIf { it.isNotEmpty() }?.toUpperCase() ?: "-SELECT-"
+        Text(text =text, Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
+        Icon(imageVector = Icons.Default.ArrowDropDown, contentDescription = "drop down arrow",tint = Color.Black)
+      }
+    }
+
+    Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
+    //    Dialog Row
+    Row(Modifier.fillMaxWidth(),verticalAlignment = Alignment.CenterVertically
+    ) {
+      Text(text = stringResource(R.string.visit_status).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
+      Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
+      Row(modifier = Modifier.clickable { onDropDownArrowClicked("VISIT STATUS", listOf("Closed","Revisit","Cancelled")) }, horizontalArrangement = Arrangement.SpaceBetween
+      ) {
+        val text = selectedVisitStatus.takeIf { it.isNotEmpty() }?.toUpperCase() ?: "-SELECT-"
+        Text(text = text, Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
         Icon(imageVector = Icons.Default.ArrowDropDown, contentDescription = "drop down arrow",tint = Color.Black)
       }
     }
     Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
-    Row(Modifier.fillMaxWidth()
+    Row(Modifier.fillMaxWidth(),verticalAlignment = Alignment.CenterVertically
     ) {
-      Button(onClick = { /*TODO*/ }, colors = ButtonDefaults.buttonColors(Blue700)
+      Text(text = stringResource(R.string.remarks).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
+      Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
+      Row(modifier = Modifier.height(40.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween
+      ) {
+        BasicTextField(modifier = Modifier
+          .clip(RoundedCornerShape(50.dp))
+          .border(1.dp, Grey700, RoundedCornerShape(50.dp))
+          .padding(10.dp)
+          .background(Color.White, MaterialTheme.shapes.small,)
+          .fillMaxWidth(), value = remarks, onValueChange = { remarks = it }, singleLine = true, cursorBrush = SolidColor(Grey900), textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp),)
+      }
+    }
+    Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
+    Row(Modifier.fillMaxWidth(),verticalAlignment = Alignment.CenterVertically
+    ) {
+      Button(onClick = { showBottomSheet.value = true }, colors = ButtonDefaults.buttonColors(Blue700)
       ) {
         Row(verticalAlignment = Alignment.CenterVertically
         ) {
@@ -86,34 +291,55 @@ fun WorkDetails() {
         }
       }
     }
-    Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
-    Row(Modifier.fillMaxWidth()
-    ) {
-      Text(text = stringResource(R.string.visit_status).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
-      Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
-      Row(modifier = Modifier, horizontalArrangement = Arrangement.SpaceBetween
-      ) {
-        Text(text = "CLOSED", Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
-        Icon(imageVector = Icons.Default.ArrowDropDown, contentDescription = "drop down arrow",tint = Color.Black)
+    if(appState.productDetailsSelectedImageUris.isNotEmpty()||appState.productDetailsSelectedVideoUris.isNotEmpty()){
+      Spacer(modifier = Modifier.height(5.dp))
+      LazyRow(){
+        items(appState.productDetailsSelectedImageUris){ uri ->
+          Box(modifier = Modifier.clickable { showImagePreview(uri) }
+          ) {
+            AsyncImage(model = uri, contentDescription = null, modifier = Modifier.size(100.dp), contentScale = ContentScale.Crop)
+            Box(modifier = Modifier
+              .padding(75.dp, 0.dp, 0.dp, 0.dp)
+              .fillMaxWidth()
+              .clickable { removeImageFromSelectedImages(uri) }
+            ) {
+              Icon(imageVector = Icons.Filled.Cancel, contentDescription = null, tint = Color.White)
+            }
+          }
+          Spacer(modifier = Modifier.width(10.dp))
+        }
+      }
+      if(appState.productDetailsSelectedVideoUris.isNotEmpty()){
+        Spacer(modifier = Modifier.height(10.dp))
+        LazyRow(){
+          items(appState.productDetailsSelectedVideoUris){ uri ->
+            Box(modifier = Modifier.clickable {
+              uri.openVideoPlayer(context)
+            }
+              .background(Color.Black)
+            ) {
+              Image(
+                painter = painterResource(id = R.drawable.play_icon),
+                contentDescription = null,
+                modifier = Modifier.size(100.dp)
+                  .padding(20.dp),
+                contentScale = ContentScale.Crop
+              )
+              Box(modifier = Modifier
+                .padding(75.dp, 0.dp, 0.dp, 0.dp)
+                .fillMaxWidth()
+                .clickable { removeVideoFromSelectedVideos(uri) }
+              ) {
+                Icon(imageVector = Icons.Filled.Cancel, contentDescription = null, tint = Color.White)
+              }
+            }
+            Spacer(modifier = Modifier.width(10.dp))
+          }
+        }
       }
     }
-    Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
-    Row(Modifier.fillMaxWidth()
-    ) {
-      Text(text = stringResource(R.string.remarks).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
-      Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
-      Row(modifier = Modifier.height(40.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween
-      ) {
-        BasicTextField(
-          modifier = Modifier.clip(RoundedCornerShape(50.dp)).border(1.dp, Grey700, RoundedCornerShape(50.dp)).padding(10.dp).background(Color.White, MaterialTheme.shapes.small,).fillMaxWidth(),
-          value = remarks,
-          onValueChange = { remarks = it },
-          singleLine = true,
-          cursorBrush = SolidColor(Grey900),
-          textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp),
-        )
-      }
-    }
+
+
     Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
   }
 }

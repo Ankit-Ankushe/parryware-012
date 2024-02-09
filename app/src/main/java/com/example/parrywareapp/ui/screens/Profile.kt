@@ -11,9 +11,12 @@ import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -42,12 +45,16 @@ fun Profile(customViewModel: CustomViewModel, navHostController: NavHostControll
 
 @Composable
 private fun ProfileDetailsCard(profileDetails: Plumber) {
+    val scrollState = rememberScrollState()
+
     Box(
         modifier = Modifier
             .fillMaxHeight(0.91f)
             .fillMaxWidth(1f)
             .background(color = Color.White)
             .padding(14.dp)
+            .verticalScroll(scrollState)
+
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -55,14 +62,40 @@ private fun ProfileDetailsCard(profileDetails: Plumber) {
                 .fillMaxWidth()
         ) {
             ProfileHeader(profileDetails.PlumberName)
-            Spacer(modifier = Modifier.height(18.dp))
+            Spacer(modifier = Modifier.height(15.dp))
+            Divider(modifier = Modifier.fillMaxWidth().height(1.dp),
+                    color = Color.Gray.copy(alpha = 0.5f))
+            Spacer(modifier = Modifier.height(10.dp))
             ProfileContent(stringResource(R.string.contact_number), profileDetails.ContactNumber)
+            Spacer(modifier = Modifier.height(8.dp))
             ProfileContent(stringResource(R.string.address),profileDetails.Address)
-            ProfileContent(stringResource(R.string.city),profileDetails.City)
-            ProfileContent(stringResource(R.string.pincode), profileDetails.Pincode)
+            Spacer(modifier = Modifier.height(8.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Box( modifier = Modifier.weight(.5f)){
+                    ProfileContent(
+                        stringResource(R.string.city),
+                        profileDetails.City,
+                        )
+                }
+                Box( modifier = Modifier.weight(.5f)){
+                    ProfileContent(
+                        stringResource(R.string.pincode),
+                        profileDetails.Pincode,
+                    )
+                }
+
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
             ProfileContent(stringResource(R.string.landmark), "NA")
+            Spacer(modifier = Modifier.height(8.dp))
             ProfileContent(stringResource(R.string.alt_mobile_number), "NA")
-        }
+
+
+           }
     }
 }
 
@@ -108,32 +141,29 @@ private fun ProfileHeader (name:String) {
 
 @Composable
 private fun ProfileContent(label: String, value: String) {
-    ElevatedCard(
-        elevation = CardDefaults.elevatedCardElevation(10.dp),
-        colors = CardDefaults.cardColors(Color.White),
-        shape = RoundedCornerShape(10.dp),
+    Column(
         modifier = Modifier
-            .height(75.dp)
-            .padding(0.dp, 0.dp, 0.dp, 5.dp),
-
-        ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(12.dp)
-        ) {
-            Text(
-                text = label,
-                color = Color.Gray,
-                fontWeight = FontWeight.Bold,
-                fontSize = 14.sp
+            .fillMaxSize()
+            .padding(12.dp)
+            .border(
+                width = 1.dp,
+                color = Color.Gray.copy(alpha = 0.5f),
+                shape = RoundedCornerShape(10.dp)
             )
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = value,
-                color = Color.DarkGray,
-                fontSize = 16.sp
-            )
-        }
+            .padding(8.dp)
+    ) {
+        Text(
+            text = label,
+            color = Color.Gray,
+            fontWeight = FontWeight.Bold,
+            fontSize = 14.sp
+        )
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            text = value,
+            color = Color.DarkGray,
+            fontSize = 16.sp
+        )
     }
 }
+

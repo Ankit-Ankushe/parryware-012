@@ -25,13 +25,13 @@ fun ServiceDetails(customViewModel: CustomViewModel, navHostController: NavHostC
             .verticalScroll(rememberScrollState())
     ) {
         Spacer(modifier = Modifier.height(3.dp))
-        ComplaintDetails(history = true)
+        ComplaintDetails(customViewModel, true)
         Spacer(modifier = Modifier.height(8.dp))
-        ReplacementDetails()
+        ReplacementDetails(customViewModel)
         Spacer(modifier = Modifier.height(8.dp))
         ProductCategoryDetails()
         Spacer(modifier = Modifier.height(8.dp))
-        OldBillsDetails()
+        OldBillsDetails(customViewModel)
         Spacer(modifier = Modifier.height(8.dp))
         visitDetailsHistory()
     }

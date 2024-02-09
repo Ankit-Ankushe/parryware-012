@@ -2,8 +2,8 @@ package com.example.parrywareapp.models.apiResponse
 
 import com.example.parrywareapp.models.Complaint
 
-data class ApiResponse(
-    val status: Int,
+data class ClosedCallsApiResponse(
+    val Status: Int,
     val totalPFRCalls: Int,
     val totalWCCNCalls: Int,
     val totalClosedCalls: Int,
@@ -11,7 +11,7 @@ data class ApiResponse(
 )
 
 data class Calls(
-    val pfrCalls: List<Any>,
-    val wccnCalls: List<Any>,
-    val closedCalls: List<Complaint>
+    val PFRCalls: List<Complaint>,
+    val WCCNCalls: List<Complaint>,
+    val ClosedCalls: List<Complaint>
 )

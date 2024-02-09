@@ -66,8 +66,8 @@ private fun ComplaintCard(complaint: Complaint, navController: NavHostController
                 modifier = Modifier.fillMaxWidth()
             ) {
                 CardContent(stringResource(R.string.complaint_no),complaint.ComplaintNo,stringResource(R.string.customer_name),complaint.CustomerName)
-                CardContent(stringResource(R.string.phone_number),complaint.PhoneNumber,stringResource(R.string.area),complaint.Area)
-                CardContent(stringResource(R.string.ccc_name),complaint.CccName,stringResource(R.string.status),complaint.Status)
+                CardContent(stringResource(R.string.phone_number),complaint.TelephoneNo,stringResource(R.string.area),complaint.Area)
+                CardContent(stringResource(R.string.ccc_name),complaint.MemberName,stringResource(R.string.status),complaint.Status)
                 CardContent(stringResource(R.string.complaint_date),complaint.ComplaintDate,stringResource(R.string.completed_date),complaint.CompletedDate)
             }
             Box(

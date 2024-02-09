@@ -1,5 +1,6 @@
 package com.example.parrywareapp.ui.components
 
+import android.content.Context
 import android.graphics.Color.rgb
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -14,7 +15,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.toUpperCase
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
@@ -23,16 +23,20 @@ import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
 
 @Composable
-fun TabbedScreen(customViewModel: CustomViewModel, navController: NavHostController) {
+fun TabbedScreen(
+    customViewModel: CustomViewModel,
+    navController: NavHostController,
+    context: Context
+) {
     val appState by customViewModel._stateFlow.collectAsState()
     val tabRowItems = listOf(
         TabRowItem(
             title = stringResource(R.string.allocated_calls ).toUpperCase(),
-            screen = { AllocatedCalls(customViewModel, navController) }
+            screen = { AllocatedCalls(customViewModel, navController,context) }
         ) ,
         TabRowItem(
             title = stringResource(R.string.revisit_calls ).toUpperCase(),
-            screen = { RevisitCalls(customViewModel,navController) }
+            screen = { RevisitCalls(customViewModel,navController,context) }
         )
     )
     var selectedTabIndex by remember { mutableStateOf(0) }
@@ -94,8 +98,8 @@ fun TabbedScreen(customViewModel: CustomViewModel, navController: NavHostControl
 
             // Content based on selected tab
             when (selectedTabIndex) {
-                0 -> AllocatedCalls(customViewModel,navController)
-                1 -> RevisitCalls(customViewModel,navController)
+                0 -> AllocatedCalls(customViewModel, navController, context)
+                1 -> RevisitCalls(customViewModel, navController, context)
             }
         }
     }

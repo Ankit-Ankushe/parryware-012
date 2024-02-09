@@ -1,5 +1,6 @@
 package com.example.parrywareapp.data
 
+import com.example.parrywareapp.models.ComplaintDetails
 import com.example.parrywareapp.models.apiResponse.*
 import retrofit2.Response
 import retrofit2.http.Body
@@ -33,6 +34,35 @@ public interface ApiInterface {
     suspend fun getAllocatedAndRevisitCalls(
         @Body requestBody: GetAllocatedAndRevisitCallsRequest
     ): Response<GetAllocatedAndRevisitCallsApiResponse>
+    @GET("/api/DefectRepair/GetData")
+    suspend fun getDefectAndRepairCodes(): Response<FetchDefectAndRepairCodesApiResponse>
+    @GET("/api/ComplaintDetails/GetClosedComplaintDetail/{complaintId}")
+    suspend fun getComplaintDetails(@Path("complaintId") complaintId: Long):Response<ComplaintDetails>
+    @POST("/api/StoreServiceDetails/StoreService")
+    suspend fun postRevisitCall(
+        @Body requestBody: PostRevisitCallRequest
+    ): Response<PostRevisitCallApiResponse>
+    @POST("/api/StoreServiceDetails/StoreServiceCancelled")
+    suspend fun postCancelledCall(
+        @Body requestBody: PostCancelledCallRequest
+    ): Response<PostRevisitCallApiResponse>
+    @POST("/api/StoreServiceDetails/StoreServiceClosed")
+    suspend fun postClosedCall(
+        @Body requestBody: PostClosedCallRequestBody
+    ): Response<PostRevisitCallApiResponse>
+    @POST("/api/StoreServiceDetails/StoreServiceClosed")
+    suspend fun postRescheduledCall(
+        @Body requestBody: ReschedulingRequestBody
+    ): Response<PostRevisitCallApiResponse>
+    @GET("/api/ComplaintHistory/GetCustomerComplaintHistory/{complaintId}")
+    suspend fun getCustomerComplaintHistory(){
+
+    }
+
+    @POST("/api/ClosedCalls/getNewClosedCalls")
+    suspend fun getClosedCallsHistory(
+        @Body requestBody: GetClosedCallsRequest
+    ): Response<ClosedCallsApiResponse>
 }
 
 object ApiInterfaceFactory {

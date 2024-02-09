@@ -1,9 +1,7 @@
 package com.example.parrywareapp.ui.viewModel
 
-import com.example.parrywareapp.models.Call
-import com.example.parrywareapp.models.Complaint
-import com.example.parrywareapp.models.Plumber
-import com.example.parrywareapp.models.ProductCategory
+import android.net.Uri
+import com.example.parrywareapp.models.*
 import java.math.BigInteger
 
 data class AppState(
@@ -21,4 +19,14 @@ data class AppState(
     val pfrComplaint: List<Complaint> = listOf(),
     val wcCnComplaint:List<Complaint> = listOf(),
     val closedComplaint: List<Complaint> = listOf(),
+    val selectedCall: Call = Call(),
+    val defectCodes : List<Defect> = listOf(),
+    val repairCodes : List<Repair> = listOf(),
+    val purchaseDetailsSelectedImageUris: List<Uri> = listOf(),
+    val productDetailsSelectedImageUris: List<Uri> = listOf(),
+    val productDetailsSelectedVideoUris : List<Uri> = listOf(),
+    val productCategoryDetails : ProductCategoryDetails = ProductCategoryDetails(),
+    val complaintDetails : ComplaintDetails = ComplaintDetails(),
+    val serviceCallWorkDetails : ServiceCallWorkDetails = ServiceCallWorkDetails(),
+    val serviceCallVisitDetails : ServiceCallVisitDetails = ServiceCallVisitDetails()
 )

@@ -1,7 +1,10 @@
 package com.example.parrywareapp.ui.screens
 
+import android.annotation.SuppressLint
+import android.content.Context
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -9,24 +12,30 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Button
 import androidx.compose.material.ButtonDefaults
 import androidx.compose.material.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
-import com.example.parrywareapp.ui.components.AlertSingleChoiceView
 import com.example.parrywareapp.ui.components.serviceCallForm1.*
 import com.example.parrywareapp.ui.theme.Blue100
+import com.example.parrywareapp.ui.theme.ButtonColor
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
+@SuppressLint("SuspiciousIndentation")
+@RequiresApi(Build.VERSION_CODES.S)
 @Composable
-fun ServiceCallForm1(customViewModel: CustomViewModel, navController: NavHostController) {
-  val singleDialog = remember { mutableStateOf(false) }
+fun ServiceCallForm1(
+  customViewModel: CustomViewModel,
+  navController: NavHostController,
+  context: Context
+) {
+  val appState by customViewModel._stateFlow.collectAsState()
+  val form1Submit = remember { mutableStateOf(false) }
+  val nextButtonClicked = remember { mutableStateOf(false) }
+  val showVisitDetails = remember { mutableStateOf(true) }
+
 
   Column(
     modifier = Modifier
@@ -37,37 +46,57 @@ fun ServiceCallForm1(customViewModel: CustomViewModel, navController: NavHostCon
     horizontalAlignment = Alignment.CenterHorizontally
   ) {
     Spacer(modifier = Modifier.height(20.dp))
-    ComplaintDetails(history = false)
+    ComplaintDetails(customViewModel, false)
     Spacer(modifier = Modifier.height(20.dp))
-    ReplacementDetails()
+    ReplacementDetails(customViewModel)
     Spacer(modifier = Modifier.height(20.dp))
-    OldBillsDetails()
+    OldBillsDetails(customViewModel)
     Spacer(modifier = Modifier.height(20.dp))
-    VisitDetails()
-    Spacer(modifier = Modifier.height(20.dp))
-    WorkDetails()
+    if(showVisitDetails.value){
+      VisitDetails(customViewModel,context,nextButtonClicked)
+      Spacer(modifier = Modifier.height(20.dp))
+    }
+    WorkDetails(customViewModel,context,showVisitDetails,form1Submit,nextButtonClicked)
     Spacer(modifier = Modifier.height(20.dp))
 
-    Column(
-      modifier = Modifier
-        .fillMaxWidth()
-        .background(Color.White)
-        .padding(0.dp, 10.dp),
-      horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-      Button(onClick = { singleDialog.value = true },
-        modifier = Modifier
-          .fillMaxWidth(0.5f),
-        colors = ButtonDefaults.buttonColors(Blue100),
-        shape = RoundedCornerShape(50.dp)
-      ) {
-        Text(text = "SUBMIT",color = Color.White)
-      }
-    }
-    if(singleDialog.value){
-      Column(Modifier.fillMaxHeight(0.5f)) {
-        AlertSingleChoiceView(state = singleDialog)
-      }
-    }
+   if(showVisitDetails.value){
+     Column(
+       modifier = Modifier
+         .fillMaxWidth()
+         .background(Color.White)
+         .padding(0.dp, 10.dp),
+       horizontalAlignment = Alignment.CenterHorizontally
+     ) {
+       Button(onClick = {
+         nextButtonClicked.value =true
+           navController.navigate("serviceCallForm2") },
+         modifier = Modifier
+           .fillMaxWidth(0.7f),
+         colors = ButtonDefaults.buttonColors(ButtonColor),
+         shape = RoundedCornerShape(50.dp)
+       ) {
+         Text(text = "NEXT",color = Color.White)
+       }
+     }
+   }else{
+     Column(
+       modifier = Modifier
+         .fillMaxWidth()
+         .background(Color.White)
+         .padding(0.dp, 10.dp),
+       horizontalAlignment = Alignment.CenterHorizontally
+     ) {
+       Button(onClick = {form1Submit.value = true },
+         modifier = Modifier
+           .fillMaxWidth(0.7f),
+         colors = ButtonDefaults.buttonColors(ButtonColor),
+         shape = RoundedCornerShape(50.dp)
+       ) {
+         Text(text = "SUBMIT",color = Color.White)
+       }
+     }
+   }
+
   }
+
 }

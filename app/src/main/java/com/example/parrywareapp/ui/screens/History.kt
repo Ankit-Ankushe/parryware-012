@@ -35,7 +35,7 @@ fun History(customViewModel: CustomViewModel, navController: NavHostController) 
     val appState by customViewModel._stateFlow.collectAsState()
 
     LaunchedEffect(Unit){
-        customViewModel.historyDetails()
+        customViewModel.historyAllCallsDetails(appState.profileDetails.PlumberID.toIntOrNull() ?: 0)
     }
 
     Column(modifier = Modifier.background(Color.White)) {
