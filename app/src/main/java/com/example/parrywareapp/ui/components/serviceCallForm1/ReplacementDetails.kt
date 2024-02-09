@@ -8,8 +8,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.toUpperCase
 import androidx.compose.ui.unit.dp
+import com.example.parrywareapp.R
 import com.example.parrywareapp.ui.theme.Blue700
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
@@ -31,7 +34,7 @@ fun ReplacementDetails(customViewModel: CustomViewModel) {
         .fillMaxWidth()
     ) {
       Text(
-        text = "REPLACEMENT DETAILS",
+        text = stringResource(R.string.replacement_details).toUpperCase(),
         Modifier.padding(0.dp, 5.dp),
         Blue700,
         fontWeight = FontWeight.W700

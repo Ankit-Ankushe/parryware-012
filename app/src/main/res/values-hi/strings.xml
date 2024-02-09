@@ -39,6 +39,8 @@
     <string name="purchase_details">क्रय विवरण</string>
     <string name="purchase_date">खरीद की तारीख</string>
     <string name="replacement_details">प्रतिस्थापन विवरण</string>
+    <string name="complaint_details">शिकायत विवरण</string>
+    <string name="old_bills_available">पुराने बिल उपलब्ध</string>
     <string name="visit_date">मुलाक़ात की स्थिति</string>
     <string name="warranty_status">वारंटी की स्थिति</string>
     <string name="no_of_products">उत्पादों की संख्या</string>
@@ -52,5 +54,17 @@
     <string name="remarks">टिप्पणियां</string>
     <string name="submit">भेज दें</string>
     <string name="no_data_found">डाटा प्राप्त नहीं हुआ</string>
+    <string name="visit_details">विज़िट विवरण</string>
+    <string name="next">अगला</string>
+    <string name="bill_details">बिल विवरण</string>
+    <string name="bill_type">बिल प्रकार</string>
+    <string name="bill_no">बिल संख्या</string>
+    <string name="amount">राशि</string>
+    <string name="product_category_details">उत्पाद श्रेणी विवरण</string>
+    <string name="product_category">उत्पाद श्रेणी</string>
+    <string name="qty">मात्रा</string>
+    <string name="remark">टिप्पणी</string>
+    <string name="replacement_product_details">प्रतिस्थापन उत्पाद विवरण</string>
+    <string name="write_your_comment">अपनी टिप्पणी लिखें</string>
 
 </resources>

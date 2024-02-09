@@ -14,6 +14,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.toUpperCase
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.parrywareapp.R
@@ -35,7 +36,7 @@ fun ComplaintDetails(customViewModel: CustomViewModel, history: Boolean) {
     ) {
       Column(modifier = Modifier.fillMaxWidth()
       ) {
-        Text(text = "COMPLAINT DETAILS", Modifier.padding(0.dp,5.dp), Blue700, fontWeight = FontWeight.W700)
+        Text(text = stringResource(R.string.complaint_details).toUpperCase(), Modifier.padding(0.dp,5.dp), Blue700, fontWeight = FontWeight.W700)
       }
       Spacer(modifier = Modifier.height(10.dp))
       Row(Modifier.fillMaxWidth(),verticalAlignment = Alignment.CenterVertically

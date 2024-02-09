@@ -22,12 +22,16 @@ fun Dashboard(customViewModel: CustomViewModel, navController: NavHostController
   LaunchedEffect(Unit) {
    customViewModel.onImageSelected("Dashboard", listOf())
     customViewModel.onVideoSelected(listOf())
+    customViewModel.onServiceCallVisitDetailsEdit("","","","")
+    customViewModel.onServiceCallWorkDetailsEdit("","","","","")
   }
   LaunchedEffect(Unit) {
     customViewModel.getProfileDetails(appState.mobileNo)
-    customViewModel.getPlumberId(appState.mobileNo) { plumberId ->
-      if (plumberId != 0) {
-        customViewModel.getAllocatedAndRevisitCalls(plumberId)
+    if(appState.allocatedCalls.isEmpty() || appState.revisitCalls.isEmpty()){
+      customViewModel.getPlumberId(appState.mobileNo) { plumberId ->
+        if (plumberId != 0) {
+          customViewModel.getAllocatedAndRevisitCalls(plumberId){}
+        }
       }
     }
   }

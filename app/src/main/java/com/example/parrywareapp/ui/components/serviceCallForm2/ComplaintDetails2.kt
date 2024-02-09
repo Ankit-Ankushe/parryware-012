@@ -30,13 +30,11 @@ fun ComplaintDetails2(customViewModel: CustomViewModel) {
   val selectedCallDetails = appState.complaintDetails.Complaint.firstOrNull()
 
   selectedCallDetails?.let { selectedCall ->
-    Column(
-      modifier = Modifier.fillMaxWidth(0.9f).shadow(elevation = 10.dp, RoundedCornerShape(5.dp)).background(
-        Color.White).padding(7.dp,0.dp),
+    Column(modifier = Modifier.fillMaxWidth(0.9f).shadow(elevation = 10.dp, RoundedCornerShape(5.dp)).background(Color.White).padding(7.dp,0.dp),
     ) {
       Column(modifier = Modifier.fillMaxWidth()
       ) {
-        Text(text = "COMPLAINT DETAILS", Modifier.padding(0.dp,5.dp), Blue700, fontWeight = FontWeight.W700)
+        Text(text = stringResource(R.string.complaint_details).toUpperCase(), Modifier.padding(0.dp,5.dp), Blue700, fontWeight = FontWeight.W700)
       }
       Spacer(modifier = Modifier.height(10.dp))
       Row(

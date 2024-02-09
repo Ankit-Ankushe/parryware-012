@@ -41,7 +41,7 @@ public interface ApiInterface {
     @POST("/api/StoreServiceDetails/StoreService")
     suspend fun postRevisitCall(
         @Body requestBody: PostRevisitCallRequest
-    ): Response<PostRevisitCallApiResponse>
+    ): Response<String>
     @POST("/api/StoreServiceDetails/StoreServiceCancelled")
     suspend fun postCancelledCall(
         @Body requestBody: PostCancelledCallRequest
@@ -49,7 +49,7 @@ public interface ApiInterface {
     @POST("/api/StoreServiceDetails/StoreServiceClosed")
     suspend fun postClosedCall(
         @Body requestBody: PostClosedCallRequestBody
-    ): Response<PostRevisitCallApiResponse>
+    ): Response<String>
     @POST("/api/StoreServiceDetails/StoreServiceClosed")
     suspend fun postRescheduledCall(
         @Body requestBody: ReschedulingRequestBody

@@ -24,83 +24,50 @@ import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
 @Composable
 fun TabbedScreen(
-    customViewModel: CustomViewModel,
-    navController: NavHostController,
-    context: Context
+  customViewModel: CustomViewModel,
+  navController: NavHostController,
+  context: Context
 ) {
-    val appState by customViewModel._stateFlow.collectAsState()
-    val tabRowItems = listOf(
-        TabRowItem(
-            title = stringResource(R.string.allocated_calls ).toUpperCase(),
-            screen = { AllocatedCalls(customViewModel, navController,context) }
-        ) ,
-        TabRowItem(
-            title = stringResource(R.string.revisit_calls ).toUpperCase(),
-            screen = { RevisitCalls(customViewModel,navController,context) }
-        )
-    )
-    var selectedTabIndex by remember { mutableStateOf(0) }
-
-    val tabs = tabRowItems
-
-    Box(
-        modifier = Modifier.fillMaxSize()
+  val appState by customViewModel._stateFlow.collectAsState()
+  val tabRowItems = listOf(
+    TabRowItem(title = stringResource(R.string.allocated_calls ).toUpperCase(), screen = { AllocatedCalls(customViewModel, navController,context) }) ,
+    TabRowItem(title = stringResource(R.string.revisit_calls ).toUpperCase(), screen = { RevisitCalls(customViewModel,navController,context) })
+  )
+  var selectedTabIndex by remember { mutableStateOf(0) }
+  val tabs = tabRowItems
+  Box(modifier = Modifier.fillMaxSize()
+  ) {
+    Image(painter = painterResource(id = R.drawable.header_tab_bg), contentDescription = null, modifier = Modifier.fillMaxWidth().height(70.dp), contentScale = ContentScale.Crop)
+    Column(modifier = Modifier.fillMaxWidth()
     ) {
-        Image(
-            painter = painterResource(id = R.drawable.header_tab_bg),
-            contentDescription = null,
-            modifier = Modifier.fillMaxWidth()
-                .height(70.dp),
-            contentScale = ContentScale.Crop
-        )
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-        ) {
-            // Tabs
-            TabRow(selectedTabIndex = selectedTabIndex,
-                contentColor = Color.White,
-                backgroundColor = Color.Transparent,
-                indicator = { tabPositions ->
-                    TabRowDefaults.Indicator(
-                        Modifier.tabIndicatorOffset(tabPositions[selectedTabIndex])
-                    )
-                }) {
-                tabs.forEachIndexed { index, (title, icon) ->
-                    Tab(text = {
-                        Row(
-                            modifier = Modifier,
-                        ) {
-                            Text(
-                                title,
-                                color = if (selectedTabIndex == index) Color.Black else Color.White
-                            )
-                            Spacer(modifier = Modifier.width(10.dp))
-                            Badge(
-//                                modifier = Modifier.width(20.dp),
-                                backgroundColor = Color(rgb(186,27,27))
-                            ) {
-                                Text(text = if (index == 0) appState.allocatedCalls.size.toString() else appState.revisitCalls.size.toString(), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.White)
-                            }
-                        }
-                    }, selected = selectedTabIndex == index, onClick = {
-                        selectedTabIndex = index
-                    }, modifier = Modifier
-                        .padding(0.dp, 22.dp, 0.dp, 0.dp)
-                        .background(
-                            if (selectedTabIndex == index) Color.White else Color.Transparent,
-                            RoundedCornerShape(20.dp, 20.dp, 0.dp, 0.dp)
-                        )
-                    )
-                }
-
+      // Tabs
+      TabRow(selectedTabIndex = selectedTabIndex, contentColor = Color.White, backgroundColor = Color.Transparent,
+        indicator = { tabPositions ->
+          TabRowDefaults.Indicator(Modifier.tabIndicatorOffset(tabPositions[selectedTabIndex]))
+        }) {
+        tabs.forEachIndexed { index, (title, icon) ->
+          Tab(text = {
+            Row(modifier = Modifier,
+            ) {
+              Text(title, color = if (selectedTabIndex == index) Color.Black else Color.White)
+              Spacer(modifier = Modifier.width(10.dp))
+              Badge(backgroundColor = Color(rgb(186,27,27))) { Text(text = if (index == 0) appState.allocatedCalls.size.toString() else appState.revisitCalls.size.toString(), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.White) }
             }
-
-            // Content based on selected tab
-            when (selectedTabIndex) {
-                0 -> AllocatedCalls(customViewModel, navController, context)
-                1 -> RevisitCalls(customViewModel, navController, context)
-            }
+          }, selected = selectedTabIndex == index, onClick = {
+            selectedTabIndex = index
+          }, modifier = Modifier.padding(0.dp, 22.dp, 0.dp, 0.dp).background(
+            if (selectedTabIndex == index) Color.White else Color.Transparent,
+            RoundedCornerShape(20.dp, 20.dp, 0.dp, 0.dp)
+          )
+          )
         }
+
+      }
+      // Content based on selected tab
+      when (selectedTabIndex) {
+        0 -> AllocatedCalls(customViewModel, navController, context)
+        1 -> RevisitCalls(customViewModel, navController, context)
+      }
     }
+  }
 }

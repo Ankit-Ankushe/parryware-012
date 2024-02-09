@@ -84,32 +84,15 @@ fun RescheduleCall(customViewModel: CustomViewModel, navController: NavHostContr
         Column {
           Text(text = "REASON FOR RESCHEDULING", Modifier, Grey900, fontWeight = FontWeight.W700, fontSize = 12.sp)
           Spacer(modifier = Modifier.height(5.dp))
-          BasicTextField(modifier = Modifier
-            .clip(RoundedCornerShape(20.dp))
-            .fillMaxWidth()
-            .height(120.dp)
-            .border(1.dp, Grey700, RoundedCornerShape(20.dp))
-            .padding(10.dp)
-            .background(Color.White, MaterialTheme.shapes.large,)
-            .verticalScroll((rememberScrollState())),
-            value = reasonForReschedule.value, maxLines = 10, onValueChange = {reasonForReschedule.value = it}, singleLine = false, cursorBrush = SolidColor(Grey900), textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp,),)
+          BasicTextField(modifier = Modifier.clip(RoundedCornerShape(20.dp)).fillMaxWidth().height(120.dp).border(1.dp, Grey700, RoundedCornerShape(20.dp)).padding(10.dp).background(Color.White, MaterialTheme.shapes.large,).verticalScroll((rememberScrollState())), value = reasonForReschedule.value, maxLines = 10, onValueChange = {reasonForReschedule.value = it}, singleLine = false, cursorBrush = SolidColor(Grey900), textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp,),)
         }
         Spacer(modifier = Modifier.height(10.dp))
       }
       Spacer(modifier = Modifier.height(20.dp))
 
-      Column(
-        modifier = Modifier
-          .fillMaxWidth()
-          .background(Color.White)
-          .padding(0.dp, 10.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+      Column(modifier = Modifier.fillMaxWidth().background(Color.White).padding(0.dp, 10.dp), horizontalAlignment = Alignment.CenterHorizontally
       ) {
-        Button(onClick = {onRescheduleSubmitClicked()},
-          modifier = Modifier
-            .fillMaxWidth(0.7f),
-          colors = ButtonDefaults.buttonColors(ButtonColor),
-          shape = RoundedCornerShape(50.dp)
+        Button(onClick = {onRescheduleSubmitClicked()}, modifier = Modifier.fillMaxWidth(0.7f), colors = ButtonDefaults.buttonColors(ButtonColor), shape = RoundedCornerShape(50.dp)
         ) {
           Text(text = "SUBMIT",color = Color.White)
         }

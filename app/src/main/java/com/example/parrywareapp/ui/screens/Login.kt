@@ -68,104 +68,40 @@ fun Login(customViewModel: CustomViewModel, navController: NavHostController, co
         }
     }
 
-    Image(
-        painter = painterResource(id = R.drawable.login_bg),
-        contentDescription = null,
-        modifier = Modifier.fillMaxSize(),
-        contentScale = ContentScale.Crop
-    )
-    Column(
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
+    Image(painter = painterResource(id = R.drawable.login_bg), contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+    Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Column(
-            modifier = Modifier.fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally
+        Column(modifier = Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Column(
-                modifier = Modifier.padding(0.dp, 50.dp, 0.dp, 0.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
+            Column(modifier = Modifier.padding(0.dp, 50.dp, 0.dp, 0.dp), horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Text(
-                    text = "PARRYWARE",
-                    color = Color.White,
-                    fontSize = 16.sp,
-                )
+                Text(text = "PARRYWARE", color = Color.White, fontSize = 16.sp,)
                 Spacer(modifier = Modifier.height(10.dp))
-                Text(
-                    text = "FIELD",
-                    color = Color.White,
-                    fontSize = 20.sp,
-                )
+                Text(text = "FIELD", color = Color.White, fontSize = 20.sp,)
                 Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = "SERVICE TECHNICIAN",
-                    color = Color.White,
-                    fontSize = 24.sp,
-                    fontWeight = FontWeight.Bold,
-                )
+                Text(text = "SERVICE TECHNICIAN", color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold,)
             }
-            Column(
-                modifier = Modifier.padding(0.dp, 50.dp, 0.dp, 0.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
+            Column(modifier = Modifier.padding(0.dp, 50.dp, 0.dp, 0.dp), horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                TextField(
-                    value = inputMobileNumber,
-                    onValueChange = { setInputMobileNumber(it) },
-                    modifier = Modifier
-                        .fillMaxWidth(0.9f)
-                        .clip(RoundedCornerShape(25.dp))
-                        .background(Color(rgb(14, 75, 127)))
-                        .border(3.dp, Color(rgb(132, 172, 199)), RoundedCornerShape(25.dp)),
+                TextField(value = inputMobileNumber, onValueChange = { setInputMobileNumber(it) }, modifier = Modifier.fillMaxWidth(0.9f).clip(RoundedCornerShape(25.dp)).background(Color(rgb(14, 75, 127))).border(3.dp, Color(rgb(132, 172, 199)), RoundedCornerShape(25.dp)),
                     keyboardOptions = KeyboardOptions.Default.copy(
                         keyboardType = KeyboardType.Number
-                    ),
-                    textStyle = TextStyle(color = Color.White, fontSize = 20.sp),
-                    leadingIcon = {
-                        Row(
-                            modifier = Modifier,
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.Center
+                    ), textStyle = TextStyle(color = Color.White, fontSize = 20.sp), leadingIcon = {
+                        Row(modifier = Modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center
                         ) {
-                            Text(
-                                color = Color.White, fontSize = 20.sp, text = "Mobile No",
-                                modifier = Modifier.padding(30.dp, 0.dp),
-                            )
-                            Divider(
-                                modifier = Modifier
-                                    .padding(0.dp, 0.dp, 10.dp, 0.dp)
-                                    .width(1.dp)
-                                    .height(40.dp)
-                                    .background(Color.White)
-                            )
+                            Text(color = Color.White, fontSize = 20.sp, text = "Mobile No", modifier = Modifier.padding(30.dp, 0.dp),)
+                            Divider(modifier = Modifier.padding(0.dp, 0.dp, 10.dp, 0.dp).width(1.dp).height(40.dp).background(Color.White))
                         }
                     },
                 )
-                Button(
-                    modifier = Modifier
-                        .padding(0.dp, 30.dp, 0.dp, 0.dp)
-                        .width(140.dp)
-                        .height(50.dp)
-                        .clip(RoundedCornerShape(50.dp))
-                        .background(color = Blue100),
-                    colors = ButtonDefaults.buttonColors(backgroundColor = Blue100),
-                    onClick = { onLoginClicked() },
+                Button(modifier = Modifier.padding(0.dp, 30.dp, 0.dp, 0.dp).width(140.dp).height(50.dp).clip(RoundedCornerShape(50.dp)).background(color = Blue100), colors = ButtonDefaults.buttonColors(backgroundColor = Blue100), onClick = { onLoginClicked() },
                 ) {
                     Text(text = "LOGIN", color = Color.White, fontSize = 16.sp)
                 }
-
             }
-
-            Column(
-                modifier = Modifier.padding(0.dp, 50.dp, 0.dp, 0.dp)
+            Column(modifier = Modifier.padding(0.dp, 50.dp, 0.dp, 0.dp)
             ) {
-                Image(
-                    painter = painterResource(id = R.drawable.logo),
-                    contentDescription = null,
-                    modifier = Modifier.width(200.dp),
-                    contentScale = ContentScale.Crop
-                )
+                Image(painter = painterResource(id = R.drawable.logo), contentDescription = null, modifier = Modifier.width(200.dp), contentScale = ContentScale.Crop)
             }
 
         }
