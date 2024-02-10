@@ -63,6 +63,7 @@ public interface ApiInterface {
     suspend fun getClosedCallsHistory(
         @Body requestBody: GetClosedCallsRequest
     ): Response<ClosedCallsApiResponse>
+
 }
 
 object ApiInterfaceFactory {

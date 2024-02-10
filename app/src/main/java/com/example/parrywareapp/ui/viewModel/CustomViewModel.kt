@@ -318,9 +318,9 @@ class CustomViewModel : ViewModel() {
                 if (response?.Status == 200) {
                     _uiState.update { currentState: AppState ->
                         val newState = currentState.copy(
-                            pfrComplaint = response.calls[0].PFRCalls,
-                            wcCnComplaint = response.calls[0].WCCNCalls,
-                            closedComplaint = response.calls[0].ClosedCalls,
+                            pfrComplaint = response.Calls[0].PFRCalls,
+                            wcCnComplaint = response.Calls[0].WCCNCalls,
+                            closedComplaint = response.Calls[0].ClosedCalls,
                             showLoader = false
                         )
                         newState

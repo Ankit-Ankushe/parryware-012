@@ -1,5 +1,6 @@
 package com.example.parrywareapp.ui.screens
 
+import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -39,6 +40,7 @@ fun History(customViewModel: CustomViewModel, navController: NavHostController) 
     }
 
     Column(modifier = Modifier.background(Color.White)) {
+        Log.d("history", "History: ${appState.pfrComplaint.size} ")
         TabbedScreenHistory(customViewModel, navController)
     }
 }

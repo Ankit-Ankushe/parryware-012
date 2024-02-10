@@ -4,10 +4,10 @@ import com.example.parrywareapp.models.Complaint
 
 data class ClosedCallsApiResponse(
     val Status: Int,
-    val totalPFRCalls: Int,
-    val totalWCCNCalls: Int,
-    val totalClosedCalls: Int,
-    val calls: List<Calls>
+    val TotalPFRCalls: Int,
+    val TotalWCCNCalls: Int,
+    val TotalClosedCalls: Int,
+    val Calls: List<Calls>
 )
 
 data class Calls(

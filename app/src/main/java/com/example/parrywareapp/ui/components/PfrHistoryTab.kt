@@ -1,5 +1,6 @@
 package com.example.parrywareapp.ui.components
 
+import android.util.Log
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -59,7 +60,7 @@ private fun ComplaintCard(complaint: Complaint, navController: NavHostController
         shape = RoundedCornerShape(5.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .height(266.dp)
+            .height(280.dp)
             .padding(12.dp)
     ) {
         Box() {
@@ -82,9 +83,9 @@ private fun ComplaintCard(complaint: Complaint, navController: NavHostController
                     contentDescription = "arrow right",
                     modifier = Modifier
                         .size(40.dp)
-                        .clickable{
-                                  navController.navigate("serviceDetails")
-                    },
+                        .clickable {
+                            navController.navigate("serviceDetails")
+                        },
                     tint = Blue100,
 
                 )
@@ -160,6 +161,6 @@ fun TextWithHashColor(hexColor: String, text: String) {
     Text(
         text = text,
         color = color,
-        fontSize = 15.sp
+        fontSize = 15.sp,
     )
 }
