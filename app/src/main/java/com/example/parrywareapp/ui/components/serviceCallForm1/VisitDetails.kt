@@ -107,6 +107,7 @@ fun VisitDetails(customViewModel: CustomViewModel, context: Context, nextButtonC
   //IF NEXT BUTTON CLICKED MEANS VISIT STATUS = CLOSED
   //WE HAVE NOT ADDED IMAGE FILES HERE BECAUSE WE HAVE IT IN OTHER APP STATE
   if(nextButtonClicked.value){
+    Log.d("visit details",selectedWarranty)
     customViewModel.onServiceCallVisitDetailsEdit(purchaseDetails,selectedBrandType,selectedNoOfProducts, selectedWarranty)
   }
   Column(modifier = Modifier

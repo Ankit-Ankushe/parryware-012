@@ -25,7 +25,9 @@ data class DetailedComplaint(
   val WarrantyStatus: String = "",
   val NoofProducts: String = "",
   val BrandType: String = "",
-  val ComplaintID: String = ""
+  val ComplaintID: String = "",
+  val Customer_Latitude:String= "",
+  val Customer_Longitude:String= "",
 )
 
 data class ReplacementProduct(

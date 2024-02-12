@@ -437,4 +437,27 @@ class CustomViewModel : ViewModel() {
             }
         }
     }
+    fun getCustomerLatLongValues(complaintId:Long,callback: (lat:String,long:String) -> Unit ){
+        viewModelScope.launch {
+            val response = retrofit.getComplaintDetails(complaintId)
+            val gson = GsonBuilder().setPrettyPrinting().create()
+
+            if (response.isSuccessful) {
+                val response = response.body()
+                if (response?.status == 200) {
+                    _uiState.update { currentState: AppState ->
+                        val newState = currentState.copy(
+                            customerLat = response.Complaint[0].Customer_Latitude,
+                            customerLong = response.Complaint[0].Customer_Longitude
+                        )
+                        newState
+                    }
+                    callback(response.Complaint[0].Customer_Latitude,response.Complaint[0].Customer_Longitude)
+                }
+            } else {
+                callback("","")
+                Log.d("error response in get complaint details Api", "${response.errorBody()}")
+            }
+        }
+    }
 }

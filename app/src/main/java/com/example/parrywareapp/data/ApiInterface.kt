@@ -36,7 +36,7 @@ public interface ApiInterface {
     ): Response<GetAllocatedAndRevisitCallsApiResponse>
     @GET("/api/DefectRepair/GetData")
     suspend fun getDefectAndRepairCodes(): Response<FetchDefectAndRepairCodesApiResponse>
-    @GET("/api/ComplaintDetails/GetClosedComplaintDetail/{complaintId}")
+    @GET("/api/ComplaintDetails/GetComplaintDetail/{complaintId}")
     suspend fun getComplaintDetails(@Path("complaintId") complaintId: Long):Response<ComplaintDetails>
     @POST("/api/StoreServiceDetails/StoreService")
     suspend fun postRevisitCall(

@@ -3,6 +3,7 @@ package com.example.parrywareapp.ui.components
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -40,8 +41,16 @@ fun AllocatedCalls(
   val appState by customViewModel._stateFlow.collectAsState()
   var showLoader by remember { mutableStateOf(false) }
   var showAlertDialog by remember { mutableStateOf(false) }
-  val location = "13.082680,80.270721"
-  val url = "https://www.google.com/maps/search/?api=1&query=$location"
+  fun onMapIconClicked(call: Call) {
+    customViewModel.getCustomerLatLongValues(call.ComplaintID.toLong()){lat,long ->
+      if(lat.isNotEmpty() && long.isNotEmpty()){
+        val location = "${lat},${long}"
+        Log.d("location",location)
+        val url = "https://www.google.com/maps/search/?api=1&query=$location"
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+        context.startActivity(intent)
+      } }
+  }
   fun onArrowClicked(call: Call) {
     customViewModel.getComplaintDetails(call.ComplaintID.toLong()){
       if(it){ navController.navigate("serviceCallForm1") } }
@@ -155,8 +164,7 @@ fun AllocatedCalls(
                         .clickable { val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:${it.TelephoneNo}"))
                           context.startActivity(intent) })
                     Icon(imageVector = Icons.Default.LocationOn, contentDescription = "arrow right", tint = Blue700, modifier = Modifier.size(30.dp)
-                      .clickable { val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-                        context.startActivity(intent) })
+                      .clickable { onMapIconClicked(it) })
                     Icon(imageVector = Icons.Default.EventRepeat, contentDescription = "arrow right", tint = Blue700, modifier = Modifier.size(30.dp)
                       .clickable { onRescheduleClicked(it) })
                     Icon(imageVector = Icons.Default.History, contentDescription = "arrow right", tint = Blue700, modifier = Modifier.size(30.dp)

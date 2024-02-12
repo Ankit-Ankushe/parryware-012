@@ -31,4 +31,6 @@ data class AppState(
     val serviceCallWorkDetails : ServiceCallWorkDetails = ServiceCallWorkDetails(),
     val serviceCallVisitDetails : ServiceCallVisitDetails = ServiceCallVisitDetails(),
     val userCurrentLocation : Location? = null,
+    val customerLat : String = "",
+    val customerLong : String = "",
 )

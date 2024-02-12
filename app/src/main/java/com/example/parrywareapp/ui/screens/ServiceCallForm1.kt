@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.example.parrywareapp.R
 import com.example.parrywareapp.ui.components.GetLocation
+import com.example.parrywareapp.ui.components.calculateDistance
 import com.example.parrywareapp.ui.components.serviceCallForm1.*
 import com.example.parrywareapp.ui.theme.ButtonColor
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
@@ -45,6 +46,7 @@ fun ServiceCallForm1(
   val navigateToForm2 = remember { mutableStateOf(false) }
 
   fun onNextButtonClicked(){
+    val dist = calculateDistance(28.704060,77.102493,21.2035304,79.0642072)
     nextButtonClicked.value = true
     navController.navigate("serviceCallForm2")
   }
