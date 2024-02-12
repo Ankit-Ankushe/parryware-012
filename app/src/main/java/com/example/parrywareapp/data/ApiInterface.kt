@@ -54,15 +54,13 @@ public interface ApiInterface {
     suspend fun postRescheduledCall(
         @Body requestBody: ReschedulingRequestBody
     ): Response<PostRevisitCallApiResponse>
-    @GET("/api/ComplaintHistory/GetCustomerComplaintHistory/{complaintId}")
-    suspend fun getCustomerComplaintHistory(){
-
-    }
+    @GET("/api/ComplaintDetails/GetComplaintDetail/{complaintId}")
+    suspend fun getClosedCallDetails(@Path("complaintId") complaintId: Long):Response<FetchClosedComplaintDetailsApiResponse>
 
     @POST("/api/ClosedCalls/getNewClosedCalls")
-    suspend fun getClosedCallsHistory(
-        @Body requestBody: GetClosedCallsRequest
-    ): Response<ClosedCallsApiResponse>
+    suspend fun getClosedCalls(
+        @Body requestBody: GetAllocatedAndRevisitCallsRequest
+    ):Response<FetchClosedCallsApiResponse>
 
 }
 

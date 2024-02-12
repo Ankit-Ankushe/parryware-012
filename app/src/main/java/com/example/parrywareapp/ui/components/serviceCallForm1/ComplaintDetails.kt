@@ -25,7 +25,7 @@ import com.example.parrywareapp.ui.theme.Grey900
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
 @Composable
-fun ComplaintDetails(customViewModel: CustomViewModel, history: Boolean) {
+fun ComplaintDetails(customViewModel: CustomViewModel) {
   val appState by customViewModel._stateFlow.collectAsState()
   val selectedCallDetails = appState.complaintDetails.Complaint.firstOrNull()
   val address = selectedCallDetails?.let { "${it.HouseNo}, ${it.StreetName}, ${it.Area}" } ?: ""
@@ -130,29 +130,6 @@ fun ComplaintDetails(customViewModel: CustomViewModel, history: Boolean) {
         Text(text = convertToFormattedDate(selectedCall.PurchaseDate), Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
       }
       Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
-      if(history == true){
-        Row(Modifier.fillMaxWidth()
-        ) {
-          Text(text = stringResource(R.string.brand_type).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
-          Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
-          Text(text = selectedCall.BrandType.toUpperCase(), Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
-        }
-        Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
-        Row(Modifier.fillMaxWidth()
-        ) {
-          Text(text = stringResource(R.string.warranty_status).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
-          Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
-          Text(text = selectedCall.WarrantyStatus.toUpperCase(), Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
-        }
-        Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
-        Row(Modifier.fillMaxWidth()
-        ) {
-          Text(text = stringResource(R.string.no_of_products).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
-          Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
-          Text(text = selectedCall.NoofProducts.toUpperCase(), Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
-        }
-        Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
-      }
     }
   }
 }

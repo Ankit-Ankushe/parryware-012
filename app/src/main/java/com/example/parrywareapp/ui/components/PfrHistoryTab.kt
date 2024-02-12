@@ -1,12 +1,10 @@
 package com.example.parrywareapp.ui.components
 
-import android.util.Log
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.*
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.rounded.ArrowCircleRight
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
@@ -25,7 +23,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.*
 import androidx.compose.ui.res.stringResource
 import com.example.parrywareapp.R
-import com.example.parrywareapp.models.Complaint
+import com.example.parrywareapp.models.apiResponse.HistoryCall
 
 
 @Composable
@@ -43,7 +41,7 @@ fun PfrHistoryTab(customViewModel: CustomViewModel,navController: NavHostControl
                 items(
                     appState.pfrComplaint
                 ){
-                    ComplaintCard(it,navController)
+                    ComplaintCard(complaint = it, navController = navController,customViewModel)
                 }
             }
         }
@@ -51,9 +49,12 @@ fun PfrHistoryTab(customViewModel: CustomViewModel,navController: NavHostControl
 
 
 @Composable
-private fun ComplaintCard(complaint: Complaint, navController: NavHostController) {
+private fun ComplaintCard(complaint: HistoryCall, navController: NavHostController,customViewModel: CustomViewModel) {
     var buttonClicked = remember { mutableStateOf(false) }
-
+    fun onArrowClicked(call: HistoryCall) {
+        customViewModel.getClosedCallDetails(call.ComplaintID.toLong()){
+            if(it){ navController.navigate("serviceDetails") } }
+    }
     ElevatedCard(
         elevation = CardDefaults.elevatedCardElevation(7.dp),
         colors = CardDefaults.cardColors(Color.White),
@@ -84,7 +85,7 @@ private fun ComplaintCard(complaint: Complaint, navController: NavHostController
                     modifier = Modifier
                         .size(40.dp)
                         .clickable {
-                            navController.navigate("serviceDetails")
+                            onArrowClicked(complaint)
                         },
                     tint = Blue100,
 

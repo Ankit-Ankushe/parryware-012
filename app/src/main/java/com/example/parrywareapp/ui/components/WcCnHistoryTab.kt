@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.example.parrywareapp.R
-import com.example.parrywareapp.models.Complaint
+import com.example.parrywareapp.models.apiResponse.HistoryCall
 import com.example.parrywareapp.ui.theme.Blue100
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
@@ -49,7 +49,7 @@ fun WcCnHistoryTab(customViewModel: CustomViewModel,navController: NavHostContro
 
 
 @Composable
-private fun ComplaintCard(complaint: Complaint, navController: NavHostController) {
+private fun ComplaintCard(complaint: HistoryCall, navController: NavHostController) {
     var buttonClicked = remember { mutableStateOf(false) }
 
     ElevatedCard(

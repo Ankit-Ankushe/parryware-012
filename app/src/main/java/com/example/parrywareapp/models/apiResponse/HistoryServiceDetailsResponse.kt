@@ -47,7 +47,16 @@ data class ReplacementProduct(
     val message: String
 )
 
+data class CallHistoryItem(
+    val VisitStatus: String,
+)
 
+data class OldCallHistory(
+    val VisitDate: String ,
+    val VisitStatus: String ,
+    val AllocatedDate: String,
+    val Observation: String
+)
 data class ProductCategoryDetail(
     val message: String
 )
@@ -81,7 +90,7 @@ data class CallHistory(
     val repairName: String
 )
 
-data class OldCallHistory(
+data class OldCallHistoryDetail(
     val visitDate: String?,
     val visitRemarks: String?,
     val purchaseDetails: String?,

@@ -60,7 +60,7 @@ fun ServiceCallForm1(
     horizontalAlignment = Alignment.CenterHorizontally
   ) {
     Spacer(modifier = Modifier.height(20.dp))
-    ComplaintDetails(customViewModel, false)
+    ComplaintDetails(customViewModel)
     Spacer(modifier = Modifier.height(20.dp))
     ReplacementDetails(customViewModel)
     Spacer(modifier = Modifier.height(20.dp))

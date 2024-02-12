@@ -1,5 +1,6 @@
 package com.example.parrywareapp.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -9,8 +10,10 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import com.example.parrywareapp.ui.components.HistoryComplaintDetails
 import com.example.parrywareapp.ui.components.serviceCallForm1.*
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
@@ -22,17 +25,20 @@ fun ServiceDetails(customViewModel: CustomViewModel, navHostController: NavHostC
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
             .fillMaxSize()
+            .background(Color.White)
             .verticalScroll(rememberScrollState())
     ) {
-        Spacer(modifier = Modifier.height(3.dp))
-        ComplaintDetails(customViewModel, true)
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(15.dp))
+        HistoryComplaintDetails(customViewModel)
+        Spacer(modifier = Modifier.height(20.dp))
         ReplacementDetails(customViewModel)
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(20.dp))
         ProductCategoryDetails()
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(20.dp))
         OldBillsDetails(customViewModel)
-        Spacer(modifier = Modifier.height(8.dp))
-        visitDetailsHistory()
+        Spacer(modifier = Modifier.height(20.dp))
+        visitDetailsHistory(customViewModel)
+        Spacer(modifier = Modifier.height(20.dp))
+
     }
 }

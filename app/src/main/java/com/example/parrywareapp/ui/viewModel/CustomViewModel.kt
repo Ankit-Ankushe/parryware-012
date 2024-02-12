@@ -294,7 +294,7 @@ class CustomViewModel : ViewModel() {
         }
     }
 
-    fun historyAllCallsDetails(plumberId: Int) {
+    fun getHistoryCalls(plumberId: Int) {
         _uiState.update { currentState: AppState ->
             val newState = currentState.copy(
                 showLoader = true
@@ -303,18 +303,21 @@ class CustomViewModel : ViewModel() {
         }
 
         viewModelScope.launch {
-            val request = GetClosedCallsRequest(
+            val request = GetAllocatedAndRevisitCallsRequest(
                 plumberID = plumberId,
                 status = "",
                 fromDate = "",
                 toDate = ""
             )
 
-            val response = retrofit.getClosedCallsHistory(request)
+            val response = retrofit.getClosedCalls(request)
             val gson = GsonBuilder().setPrettyPrinting().create()
 
             if (response.isSuccessful) {
                 val response = response.body()
+                if (response != null) {
+                    Log.d("History Details",response.toString())
+                }
                 if (response?.Status == 200) {
                     _uiState.update { currentState: AppState ->
                         val newState = currentState.copy(
@@ -456,6 +459,29 @@ class CustomViewModel : ViewModel() {
                 }
             } else {
                 callback("","")
+                Log.d("error response in get complaint details Api", "${response.errorBody()}")
+            }
+        }
+    }
+    fun getClosedCallDetails(complaintId:Long,callback: (Boolean) -> Unit ){
+        viewModelScope.launch {
+            val response = retrofit.getClosedCallDetails(complaintId)
+            val gson = GsonBuilder().setPrettyPrinting().create()
+
+            if (response.isSuccessful) {
+                val response = response.body()
+                if (response?.status == 200) {
+                    Log.d("response Details",response.toString())
+                    _uiState.update { currentState: AppState ->
+                        val newState = currentState.copy(
+                            selectedHistoryCallDetails = response
+                        )
+                        newState
+                    }
+                    callback(true)
+                }
+            } else {
+                callback(false)
                 Log.d("error response in get complaint details Api", "${response.errorBody()}")
             }
         }
