@@ -41,7 +41,7 @@ fun ClosedHistoryTab(customViewModel: CustomViewModel,navController: NavHostCont
             items(
                 appState.closedComplaint
             ){
-                ComplaintCard(it,navController)
+                ComplaintCard(it,navController,customViewModel)
             }
         }
     }
@@ -50,9 +50,12 @@ fun ClosedHistoryTab(customViewModel: CustomViewModel,navController: NavHostCont
 
 
 @Composable
-private fun ComplaintCard(complaint: HistoryCall, navController: NavHostController) {
+private fun ComplaintCard(complaint: HistoryCall, navController: NavHostController,customViewModel: CustomViewModel) {
     var buttonClicked = remember { mutableStateOf(false) }
-
+    fun onArrowClicked(call: HistoryCall) {
+        customViewModel.getClosedCallDetails(call.ComplaintID.toLong()){
+            if(it){ navController.navigate("serviceDetails") } }
+    }
     ElevatedCard(
         elevation = CardDefaults.elevatedCardElevation(7.dp),
         colors = CardDefaults.cardColors(Color.White),
@@ -82,7 +85,7 @@ private fun ComplaintCard(complaint: HistoryCall, navController: NavHostControll
                     contentDescription = "arrow right",
                     modifier = Modifier.size(40.dp)
                         .clickable{
-                            navController.navigate("serviceDetails")
+                            onArrowClicked(complaint)
                         },
                     tint = Blue100
                 )

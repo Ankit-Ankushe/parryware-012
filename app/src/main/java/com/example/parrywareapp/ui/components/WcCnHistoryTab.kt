@@ -41,7 +41,7 @@ fun WcCnHistoryTab(customViewModel: CustomViewModel,navController: NavHostContro
             items(
                 appState.wcCnComplaint
             ){
-                ComplaintCard(it,navController)
+                ComplaintCard(it,navController,customViewModel)
             }
         }
     }
@@ -49,9 +49,12 @@ fun WcCnHistoryTab(customViewModel: CustomViewModel,navController: NavHostContro
 
 
 @Composable
-private fun ComplaintCard(complaint: HistoryCall, navController: NavHostController) {
+private fun ComplaintCard(complaint: HistoryCall, navController: NavHostController,customViewModel: CustomViewModel) {
     var buttonClicked = remember { mutableStateOf(false) }
-
+    fun onArrowClicked(call: HistoryCall) {
+        customViewModel.getClosedCallDetails(call.ComplaintID.toLong()){
+            if(it){ navController.navigate("serviceDetails") } }
+    }
     ElevatedCard(
         elevation = CardDefaults.elevatedCardElevation(7.dp),
         colors = CardDefaults.cardColors(Color.White),
@@ -82,7 +85,7 @@ private fun ComplaintCard(complaint: HistoryCall, navController: NavHostControll
                     tint = Blue100,
                     modifier = Modifier.size(40.dp)
                         .clickable{
-                            navController.navigate("serviceDetails")
+                            onArrowClicked(complaint)
                         },
                 )
             }
