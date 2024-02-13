@@ -34,5 +34,5 @@ data class AppState(
     val userCurrentLocation: Location? = null,
     val customerLat: String = "",
     val customerLong: String = "",
-    val selectedHistoryCallDetails: FetchClosedComplaintDetailsApiResponse = FetchClosedComplaintDetailsApiResponse()
+    val selectedHistoryCallDetails: FetchClosedComplaintDetailsApiResponse = FetchClosedComplaintDetailsApiResponse(),
 )

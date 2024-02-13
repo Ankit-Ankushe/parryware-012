@@ -15,6 +15,7 @@ import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Surface
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import com.example.parrywareapp.ui.components.GetLocation
 import com.example.parrywareapp.ui.screens.AppScreen
 import com.example.parrywareapp.ui.theme.ParrywareAppTheme
 import com.example.parrywareapp.ui.viewModel.CustomViewModel

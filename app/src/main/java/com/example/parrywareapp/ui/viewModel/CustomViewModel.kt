@@ -401,7 +401,7 @@ class CustomViewModel : ViewModel() {
             val response = retrofit.postCancelledCall(postCancelledCall)
             val gson = GsonBuilder().setPrettyPrinting().create()
             if (response.isSuccessful) {
-                if(response.body()?.toString() == "Successfull"){
+                if(response.body() == "Successfull"){
                     callback(true)
                 }else{
                     callback(false)
@@ -418,7 +418,7 @@ class CustomViewModel : ViewModel() {
             val response = retrofit.postClosedCall(postClosedCallRequest)
             val gson = GsonBuilder().setPrettyPrinting().create()
             if (response.isSuccessful) {
-                if(response.body()?.toString() == "Successfull"){
+                if(response.body() == "Successfull"){
                     callback(true)
                 }else{
                     callback(false)
@@ -429,13 +429,18 @@ class CustomViewModel : ViewModel() {
             }
         }
     }
-    fun postRescheduledCall(postRescheduledCallRequest : ReschedulingRequestBody){
+    fun postRescheduledCall(postRescheduledCallRequest : ReschedulingRequestBody,callback: (Boolean) -> Unit){
         viewModelScope.launch {
             val response = retrofit.postRescheduledCall(postRescheduledCallRequest)
             val gson = GsonBuilder().setPrettyPrinting().create()
             if (response.isSuccessful) {
-                val response = response.body()
+                if(response.body() == "Successfull"){
+                    callback(true)
+                }else{
+                    callback(false)
+                }
             } else {
+                callback(false)
                 Log.d("error response", "${response.errorBody()}")
             }
         }

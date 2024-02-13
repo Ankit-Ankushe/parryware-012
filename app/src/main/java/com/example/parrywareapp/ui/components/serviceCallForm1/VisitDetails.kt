@@ -4,7 +4,6 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.net.Uri
 import android.os.Build
-import android.util.Log
 import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
@@ -30,7 +29,6 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.toUpperCase
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
@@ -49,10 +47,17 @@ import com.example.parrywareapp.ui.viewModel.CustomViewModel
 @RequiresApi(Build.VERSION_CODES.S)
 @SuppressLint("UnrememberedMutableState")
 @Composable
-fun VisitDetails(customViewModel: CustomViewModel, context: Context, nextButtonClicked: MutableState<Boolean>,
+fun VisitDetails(
+  customViewModel: CustomViewModel,
+  context: Context,
+  nextButtonClicked: MutableState<Boolean>,
+  navigateToForm2: MutableState<Boolean>,
+  function: () -> Unit,
 ) {
   val appState by customViewModel._stateFlow.collectAsState()
   val selectedCall = appState.complaintDetails.Complaint.firstOrNull()
+  val alertMessage =  remember { mutableStateOf("") }
+  var showAlertMessage = false
 
   var purchaseDetails by remember { mutableStateOf(appState.serviceCallVisitDetails.purchaseDetails) }
   val showSingleDialog = remember { mutableStateOf(false) }
@@ -107,11 +112,36 @@ fun VisitDetails(customViewModel: CustomViewModel, context: Context, nextButtonC
   //IF NEXT BUTTON CLICKED MEANS VISIT STATUS = CLOSED
   //WE HAVE NOT ADDED IMAGE FILES HERE BECAUSE WE HAVE IT IN OTHER APP STATE
   if(nextButtonClicked.value){
-    Log.d("visit details",selectedWarranty)
-    customViewModel.onServiceCallVisitDetailsEdit(purchaseDetails,selectedBrandType,selectedNoOfProducts, selectedWarranty)
+    customViewModel.onServiceCallVisitDetailsEdit(purchaseDetails,selectedBrandType,selectedNoOfProducts,selectedWarranty)
+    if(selectedWarranty == "In Warranty"){
+      if(purchaseDetails.isEmpty()){
+        nextButtonClicked.value =false
+        navigateToForm2.value = false
+        alertMessage.value = "Add purchase details"
+        showAlertMessage = true
+      }else if(appState.purchaseDetailsSelectedImageUris.isEmpty()) {
+        navigateToForm2.value = false
+        nextButtonClicked.value = false
+        alertMessage.value = "Upload purchase details"
+        showAlertMessage = true
+      } else{
+        navigateToForm2.value = true
+        function()
+      }
+    }else{
+      navigateToForm2.value = true
+    }
+  }
+  if(showAlertMessage){
+    if(alertMessage.value.isNotEmpty()){
+      ShowAlertDialog(message = alertMessage.value, context = context, onDismiss = { showAlertMessage = false })
+    }
   }
   Column(modifier = Modifier
-    .fillMaxWidth(0.9f).shadow(elevation = 10.dp, RoundedCornerShape(5.dp)).background(Color.White).padding(7.dp, 0.dp),
+    .fillMaxWidth(0.9f)
+    .shadow(elevation = 10.dp, RoundedCornerShape(5.dp))
+    .background(Color.White)
+    .padding(7.dp, 0.dp),
   ){
     Column(modifier = Modifier.fillMaxWidth()
     ) {
@@ -169,7 +199,12 @@ fun VisitDetails(customViewModel: CustomViewModel, context: Context, nextButtonC
       Text(text = ":", Modifier.padding(20.dp, 0.dp), Grey900, fontWeight = FontWeight.W700, fontSize = 12.sp)
       Row(modifier = Modifier.height(40.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween
       ) {
-        BasicTextField(modifier = Modifier.clip(RoundedCornerShape(50.dp)).border(1.dp, Grey700, RoundedCornerShape(50.dp)).padding(10.dp).background(Color.White, MaterialTheme.shapes.small,).fillMaxWidth(), value = purchaseDetails, onValueChange = { purchaseDetails = it }, singleLine = true, cursorBrush = SolidColor(Grey900), textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp,),)
+        BasicTextField(modifier = Modifier
+          .clip(RoundedCornerShape(50.dp))
+          .border(1.dp, Grey700, RoundedCornerShape(50.dp))
+          .padding(10.dp)
+          .background(Color.White, MaterialTheme.shapes.small,)
+          .fillMaxWidth(), value = purchaseDetails, onValueChange = { purchaseDetails = it }, singleLine = true, cursorBrush = SolidColor(Grey900), textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp,),)
       }
     }
     Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
@@ -192,7 +227,10 @@ fun VisitDetails(customViewModel: CustomViewModel, context: Context, nextButtonC
           Box(modifier = Modifier.clickable { showImagePreview(uri) }
           ) {
             AsyncImage(model = uri, contentDescription = null, modifier = Modifier.size(100.dp), contentScale = ContentScale.Crop)
-            Box(modifier = Modifier.padding(75.dp, 0.dp, 0.dp, 0.dp).fillMaxWidth().clickable { removeImageFromSelectedImages(uri) }
+            Box(modifier = Modifier
+              .padding(75.dp, 0.dp, 0.dp, 0.dp)
+              .fillMaxWidth()
+              .clickable { removeImageFromSelectedImages(uri) }
             ) {
               Icon(imageVector = Icons.Filled.Cancel, contentDescription = null, tint = Color.White)
             }

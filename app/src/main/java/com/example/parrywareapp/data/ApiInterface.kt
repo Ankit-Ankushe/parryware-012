@@ -45,7 +45,7 @@ public interface ApiInterface {
     @POST("/api/StoreServiceDetails/StoreServiceCancelled")
     suspend fun postCancelledCall(
         @Body requestBody: PostCancelledCallRequest
-    ): Response<PostRevisitCallApiResponse>
+    ): Response<String>
     @POST("/api/StoreServiceDetails/StoreServiceClosed")
     suspend fun postClosedCall(
         @Body requestBody: PostClosedCallRequestBody
@@ -53,7 +53,7 @@ public interface ApiInterface {
     @POST("/api/StoreServiceDetails/StoreServiceClosed")
     suspend fun postRescheduledCall(
         @Body requestBody: ReschedulingRequestBody
-    ): Response<PostRevisitCallApiResponse>
+    ): Response<String>
     @GET("/api/ComplaintDetails/GetComplaintDetail/{complaintId}")
     suspend fun getClosedCallDetails(@Path("complaintId") complaintId: Long):Response<FetchClosedComplaintDetailsApiResponse>
 

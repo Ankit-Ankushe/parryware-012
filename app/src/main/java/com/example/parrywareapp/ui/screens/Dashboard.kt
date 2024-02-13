@@ -1,6 +1,8 @@
 package com.example.parrywareapp.ui.screens
 
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -13,13 +15,25 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.navigation.NavHostController
+import com.example.parrywareapp.ui.components.GetLocation
 import com.example.parrywareapp.ui.components.TabbedScreen
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
+import com.google.android.gms.location.FusedLocationProviderClient
+import com.google.android.gms.location.LocationCallback
 
 @Composable
-fun Dashboard(customViewModel: CustomViewModel, navController: NavHostController, context: Context) {
+fun Dashboard(
+  customViewModel: CustomViewModel,
+  navController: NavHostController,
+  context: Context,
+  fusedLocationClient: FusedLocationProviderClient,
+  locationCallback: LocationCallback
+) {
   val appState by customViewModel._stateFlow.collectAsState()
   LaunchedEffect(Unit) {
+    GetLocation(fusedLocationClient = fusedLocationClient, customViewModel = customViewModel,context,locationCallback){
+      it
+    }
    customViewModel.onImageSelected("Dashboard", listOf())
     customViewModel.onVideoSelected(listOf())
     customViewModel.onServiceCallVisitDetailsEdit("","","","")

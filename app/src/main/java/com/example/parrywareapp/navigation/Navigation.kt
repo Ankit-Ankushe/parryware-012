@@ -251,7 +251,7 @@ fun NavigationController(
       History(customViewModel, navController)
     }
     composable(ParrywareTechnicianNavItems.Dashboard.route) {
-      Dashboard(customViewModel, navController,context)
+      Dashboard(customViewModel, navController,context,fusedLocationClient,locationCallback)
     }
     composable(ParrywareTechnicianNavItems.Help.route) {
       Help(customViewModel = customViewModel, navController = navController)
@@ -275,7 +275,7 @@ fun NavigationController(
       ServiceDetails(customViewModel, navController)
     }
     composable(ParrywareTechnicianRouteItems.RescheduleCall.route){
-      RescheduleCall(customViewModel,navController)
+      RescheduleCall(customViewModel,navController,context)
     }
   }
 }

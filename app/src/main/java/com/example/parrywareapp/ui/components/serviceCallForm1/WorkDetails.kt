@@ -1,5 +1,6 @@
 package com.example.parrywareapp.ui.components.serviceCallForm1
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.net.Uri
 import android.os.Build
@@ -31,7 +32,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.toUpperCase
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
@@ -40,16 +40,23 @@ import com.example.parrywareapp.R
 import com.example.parrywareapp.data.PostCancelledCallRequest
 import com.example.parrywareapp.data.PostRevisitCallRequest
 import com.example.parrywareapp.openVideoPlayer
-import com.example.parrywareapp.ui.components.AlertSingleChoiceView
-import com.example.parrywareapp.ui.components.BottomSheet
+import com.example.parrywareapp.ui.components.*
 import com.example.parrywareapp.ui.components.dialogs.ImageDialog
-import com.example.parrywareapp.ui.components.getTodaysDate
 import com.example.parrywareapp.ui.theme.*
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
+@SuppressLint("SuspiciousIndentation")
 @RequiresApi(Build.VERSION_CODES.S)
 @Composable
-fun WorkDetails(customViewModel: CustomViewModel, context: Context, showVisitDetails: MutableState<Boolean>, form1Submit: MutableState<Boolean>, nextButtonClicked: MutableState<Boolean>, navController: NavHostController
+fun WorkDetails(
+  customViewModel: CustomViewModel,
+  context: Context,
+  showVisitDetails: MutableState<Boolean>,
+  form1Submit: MutableState<Boolean>,
+  nextButtonClicked: MutableState<Boolean>,
+  navController: NavHostController,
+  navigateToForm2: MutableState<Boolean>,
+  function: () -> Unit
 ) {
   val appState by customViewModel._stateFlow.collectAsState()
   val selectedCallDetails = appState.complaintDetails.Complaint.firstOrNull()
@@ -99,7 +106,6 @@ fun WorkDetails(customViewModel: CustomViewModel, context: Context, showVisitDet
     }
   }
   if(showBottomSheet.value){
-    navController.navigate("dashboard")
     BottomSheet(showBottomSheet, "Product Details", customViewModel, context)
   }
   if(showImageDialog.value){
@@ -137,8 +143,9 @@ fun WorkDetails(customViewModel: CustomViewModel, context: Context, showVisitDet
    if(selectedVisitStatus == "Revisit"){
      selectedCallDetails?.let { selectedCall->
        val revisitFormDetails = PostRevisitCallRequest(
-         complaintID = selectedCall.ComplaintID.toInt(), plumberID = appState.profileDetails.PlumberID.toInt(), warrantyStatus = selectedCall.WarrantyStatus, noOfProducts = selectedCall.NoofProducts.toInt(), brandType = selectedCall.BrandType, purchaseDetails = selectedCall.PurchaseDetails, visitDate = getTodaysDate(), productChange = productChange, defect = defectId, repair = repairId, imgUrl = "", visitStatus = selectedVisitStatus, promoCode = selectedCall.PromoCode, remarks = remarks, imageNames = arrayOf(""), imageNamesProduct = arrayOf(""))
-       customViewModel.postRevisitCall(revisitFormDetails!!){
+         complaintID = selectedCall.ComplaintID.toInt(), plumberID = appState.profileDetails.PlumberID.toInt(), warrantyStatus = selectedCall.WarrantyStatus, noOfProducts = selectedCall.NoofProducts.toInt(), brandType = selectedCall.BrandType, purchaseDetails = selectedCall.PurchaseDetails, visitDate = convertDateToMMDDYYYY(getTodaysDate()), productChange = productChange, defect = defectId, repair = repairId, imgUrl = "", visitStatus = selectedVisitStatus, promoCode = selectedCall.PromoCode, remarks = remarks, imageNames = arrayOf(""), imageNamesProduct = arrayOf(""))
+          Log.d("revisit form details",revisitFormDetails.toString())
+            customViewModel.postRevisitCall(revisitFormDetails!!){
          if(it){ customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt()){
              if(it){ navController.navigate("dashboard") } }
            Toast.makeText(context,"Call added to revisit successfully", Toast.LENGTH_SHORT).show()
@@ -148,12 +155,15 @@ fun WorkDetails(customViewModel: CustomViewModel, context: Context, showVisitDet
        }
      }
    }else{
+
      selectedCallDetails?.let { selectedCall->
-       val cancelledFormDetails = PostCancelledCallRequest(visitStatus = selectedVisitStatus, remarks = remarks, plumberid = appState.profileDetails.PlumberID.toInt(), complaintid = selectedCall.ComplaintID.toInt())
+       val cancelledFormDetails = PostCancelledCallRequest(visitStatus = "Cancelled", remarks = remarks, plumberid = appState.profileDetails.PlumberID.toInt(), complaintid = selectedCall.ComplaintID.toInt())
+       Log.d("Cancelled form details",cancelledFormDetails.toString())
+
        customViewModel.postCancelledCall(cancelledFormDetails){
          if(it){ customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt()){
              if(it){ navController.navigate("dashboard") } }
-           Toast.makeText(context,"Call added to revisit successfully", Toast.LENGTH_SHORT).show()
+           Toast.makeText(context,"Call Cancelled successfully", Toast.LENGTH_SHORT).show()
          }else{
            Toast.makeText(context,"Request unsuccessful", Toast.LENGTH_SHORT).show()
          }
@@ -161,9 +171,37 @@ fun WorkDetails(customViewModel: CustomViewModel, context: Context, showVisitDet
      }
    }
   }
+  val alertMessage =  remember { mutableStateOf("") }
+  var showAlertMessage = false
   //IF NEXT BUTTON CLICKED MEANS VISIT STATUS = CLOSED
   //WE HAVE NOT ADDED IMAGE FILES HERE BECAUSE WE HAVE IT IN OTHER APP STATE
-  if(nextButtonClicked.value){ customViewModel.onServiceCallWorkDetailsEdit(productChange, selectedDefectCode, selectedRepairCode, selectedVisitStatus, remarks) }
+  if(nextButtonClicked.value){
+    customViewModel.onServiceCallWorkDetailsEdit(productChange, selectedDefectCode, selectedRepairCode, selectedVisitStatus, remarks)
+    if(productChange.isEmpty()){
+      nextButtonClicked.value =false
+      navigateToForm2.value = false
+      alertMessage.value = "Add Model/Product Change"
+      showAlertMessage = true
+    }else if(selectedDefectCode.isEmpty()){
+      nextButtonClicked.value =false
+      navigateToForm2.value = false
+      alertMessage.value = "Add  Defect Code"
+      showAlertMessage = true
+    }else if(selectedRepairCode.isEmpty()){
+      nextButtonClicked.value =false
+      navigateToForm2.value = false
+      alertMessage.value = "Add Repair Code"
+      showAlertMessage = true
+    }else{
+      navigateToForm2.value = true
+      function()
+    }
+  }
+  if(showAlertMessage){
+    if(alertMessage.value.isNotEmpty()){
+      ShowAlertDialog(message = alertMessage.value, context = context, onDismiss = { showAlertMessage = false })
+    }
+  }
   Column(modifier = Modifier.fillMaxWidth(0.9f).shadow(elevation = 10.dp, RoundedCornerShape(5.dp)).background(Color.White).padding(7.dp, 0.dp),
   ) {
     Column(modifier = Modifier.fillMaxWidth()

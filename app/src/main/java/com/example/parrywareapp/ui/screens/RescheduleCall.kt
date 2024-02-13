@@ -1,7 +1,8 @@
 package com.example.parrywareapp.ui.screens
 
-import android.graphics.Color.rgb
+import android.content.Context
 import android.util.Log
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
@@ -24,31 +25,58 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.example.parrywareapp.R
 import com.example.parrywareapp.data.ReschedulingRequestBody
+import com.example.parrywareapp.ui.components.ShowAlertDialog
 import com.example.parrywareapp.ui.components.getTodaysDate
 import com.example.parrywareapp.ui.theme.*
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
 @Composable
-fun RescheduleCall(customViewModel: CustomViewModel, navController: NavHostController) {
+fun RescheduleCall(
+  customViewModel: CustomViewModel,
+  navController: NavHostController,
+  context: Context
+) {
   val appState by customViewModel._stateFlow.collectAsState()
   val selectedCallDetails = appState.complaintDetails.Complaint.firstOrNull()
   val reasonForReschedule = remember { mutableStateOf("") }
+  var showAlert = remember { mutableStateOf(false) }
 
   fun onRescheduleSubmitClicked(){
-    navController.navigate("dashboard")
-    selectedCallDetails?.let { selectedCall ->
-      val rescheduleRequest : ReschedulingRequestBody = ReschedulingRequestBody(
-        complaintId = selectedCall.ComplaintID.toInt(),
-        plumberId = appState.profileDetails.PlumberID.toInt(),
-        warrantyStatus = selectedCall.WarrantyStatus,
-        purchaseDetails = selectedCall.PurchaseDetails,
-        visitDate = getTodaysDate(),
-        visitStatus = "REAPPOINTMENT",
-        remarks = reasonForReschedule.value
-      )
-      Log.d("Reappointment request body",rescheduleRequest.toString())
-//      customViewModel.postRescheduledCall(rescheduleRequest)
+    if(reasonForReschedule.value.isEmpty()){
+      showAlert.value = true
+    }else{
+      navController.navigate("dashboard")
+      selectedCallDetails?.let { selectedCall ->
+        val rescheduleRequest = ReschedulingRequestBody(
+          complaintId = selectedCall.ComplaintID.toInt(),
+          plumberId = appState.profileDetails.PlumberID.toInt(),
+          warrantyStatus = selectedCall.WarrantyStatus,
+          purchaseDetails = selectedCall.PurchaseDetails,
+          visitDate = getTodaysDate(),
+          visitStatus = "REAPPOINTMENT",
+          remarks = reasonForReschedule.value
+        )
+        Log.d("Reappointment request body",rescheduleRequest.toString())
+        customViewModel.postRescheduledCall(rescheduleRequest){
+          if(it){
+            customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt()){
+              if(it){
+                navController.navigate("dashboard")
+              }
+            }
+            Toast.makeText(context,"Complaint rescheduled successfully", Toast.LENGTH_SHORT).show()
+          }else{
+            Toast.makeText(context,"Request unsuccessful", Toast.LENGTH_SHORT).show()
+
+          }
+        }
+      }
     }
+
+
+  }
+  if(showAlert.value){
+    ShowAlertDialog(message = "Add reason for rescheduling", context = context, onDismiss = { showAlert.value = false })
 
   }
 

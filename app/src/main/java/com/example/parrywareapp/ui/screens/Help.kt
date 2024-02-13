@@ -21,6 +21,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
+import com.example.parrywareapp.BuildConfig
 import com.example.parrywareapp.R
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
@@ -35,7 +36,7 @@ fun Help(customViewModel: CustomViewModel, navController: NavHostController) {
     )
 
     var expandedBox by remember { mutableStateOf<BoxData?>(null) }
-
+    val versionName = BuildConfig.VERSION_NAME
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(Color.White),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -43,7 +44,7 @@ fun Help(customViewModel: CustomViewModel, navController: NavHostController) {
         // First Box with 7% height
         item {
             Spacer(modifier = Modifier.height(14.dp))
-            SimpleBox("VERSION : 0.3.7")
+            SimpleBox("VERSION : $versionName")
             Spacer(modifier = Modifier.height(14.dp))
         }
 

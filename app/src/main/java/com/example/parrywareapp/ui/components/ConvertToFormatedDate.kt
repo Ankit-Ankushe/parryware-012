@@ -15,3 +15,14 @@ fun convertToFormattedDate(originalDate: String): String {
     val date: Date = inputFormat.parse(originalDate) as Date
     return outputFormat.format(date)
 }
+
+fun convertDateToMMDDYYYY(originalDate: String): String {
+    if (originalDate.isEmpty()) {
+        return ""
+    }
+    val inputFormat = SimpleDateFormat("dd/MM/yyyy")
+    val outputFormat = SimpleDateFormat("MM/dd/yyyy")
+
+    val date: Date = inputFormat.parse(originalDate) as Date
+    return outputFormat.format(date)
+}

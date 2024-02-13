@@ -1,5 +1,7 @@
 package com.example.parrywareapp.ui.components.serviceCallForm2
 
+import android.annotation.SuppressLint
+import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
@@ -25,10 +27,11 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.parrywareapp.R
-import com.example.parrywareapp.ui.components.generateDetails
+import com.example.parrywareapp.ui.components.ShowAlertDialog
 import com.example.parrywareapp.ui.theme.*
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
+@SuppressLint("SuspiciousIndentation")
 @Composable
 fun ProductCategoryDetailsForm(
   customViewModel: CustomViewModel,
@@ -37,10 +40,14 @@ fun ProductCategoryDetailsForm(
   comment: MutableState<String>,
   setPCQuantities: (List<String>) -> Unit,
   setPCRemarks: (List<String>) -> Unit,
+  context: Context,
+  submitForm2: MutableState<Boolean>,
 ) {
     val appState by customViewModel._stateFlow.collectAsState()
   var quantities by remember { mutableStateOf(List(10) { "" }) }
   var remarks by remember { mutableStateOf(List(10) { "" }) }
+  val alertMessage =  remember { mutableStateOf("") }
+  var showAlertMessage = false
     LaunchedEffect(Unit){
       customViewModel.getProductCategories()
     }
@@ -48,9 +55,23 @@ fun ProductCategoryDetailsForm(
     setPCRemarks(remarks)
 
     if(submitClicked.value){
-      setPCQuantities(quantities)
-      setPCRemarks(remarks)
+      val isEmpty = isPCEmpty(quantities)
+      if(isEmpty){
+        submitForm2.value = false
+        submitClicked.value = false
+        showAlertMessage = true
+        alertMessage.value = "Add At Least 1 Product Category"
+      }else{
+        submitForm2.value = true
+        setPCQuantities(quantities)
+        setPCRemarks(remarks)
+      }
     }
+  if(showAlertMessage){
+    if(alertMessage.value.isNotEmpty()){
+      ShowAlertDialog(message = alertMessage.value, context = context, onDismiss = { showAlertMessage = false })
+    }
+  }
     Column(modifier = Modifier.fillMaxWidth(0.9f).shadow(elevation = 10.dp, RoundedCornerShape(5.dp)).background(Color.White).padding(7.dp, 0.dp),
     ) {
       Column(modifier = Modifier.fillMaxWidth()
@@ -74,9 +95,11 @@ fun ProductCategoryDetailsForm(
             Text(text = it.ProductCategoryName.toUpperCase(),Modifier.weight(0.4f), Blue400, fontWeight = FontWeight.W700, fontSize = 12.sp)
             Spacer(modifier = Modifier.width(10.dp))
             BasicTextField(modifier = Modifier.clip(RoundedCornerShape(5.dp)).weight(0.2f).border(1.dp, Grey700, RoundedCornerShape(5.dp)).padding(10.dp).background(Color.White, MaterialTheme.shapes.small,),
-              value = quantities[index], onValueChange = { newValue ->
-                quantities = quantities.toMutableList().also {
-                  it[index] = newValue
+              value = quantities[index], onValueChange = {newValue ->
+                if (newValue.matches("^[0-9]*$".toRegex())) {
+                  quantities = quantities.toMutableList().also {
+                    it[index] = newValue
+                  }
                 }}, singleLine = true, cursorBrush = SolidColor(Grey900), textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp,),
               keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
             Spacer(modifier = Modifier.width(10.dp))
@@ -106,4 +129,13 @@ fun ProductCategoryDetailsForm(
       }
       Spacer(modifier = Modifier.height(10.dp))
     }
+}
+
+fun isPCEmpty(array: List<String>): Boolean {
+  array.forEach {
+    if(it.isNotEmpty()){
+      return false
+    }
+  }
+  return true
 }

@@ -3,6 +3,7 @@ package com.example.parrywareapp.ui.components
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -40,9 +41,23 @@ fun RevisitCalls(
 ){
   val appState by customViewModel._stateFlow.collectAsState()
   var showAlertDialog by remember { mutableStateOf(false) }
+  var showDistanceAlert by remember { mutableStateOf(false) }
+  var showLocationAlert by remember { mutableStateOf(false) }
 
-  val location = "13.082680,80.270721"
-  val url = "https://www.google.com/maps/search/?api=1&query=$location"
+  fun onMapIconClicked(call: Call) {
+    Log.d("I am here",call.toString())
+    customViewModel.getCustomerLatLongValues(call.ComplaintID.toLong()){lat,long ->
+      Log.d("I am here2","${lat},${long}")
+      if(lat.isNotEmpty() && long.isNotEmpty()){
+        val location = "${lat},${long}"
+        val url = "https://www.google.com/maps/search/?api=1&query=$location"
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+        context.startActivity(intent)
+      }else{
+        showLocationAlert = true
+      }
+    }
+  }
   fun onRescheduleClicked(call: Call){
     customViewModel.getComplaintDetails(call.ComplaintID.toLong()){
       if(it){
@@ -51,11 +66,36 @@ fun RevisitCalls(
     }
   }
   fun onArrowClicked(call: Call) {
-    customViewModel.getComplaintDetails(call.ComplaintID.toLong()){
-      if(it){
-        navController.navigate("serviceCallForm1")
+    customViewModel.getCustomerLatLongValues(call.ComplaintID.toLong()){lat,long ->
+      if(lat.isNotEmpty() && long.isNotEmpty()){
+        val longitude = appState.userCurrentLocation?.longitude.toString()
+        val latitude = appState.userCurrentLocation?.latitude.toString()
+        val distance =  calculateDistance(
+          lat.toDouble(),
+          long.toDouble(),
+          latitude.toDouble(),
+          longitude.toDouble()
+        )
+        Log.d("Lat Long values","${lat},${long},${latitude},${longitude}")
+
+        Log.d("Finally The distance is","$distance")
+        customViewModel.getComplaintDetails(call.ComplaintID.toLong()){
+          if(it){ navController.navigate("serviceCallForm1") } }
+        if(distance > 500){
+          showDistanceAlert = true
+        }else{
+          customViewModel.getComplaintDetails(call.ComplaintID.toLong()){
+            if(it){ navController.navigate("serviceCallForm1") } }
+          }
       }
     }
+  }
+  if(showAlertDialog){ ShowAlertDialog(message = "Customer doesn't have call history", context = context,onDismiss = { showAlertDialog = false },title ="INFO") }
+  if(showDistanceAlert){
+    ShowAlertDialog(message = "You are not under 500meter from the customer location", context = context, onDismiss = { showDistanceAlert = false })
+  }
+  if(showLocationAlert){
+    ShowAlertDialog(message = "Don't have customer's location", context = context, onDismiss = { showLocationAlert = false })
   }
   Column(verticalArrangement = Arrangement.Center,horizontalAlignment = Alignment.CenterHorizontally) {
     if (appState.showLoader) {
@@ -154,17 +194,23 @@ fun RevisitCalls(
                 ) {
                   Row(modifier = Modifier.background(Grey100).fillMaxWidth().padding(0.dp, 10.dp), horizontalArrangement = Arrangement.SpaceAround
                   ) {
-                    Icon(imageVector = Icons.Default.PermContactCalendar, contentDescription = "arrow right", tint = Blue700, modifier = Modifier.size(30.dp)
+                    Icon(imageVector = Icons.Default.PermContactCalendar, contentDescription = "arrow right", tint = Blue700, modifier = Modifier
+                      .size(30.dp)
                       .clickable { showAlertDialog = true })
-                    Icon(imageVector = Icons.Default.Call, contentDescription = "arrow right", tint = Blue700, modifier = Modifier.size(30.dp)
-                      .clickable { val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:${it.TelephoneNo}"))
-                        context.startActivity(intent) })
-                    Icon(imageVector = Icons.Default.LocationOn, contentDescription = "arrow right", tint = Blue700, modifier = Modifier.size(30.dp)
-                      .clickable { val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-                        context.startActivity(intent) })
-                    Icon(imageVector = Icons.Default.EventRepeat, contentDescription = "arrow right", tint = Blue700, modifier = Modifier.size(30.dp)
+                    Icon(imageVector = Icons.Default.Call, contentDescription = "arrow right", tint = Blue700, modifier = Modifier
+                      .size(30.dp)
+                      .clickable {
+                        val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:${it.TelephoneNo}"))
+                        context.startActivity(intent)
+                      })
+                    Icon(imageVector = Icons.Default.LocationOn, contentDescription = "arrow right", tint = Blue700, modifier = Modifier
+                      .size(30.dp)
+                      .clickable { onMapIconClicked(it) })
+                    Icon(imageVector = Icons.Default.EventRepeat, contentDescription = "arrow right", tint = Blue700, modifier = Modifier
+                      .size(30.dp)
                       .clickable { onRescheduleClicked(it) })
-                    Icon(imageVector = Icons.Default.History, contentDescription = "arrow right", tint = Blue700, modifier = Modifier.size(30.dp)
+                    Icon(imageVector = Icons.Default.History, contentDescription = "arrow right", tint = Blue700, modifier = Modifier
+                      .size(30.dp)
                       .clickable { showAlertDialog = true })
                   }
                 }

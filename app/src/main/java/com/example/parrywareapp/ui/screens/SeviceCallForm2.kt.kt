@@ -20,10 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.example.parrywareapp.R
 import com.example.parrywareapp.data.PostClosedCallRequestBody
-import com.example.parrywareapp.ui.components.GetLocation
-import com.example.parrywareapp.ui.components.ShowAlertDialog
-import com.example.parrywareapp.ui.components.calculateDistance
-import com.example.parrywareapp.ui.components.getTodaysDate
+import com.example.parrywareapp.ui.components.*
 import com.example.parrywareapp.ui.components.serviceCallForm2.BillDetailsForm
 import com.example.parrywareapp.ui.components.serviceCallForm2.ComplaintDetails2
 import com.example.parrywareapp.ui.components.serviceCallForm2.ProductCategoryDetailsForm
@@ -50,23 +47,27 @@ fun ServiceCallForm2(
   val (PCRemarks, setPCRemarks) = remember { mutableStateOf<List<String>>(listOf()) }
   val selectedCallDetails = appState.complaintDetails.Complaint.firstOrNull()
   val showDialog = remember {mutableStateOf(false)}
+  val submitForm2 =remember {mutableStateOf(false)}
 
   if(showDialog.value){
     ShowAlertDialog(message = "You are not under 500meter from the customer location", context = context, onDismiss = { showDialog.value = false })
   }
-  if (submitClicked.value){
+  if(submitClicked.value){
     GetLocation(fusedLocationClient = fusedLocationClient, customViewModel = customViewModel,context,locationCallback,){
       if(it){
-        val longitude = appState.userCurrentLocation?.longitude.toString()
-        val latitude = appState.userCurrentLocation?.latitude.toString()
-        val distance = selectedCallDetails?.let { selectedCall->
-          calculateDistance(
-            selectedCall.Customer_Latitude.toDouble(),
-            selectedCall.Customer_Longitude.toDouble(),
-            longitude.toDouble(),
-            latitude.toDouble()
-          )
+        var technicianLongitude = appState.userCurrentLocation?.longitude.toString()
+        var technicianLatitude = appState.userCurrentLocation?.latitude.toString()
+
+        val distance = selectedCallDetails?.let { selectedCall ->
+            calculateDistance(
+                selectedCall.Customer_Latitude.toDouble(),
+                selectedCall.Customer_Longitude.toDouble(),
+                technicianLatitude.toDouble(),
+                technicianLongitude.toDouble()
+              )
         }
+
+
         Log.d("Finally The distance is","$distance")
 
         var defectId : Int = 0
@@ -95,10 +96,10 @@ fun ServiceCallForm2(
                 complaintId = selectedCall.ComplaintID.toInt(),
                 plumberId = appState.profileDetails.PlumberID.toInt(),
                 warrantyStatus = if (appState.serviceCallVisitDetails.warrantyStatus == "In Warranty") "I" else "O",
-                noOfProducts =appState.serviceCallVisitDetails.noOfProducts.toInt(),
+                noOfProducts =appState.serviceCallVisitDetails.noOfProducts.takeIf { it.isNotEmpty() }?.toInt() ?: 0,
                 brandType = appState.serviceCallVisitDetails.brandType,
                 purchaseDetails = appState.serviceCallVisitDetails.purchaseDetails,
-                visitDate = getTodaysDate(),
+                visitDate = convertDateToMMDDYYYY(getTodaysDate()),
                 productChange = appState.serviceCallWorkDetails.productChange,
                 defect = defectId,
                 repair = repairId,
@@ -141,20 +142,17 @@ fun ServiceCallForm2(
                 closeRemarks = comment.value,
                 imageNames = listOf(),
                 imageNamesProduct = listOf(),
-                close_complaint_latitude = latitude,
-                close_complaint_longitude = longitude
+                close_complaint_latitude = technicianLatitude,
+                close_complaint_longitude = technicianLongitude
               )
+              Log.d("closed form detail",closedFormDetails.toString())
+              submitClicked.value = false
               customViewModel.postClosedCall(closedFormDetails){
                 if(it){
-                  customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt()){
-                    if(it){
                       navController.navigate("dashboard")
-                    }
-                  }
                   Toast.makeText(context,"Request successful", Toast.LENGTH_SHORT).show()
                 }else{
                   Toast.makeText(context,"Request unsuccessful", Toast.LENGTH_SHORT).show()
-
                 }
               }
             }
@@ -180,7 +178,7 @@ fun ServiceCallForm2(
     Spacer(modifier = Modifier.height(20.dp))
     BillDetailsForm(customViewModel,submitClicked,setBillNos,setBillAmounts)
     Spacer(modifier = Modifier.height(20.dp))
-    ProductCategoryDetailsForm(customViewModel,submitClicked,replacementProductDetails,comment,setPCQuantities,setPCRemarks)
+    ProductCategoryDetailsForm(customViewModel,submitClicked,replacementProductDetails,comment,setPCQuantities,setPCRemarks,context,submitForm2)
     Spacer(modifier = Modifier.height(20.dp))
 
     Column(

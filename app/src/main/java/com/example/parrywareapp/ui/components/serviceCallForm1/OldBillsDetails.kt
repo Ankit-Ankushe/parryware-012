@@ -12,6 +12,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.toUpperCase
 import androidx.compose.ui.unit.dp
 import com.example.parrywareapp.R
 import com.example.parrywareapp.ui.theme.Blue700
@@ -35,7 +36,7 @@ fun OldBillsDetails(customViewModel: CustomViewModel) {
         .fillMaxWidth()
     ) {
       Text(
-        text = stringResource(R.string.old_bills_available),
+        text = stringResource(R.string.old_bills_available).toUpperCase(),
         Modifier.padding(0.dp, 5.dp),
         Blue700,
         fontWeight = FontWeight.W700
