@@ -1,5 +1,6 @@
 package com.example.parrywareapp.ui.components
 
+import TabViewModel
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -25,7 +26,8 @@ import com.example.parrywareapp.ui.theme.Grey200
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
 @Composable
-fun TabbedScreenHistory(customViewModel: CustomViewModel,navController: NavHostController) {
+fun TabbedScreenHistory(customViewModel: CustomViewModel,navController: NavHostController,
+    tabViewModel: TabViewModel) {
     val appState by customViewModel._stateFlow.collectAsState()
 
     val tabbedRowItems = listOf(
@@ -45,7 +47,8 @@ fun TabbedScreenHistory(customViewModel: CustomViewModel,navController: NavHostC
         )
     )
 
-    var selectedTabIndex by remember { mutableStateOf(0) }
+    var selectedTabIndex by remember { tabViewModel.selectedTabIndex }
+
 
     var tabs = tabbedRowItems
 
@@ -99,9 +102,14 @@ fun TabbedScreenHistory(customViewModel: CustomViewModel,navController: NavHostC
                                 )
                             }
                         }
-                    }, selected = selectedTabIndex == index, onClick = {
-                        selectedTabIndex = index
-                    }, modifier = Modifier
+                    },
+
+                        selected = selectedTabIndex == index,
+                        onClick = {
+                            selectedTabIndex = index
+                            tabViewModel.setSelectedTabIndex(index) // Update selected tab index
+                        },
+                        modifier = Modifier
                         .padding(0.dp, 22.dp, 0.dp, 0.dp)
                         .background(
                             if (selectedTabIndex == index) Color.White else Color.Transparent,
