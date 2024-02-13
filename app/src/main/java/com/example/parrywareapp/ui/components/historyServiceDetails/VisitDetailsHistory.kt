@@ -16,9 +16,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.example.parrywareapp.R
 import com.example.parrywareapp.ui.components.convertToFormattedDate
 import com.example.parrywareapp.ui.theme.Blue700
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
@@ -41,7 +43,8 @@ fun visitDetailsHistory(customViewModel: CustomViewModel){
       modifier = Modifier
         .fillMaxWidth()
     ) {
-      Text("Visit Datails",
+      Text(
+        stringResource(R.string.visit_details),
         Modifier.padding(0.dp, 5.dp),
         Blue700,
         fontWeight = FontWeight.W700)
@@ -72,7 +75,7 @@ fun CollapsibleContainer(customViewModel: CustomViewModel){
           .padding(5.dp)
       ) {
         Column(modifier = Modifier.weight(1f)) {
-          Text("Visit Date: ${""}")
+          Text(stringResource(R.string.visit_date)+" ${""}")
         }
         ExpandCollapseIcon(expanded = expanded)
       }
