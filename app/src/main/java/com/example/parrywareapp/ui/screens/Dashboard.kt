@@ -1,5 +1,7 @@
 package com.example.parrywareapp.ui.screens
 
+import TabViewModel
+import TabbedScreen
 import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -15,7 +17,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import com.example.parrywareapp.ui.components.GetLocation
-import com.example.parrywareapp.ui.components.TabbedScreen
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationCallback
@@ -27,11 +28,6 @@ fun Dashboard(
   context: Context,
   fusedLocationClient: FusedLocationProviderClient,
   locationCallback: LocationCallback
-) {
-fun Dashboard(
-  customViewModel: CustomViewModel,
-  navController: NavHostController,
-  context: Context
 ) {
   val tabViewModel = viewModel<TabViewModel>() // Creating TabViewModel instance
 
