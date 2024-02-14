@@ -26,6 +26,7 @@ import androidx.navigation.NavHostController
 import com.example.parrywareapp.R
 import com.example.parrywareapp.data.ReschedulingRequestBody
 import com.example.parrywareapp.ui.components.ShowAlertDialog
+import com.example.parrywareapp.ui.components.dialogs.ShowSuccessDialog
 import com.example.parrywareapp.ui.components.getTodaysDate
 import com.example.parrywareapp.ui.theme.*
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
@@ -39,8 +40,13 @@ fun RescheduleCall(
   val appState by customViewModel._stateFlow.collectAsState()
   val selectedCallDetails = appState.complaintDetails.Complaint.firstOrNull()
   val reasonForReschedule = remember { mutableStateOf("") }
-  var showAlert = remember { mutableStateOf(false) }
+  val showAlert = remember { mutableStateOf(false) }
+  val showSuccessDialog = remember { mutableStateOf(false) }
+  val successMessage = remember { mutableStateOf("") }
 
+  if(showSuccessDialog.value){
+    ShowSuccessDialog(message = successMessage.value, context = context, onDismiss = { showSuccessDialog.value = false })
+  }
   fun onRescheduleSubmitClicked(){
     if(reasonForReschedule.value.isEmpty()){
       showAlert.value = true
@@ -59,6 +65,8 @@ fun RescheduleCall(
         Log.d("Reappointment request body",rescheduleRequest.toString())
         customViewModel.postRescheduledCall(rescheduleRequest){
           if(it){
+            successMessage.value ="Complaint rescheduled successfully"
+            showSuccessDialog.value = true
             customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt()){
               if(it){
                 navController.navigate("dashboard")
