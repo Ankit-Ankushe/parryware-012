@@ -57,12 +57,13 @@ fun AllocatedCalls(
       if(lat.isNotEmpty() && long.isNotEmpty()){
         val longitude = appState.userCurrentLocation?.longitude.toString()
         val latitude = appState.userCurrentLocation?.latitude.toString()
-         val distance =  calculateDistance(
-           lat.toDouble(),
-            long.toDouble(),
-            latitude.toDouble(),
-            longitude.toDouble()
-          )
+        val distance =  calculateDistance(
+          lat.toDouble(),
+          long.toDouble(),
+          latitude.toDouble(),
+          longitude.toDouble()
+        )
+        Log.d("Distace in aloocated ",distance.toString())
         if(distance > 500){
           showDistanceAlert = true
         }else{

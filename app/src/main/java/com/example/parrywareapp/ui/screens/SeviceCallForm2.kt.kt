@@ -21,6 +21,7 @@ import androidx.navigation.NavHostController
 import com.example.parrywareapp.R
 import com.example.parrywareapp.data.PostClosedCallRequestBody
 import com.example.parrywareapp.ui.components.*
+import com.example.parrywareapp.ui.components.dialogs.ShowSuccessDialog
 import com.example.parrywareapp.ui.components.serviceCallForm2.BillDetailsForm
 import com.example.parrywareapp.ui.components.serviceCallForm2.ComplaintDetails2
 import com.example.parrywareapp.ui.components.serviceCallForm2.ProductCategoryDetailsForm
@@ -48,11 +49,17 @@ fun ServiceCallForm2(
   val selectedCallDetails = appState.complaintDetails.Complaint.firstOrNull()
   val showDialog = remember {mutableStateOf(false)}
   val submitForm2 =remember {mutableStateOf(false)}
+  val showSuccessDialog = remember { mutableStateOf(false) }
+  val successMessage = remember { mutableStateOf("") }
 
+  if(showSuccessDialog.value){
+    ShowSuccessDialog(message = successMessage.value, context = context, onDismiss = { showSuccessDialog.value = false })
+  }
   if(showDialog.value){
     ShowAlertDialog(message = "You are not under 500meter from the customer location", context = context, onDismiss = { showDialog.value = false })
   }
-  if(submitClicked.value){
+  if(submitClicked.value && submitForm2.value){
+    submitClicked.value = false
     GetLocation(fusedLocationClient = fusedLocationClient, customViewModel = customViewModel,context,locationCallback,){
       if(it){
         var technicianLongitude = appState.userCurrentLocation?.longitude.toString()
@@ -148,9 +155,11 @@ fun ServiceCallForm2(
               Log.d("closed form detail",closedFormDetails.toString())
               submitClicked.value = false
               customViewModel.postClosedCall(closedFormDetails){
-                if(it){
-                      navController.navigate("dashboard")
-                  Toast.makeText(context,"Request successful", Toast.LENGTH_SHORT).show()
+                if(it){ customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt()){
+                    if(it){
+                      successMessage.value ="Complaint closed successfully"
+                      showSuccessDialog.value = true
+                      navController.navigate("dashboard") } }
                 }else{
                   Toast.makeText(context,"Request unsuccessful", Toast.LENGTH_SHORT).show()
                 }

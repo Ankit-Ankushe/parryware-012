@@ -42,6 +42,7 @@ import com.example.parrywareapp.data.PostRevisitCallRequest
 import com.example.parrywareapp.openVideoPlayer
 import com.example.parrywareapp.ui.components.*
 import com.example.parrywareapp.ui.components.dialogs.ImageDialog
+import com.example.parrywareapp.ui.components.dialogs.ShowSuccessDialog
 import com.example.parrywareapp.ui.theme.*
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
@@ -74,6 +75,8 @@ fun WorkDetails(
   var remarks by remember { mutableStateOf(appState.serviceCallWorkDetails.remarks) }
   val (selectedPreviewUri,setSelectedPreviewUri) = remember { mutableStateOf<Uri?>(null) }
   val showImageDialog = remember { mutableStateOf(false) }
+  val showSuccessDialog = remember { mutableStateOf(false) }
+  val successMessage = remember { mutableStateOf("") }
 
   showVisitDetails.value = selectedVisitStatus === "Closed"
 
@@ -105,6 +108,9 @@ fun WorkDetails(
       }
     }
   }
+  if(showSuccessDialog.value){
+    ShowSuccessDialog(message = successMessage.value, context = context, onDismiss = { showSuccessDialog.value = false })
+  }
   if(showBottomSheet.value){
     BottomSheet(showBottomSheet, "Product Details", customViewModel, context)
   }
@@ -134,10 +140,11 @@ fun WorkDetails(
   }
 
   // IF SUBMIT BUTTON CLICKED MEANS VISIT STATUS = REVISIT/CANCELLED
-//  var revisitFormDetails by remember { mutableStateOf<PostRevisitCallRequest?>(null) }
+  //  var revisitFormDetails by remember { mutableStateOf<PostRevisitCallRequest?>(null) }
   var defectId : Int = 0
   var repairId : Int = 0
   if(form1Submit.value){
+    form1Submit.value = false
     if(selectedDefectCode.isNotEmpty()){ appState.defectCodes.forEach { if(selectedDefectCode == it.DefectName){ defectId = it.DefectID.toInt() } } }
     if(selectedRepairCode.isNotEmpty()){ appState.repairCodes.forEach { if(selectedRepairCode == it.RepairDesc){ repairId = it.RepairID.toInt() } } }
    if(selectedVisitStatus == "Revisit"){
@@ -145,10 +152,12 @@ fun WorkDetails(
        val revisitFormDetails = PostRevisitCallRequest(
          complaintID = selectedCall.ComplaintID.toInt(), plumberID = appState.profileDetails.PlumberID.toInt(), warrantyStatus = selectedCall.WarrantyStatus, noOfProducts = selectedCall.NoofProducts.toInt(), brandType = selectedCall.BrandType, purchaseDetails = selectedCall.PurchaseDetails, visitDate = convertDateToMMDDYYYY(getTodaysDate()), productChange = productChange, defect = defectId, repair = repairId, imgUrl = "", visitStatus = selectedVisitStatus, promoCode = selectedCall.PromoCode, remarks = remarks, imageNames = arrayOf(""), imageNamesProduct = arrayOf(""))
           Log.d("revisit form details",revisitFormDetails.toString())
-            customViewModel.postRevisitCall(revisitFormDetails!!){
+       customViewModel.postRevisitCall(revisitFormDetails!!){
          if(it){ customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt()){
-             if(it){ navController.navigate("dashboard") } }
-           Toast.makeText(context,"Call added to revisit successfully", Toast.LENGTH_SHORT).show()
+             if(it){
+               successMessage.value ="Complaint added to revisit successfully"
+               showSuccessDialog.value = true
+               navController.navigate("dashboard") } }
          }else{
            Toast.makeText(context,"Request unsuccessful", Toast.LENGTH_SHORT).show()
          }
@@ -162,8 +171,9 @@ fun WorkDetails(
 
        customViewModel.postCancelledCall(cancelledFormDetails){
          if(it){ customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt()){
-             if(it){ navController.navigate("dashboard") } }
-           Toast.makeText(context,"Call Cancelled successfully", Toast.LENGTH_SHORT).show()
+           successMessage.value ="Complaint Cancelled successfully"
+           showSuccessDialog.value = true
+           if(it){ navController.navigate("dashboard") } }
          }else{
            Toast.makeText(context,"Request unsuccessful", Toast.LENGTH_SHORT).show()
          }
@@ -202,7 +212,12 @@ fun WorkDetails(
       ShowAlertDialog(message = alertMessage.value, context = context, onDismiss = { showAlertMessage = false })
     }
   }
-  Column(modifier = Modifier.fillMaxWidth(0.9f).shadow(elevation = 10.dp, RoundedCornerShape(5.dp)).background(Color.White).padding(7.dp, 0.dp),
+  Column(
+    modifier = Modifier
+      .fillMaxWidth(0.9f)
+      .shadow(elevation = 10.dp, RoundedCornerShape(5.dp))
+      .background(Color.White)
+      .padding(7.dp, 0.dp),
   ) {
     Column(modifier = Modifier.fillMaxWidth()
     ) {
@@ -215,7 +230,23 @@ fun WorkDetails(
       Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
       Row(modifier = Modifier.height(40.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween
       ) {
-        BasicTextField(modifier = Modifier.clip(RoundedCornerShape(50.dp)).border(1.dp, Grey700, RoundedCornerShape(50.dp)).padding(10.dp).background(Color.White, MaterialTheme.shapes.small,).fillMaxWidth(), value = productChange, onValueChange = { productChange = it }, singleLine = true, cursorBrush = SolidColor(Color.Gray), textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp, background = Color.White,),)
+        BasicTextField(
+          modifier = Modifier
+            .clip(RoundedCornerShape(50.dp))
+            .border(1.dp, Grey700, RoundedCornerShape(50.dp))
+            .padding(10.dp)
+            .background(Color.White, MaterialTheme.shapes.small)
+            .fillMaxWidth(),
+          value = productChange,
+          onValueChange = { productChange = it },
+          singleLine = true,
+          cursorBrush = SolidColor(Color.Gray),
+          textStyle = LocalTextStyle.current.copy(
+            color = Color.Black,
+            fontSize = 13.sp,
+            background = Color.White
+          ),
+        )
       }
     }
     Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
@@ -237,7 +268,7 @@ fun WorkDetails(
     ) {
       Text(text = stringResource(R.string.repair_code).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
       Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
-      Row(modifier = Modifier.clickable { onDropDownArrowClicked("REPAIR CODE",) }, horizontalArrangement = Arrangement.SpaceBetween
+      Row(modifier = Modifier.clickable { onDropDownArrowClicked("REPAIR CODE") }, horizontalArrangement = Arrangement.SpaceBetween
       ) {
         val text = selectedRepairCode.takeIf { it.isNotEmpty() }?.toUpperCase() ?: "-SELECT-"
         Text(text =text, Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
@@ -265,7 +296,19 @@ fun WorkDetails(
       Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
       Row(modifier = Modifier.height(40.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween
       ) {
-        BasicTextField(modifier = Modifier.clip(RoundedCornerShape(50.dp)).border(1.dp, Grey700, RoundedCornerShape(50.dp)).padding(10.dp).background(Color.White, MaterialTheme.shapes.small,).fillMaxWidth(), value = remarks, onValueChange = { remarks = it }, singleLine = true, cursorBrush = SolidColor(Grey900), textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp),)
+        BasicTextField(
+          modifier = Modifier
+            .clip(RoundedCornerShape(50.dp))
+            .border(1.dp, Grey700, RoundedCornerShape(50.dp))
+            .padding(10.dp)
+            .background(Color.White, MaterialTheme.shapes.small)
+            .fillMaxWidth(),
+          value = remarks,
+          onValueChange = { remarks = it },
+          singleLine = true,
+          cursorBrush = SolidColor(Grey900),
+          textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp),
+        )
       }
     }
     Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
@@ -288,7 +331,10 @@ fun WorkDetails(
           Box(modifier = Modifier.clickable { showImagePreview(uri) }
           ) {
             AsyncImage(model = uri, contentDescription = null, modifier = Modifier.size(100.dp), contentScale = ContentScale.Crop)
-            Box(modifier = Modifier.padding(75.dp, 0.dp, 0.dp, 0.dp).fillMaxWidth().clickable { removeImageFromSelectedImages(uri) }
+            Box(modifier = Modifier
+              .padding(75.dp, 0.dp, 0.dp, 0.dp)
+              .fillMaxWidth()
+              .clickable { removeImageFromSelectedImages(uri) }
             ) {
               Icon(imageVector = Icons.Filled.Cancel, contentDescription = null, tint = Color.White)
             }
@@ -300,10 +346,17 @@ fun WorkDetails(
         Spacer(modifier = Modifier.height(10.dp))
         LazyRow(){
           items(appState.productDetailsSelectedVideoUris){ uri ->
-            Box(modifier = Modifier.clickable { uri.openVideoPlayer(context) }.background(Color.Black)
+            Box(modifier = Modifier
+              .clickable { uri.openVideoPlayer(context) }
+              .background(Color.Black)
             ) {
-              Image(painter = painterResource(id = R.drawable.play_icon), contentDescription = null, modifier = Modifier.size(100.dp).padding(20.dp), contentScale = ContentScale.Crop)
-              Box(modifier = Modifier.padding(75.dp, 0.dp, 0.dp, 0.dp).fillMaxWidth().clickable { removeVideoFromSelectedVideos(uri) }
+              Image(painter = painterResource(id = R.drawable.play_icon), contentDescription = null, modifier = Modifier
+                .size(100.dp)
+                .padding(20.dp), contentScale = ContentScale.Crop)
+              Box(modifier = Modifier
+                .padding(75.dp, 0.dp, 0.dp, 0.dp)
+                .fillMaxWidth()
+                .clickable { removeVideoFromSelectedVideos(uri) }
               ) {
                 Icon(imageVector = Icons.Filled.Cancel, contentDescription = null, tint = Color.White)
               }

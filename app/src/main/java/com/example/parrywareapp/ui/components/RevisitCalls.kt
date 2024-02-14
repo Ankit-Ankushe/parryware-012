@@ -76,17 +76,12 @@ fun RevisitCalls(
           latitude.toDouble(),
           longitude.toDouble()
         )
-        Log.d("Lat Long values","${lat},${long},${latitude},${longitude}")
-
-        Log.d("Finally The distance is","$distance")
-        customViewModel.getComplaintDetails(call.ComplaintID.toLong()){
-          if(it){ navController.navigate("serviceCallForm1") } }
         if(distance > 500){
           showDistanceAlert = true
         }else{
           customViewModel.getComplaintDetails(call.ComplaintID.toLong()){
             if(it){ navController.navigate("serviceCallForm1") } }
-          }
+        }
       }
     }
   }
