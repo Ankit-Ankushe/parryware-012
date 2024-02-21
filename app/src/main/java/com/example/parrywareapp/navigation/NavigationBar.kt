@@ -22,6 +22,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.modifier.modifierLocalConsumer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
@@ -208,25 +209,25 @@ fun Dropdown(context: Context) {
     Runtime.getRuntime().exit(0)
   }
 
-  Column(Modifier) {
-    OutlinedTextField(
-      value = selectedText,
-      readOnly = true,
-      onValueChange = { selectedText = it },
-      modifier = Modifier
-        .fillMaxWidth(0.5f)
-        .onGloballyPositioned { coordinates ->
-          textfieldSize = coordinates.size.toSize()
+  Column(Modifier.height(55.dp)){
+      OutlinedTextField(
+        value = selectedText,
+        readOnly = true,
+        onValueChange = { selectedText = it },
+        modifier = Modifier
+          .fillMaxWidth(0.5f)
+          .onGloballyPositioned { coordinates ->
+            textfieldSize = coordinates.size.toSize()
+          },
+        trailingIcon = {
+          Icon(icon,"contentDescription",
+            Modifier.clickable { expanded = !expanded }.fillMaxHeight().size(42.dp).fillMaxWidth(0.4f))
         },
-      trailingIcon = {
-        Icon(icon,"contentDescription",
-          Modifier.clickable { expanded = !expanded })
-      },
-      colors = TextFieldDefaults.outlinedTextFieldColors(
-        focusedBorderColor = Color.Black,
-        unfocusedBorderColor = Color.Black // Customize the unfocused border color if needed
+        colors = TextFieldDefaults.outlinedTextFieldColors(
+          focusedBorderColor = Color.Black,
+          unfocusedBorderColor = Color.Black // Customize the unfocused border color if needed
+        )
       )
-    )
     DropdownMenu(
       expanded = expanded,
       onDismissRequest = { expanded = false },
