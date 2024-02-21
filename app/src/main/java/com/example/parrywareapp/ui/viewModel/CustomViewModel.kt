@@ -492,4 +492,27 @@ class CustomViewModel : ViewModel() {
             }
         }
     }
+    fun getCustomerComplaintHistory(complaintId: Long,callback: (Boolean) -> Unit){
+        viewModelScope.launch {
+            val response = retrofit.getCustomerComplaintHistory(complaintId)
+            val gson = GsonBuilder().setPrettyPrinting().create()
+
+            if (response.isSuccessful) {
+                val response = response.body()
+                if (response?.Status == 200) {
+                    Log.d("response Details",response.toString())
+                    _uiState.update { currentState: AppState ->
+                        val newState = currentState.copy(
+                            customerCallHistory = response.CallHistory[0]
+                        )
+                        newState
+                    }
+                    if(response.CallHistory.isEmpty())callback(false)else callback(true)
+                }
+            } else {
+                callback(false)
+                Log.d("error response in get complaint details Api", "${response.errorBody()}")
+            }
+        }
+    }
 }

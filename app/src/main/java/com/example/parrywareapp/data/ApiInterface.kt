@@ -62,6 +62,9 @@ public interface ApiInterface {
         @Body requestBody: GetAllocatedAndRevisitCallsRequest
     ):Response<FetchClosedCallsApiResponse>
 
+    @GET("/api/ComplaintHistory/GetCustomerComplaintHistory/{complaintId}")
+    suspend fun getCustomerComplaintHistory(@Path("complaintId") complaintId: Long):Response<FetchCustomerComplaintHistoryApiResponse>
+
 }
 
 object ApiInterfaceFactory {

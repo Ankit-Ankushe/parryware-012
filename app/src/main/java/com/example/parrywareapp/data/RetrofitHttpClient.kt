@@ -17,13 +17,11 @@ class AuthInterceptor(private val token: String, private val userId: String) : I
 }
 
 object RetrofitHttpClient{
-    private val client = OkHttpClient.Builder()
-        .addInterceptor(AuthInterceptor("eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyIiwiaWF0IjoxNjc3OTA0NzI5LCJleHAiOjE2ODY5MDQ3Mjl9.Fa7mqb-psXKsArlLBjCWZaD35VoqU0pxgQvQY7mlHaU", "2"))
-        .build()
+
 
     val instance : Retrofit by lazy {
         Retrofit.Builder()
-            .baseUrl("http://appapi.parrywareccc.com/")
+            .baseUrl("http://appapi.parrywareccc.com//")
 //            .baseUrl("https://3.110.3.72/maintenanceapi//")
             .addConverterFactory(GsonConverterFactory.create())
             .build()

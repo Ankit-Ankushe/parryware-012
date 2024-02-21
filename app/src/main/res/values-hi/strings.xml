@@ -79,5 +79,8 @@
     <string name="logout">लॉगआउट</string>
     <string name="language">भाषा</string>
     <string name="travelled_km">यात्रा  किमी</string>
+    <string name="customer_complaint_history">ग्राहक शिकायत इतिहास</string>
+    <string name="customer_details">" ग्राहक विवरण"</string>
+    <string name="plumber_name">प्लम्बर का नाम</string>
 
 </resources>

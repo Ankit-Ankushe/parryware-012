@@ -51,6 +51,16 @@ fun AllocatedCalls(
         context.startActivity(intent)
       } }
   }
+  fun onIcon1Clicked(call: Call){
+    customViewModel.getCustomerComplaintHistory(call.ComplaintID.toLong()){ it ->
+      if(it){
+        navController.navigate("complaintHistory")
+      }else{
+        showAlertDialog = true
+      }
+
+    }
+  }
 
   fun onArrowClicked(call: Call) {
     customViewModel.getCustomerLatLongValues(call.ComplaintID.toLong()){lat,long ->
@@ -296,7 +306,7 @@ fun AllocatedCalls(
                   ) {
                     Icon(imageVector = Icons.Default.PermContactCalendar, contentDescription = "arrow right", tint = Blue700, modifier = Modifier
                       .size(30.dp)
-                      .clickable { showAlertDialog = true })
+                      .clickable { onIcon1Clicked(it) })
                     Icon(imageVector = Icons.Default.Call, contentDescription = "arrow right", tint = Blue700, modifier = Modifier
                       .size(30.dp)
                       .clickable {

@@ -77,6 +77,7 @@ fun AppBar(
           "Service Details" -> stringResource(R.string.service_details)
           "Service Call" -> stringResource(R.string.service_call)
           "Reschedule Appointment" -> stringResource(R.string.reschedule_appointment)
+          "Customer Complaint History" -> stringResource(R.string.customer_complaint_history)
           else -> appTitle
         }
       )

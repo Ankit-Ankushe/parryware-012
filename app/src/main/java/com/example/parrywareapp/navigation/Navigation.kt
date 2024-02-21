@@ -108,6 +108,9 @@ fun Navigation(
       }else if(currentRoute == "rescheduleCall"){
         appTitle = "Reschedule Appointment"
         navigationIcon = "Back"
+      }else if(currentRoute == "complaintHistory"){
+        appTitle = "Customer Complaint History"
+        navigationIcon = "Back"
       }
       AppBar(
         navController = navController,
@@ -282,6 +285,9 @@ fun NavigationController(
     }
     composable(ParrywareTechnicianRouteItems.RescheduleCall.route){
       RescheduleCall(customViewModel,navController,context)
+    }
+    composable(ParrywareTechnicianRouteItems.CallHistory.route){
+      CustomerComplaintHistory(customViewModel,navController,context)
     }
   }
 }

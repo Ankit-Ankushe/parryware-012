@@ -3,8 +3,7 @@ package com.example.parrywareapp.ui.viewModel
 import android.location.Location
 import android.net.Uri
 import com.example.parrywareapp.models.*
-import com.example.parrywareapp.models.apiResponse.FetchClosedComplaintDetailsApiResponse
-import com.example.parrywareapp.models.apiResponse.HistoryCall
+import com.example.parrywareapp.models.apiResponse.*
 
 data class AppState(
   val productCategories: List<ProductCategory> = listOf(),
@@ -35,4 +34,5 @@ data class AppState(
   val customerLat: String = "",
   val customerLong: String = "",
   val selectedHistoryCallDetails: FetchClosedComplaintDetailsApiResponse = FetchClosedComplaintDetailsApiResponse(),
+  val customerCallHistory : CustomerCallHistoryItem = CustomerCallHistoryItem()
 )
