@@ -12,7 +12,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
@@ -26,6 +25,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -53,7 +53,8 @@ fun AppBar(
   if (appTitle == "") {
     return
   }
-  TopAppBar(backgroundColor = Color(rgb(66, 66, 66)), contentColor = Color.White,
+  TopAppBar(
+    backgroundColor = Color(rgb(66, 66, 66)), contentColor = Color.White,
     navigationIcon = {
       if (navigationIcon == "Back") {
         IconButton(onClick = { navController.navigateUp() }) {
@@ -65,7 +66,21 @@ fun AppBar(
         }
       }
     },
-    title = { Text(text = appTitle) },
+    title = {
+      Text(
+        text =when (appTitle) {
+          "Dashboard" -> stringResource(R.string.dashboard)
+          "History" -> stringResource(R.string.history)
+          "Profile" -> stringResource(R.string.profile)
+          "Help" -> stringResource(R.string.help)
+          "Notification" -> stringResource(R.string.notification)
+          "Service Details" -> stringResource(R.string.service_details)
+          "Service Call" -> stringResource(R.string.service_call)
+          "Reschedule Appointment" -> stringResource(R.string.reschedule_appointment)
+          else -> appTitle
+        }
+      )
+    },
   )
 }
 
@@ -133,29 +148,35 @@ fun DrawerBody(
       ) {
         Icon(imageVector = item.icon, contentDescription = item.route)
         Spacer(modifier = Modifier.width(10.dp))
-        Text(text = item.title, modifier = Modifier.weight(1f))
+        Text(text = stringResource(id = item.title), modifier = Modifier.weight(1f))
       }
     }
   }
-  Row(modifier = Modifier.fillMaxWidth().clickable { showLogoutAlert = true }.padding(10.dp, 0.dp, 0.dp, 10.dp)
+  Row(modifier = Modifier
+    .fillMaxWidth()
+    .clickable { showLogoutAlert = true }
+    .padding(10.dp, 0.dp, 0.dp, 10.dp)
   ) {
     Icon(imageVector = Icons.Default.ExitToApp, contentDescription = "alert")
     Spacer(modifier = Modifier.width(10.dp))
-    Text(text = "Logout", modifier = Modifier.weight(1f))
+    Text(text = stringResource(R.string.logout), modifier = Modifier.weight(1f))
   }
   Divider()
-  Row(modifier = Modifier.fillMaxWidth().clickable { showDialog = true }.padding(10.dp), verticalAlignment = Alignment.CenterVertically
+  Row(modifier = Modifier
+    .fillMaxWidth()
+    .clickable { showDialog = true }
+    .padding(10.dp), verticalAlignment = Alignment.CenterVertically
   ) {
     Icon(imageVector = Icons.Default.Language, contentDescription = "language")
     Spacer(modifier = Modifier.width(10.dp))
-    Text(text = "Language", modifier = Modifier.weight(1f))
+    Text(text = stringResource(R.string.language), modifier = Modifier.weight(1f))
     Dropdown(context)
   }
 }
 
 data class DrawerItem(
   val id: String,
-  val title: String,
+  val title: Int,
   val icon: ImageVector,
   val route: String
 )

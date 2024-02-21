@@ -63,7 +63,7 @@ fun AllocatedCalls(
           latitude.toDouble(),
           longitude.toDouble()
         )
-        Log.d("Distace in aloocated ",distance.toString())
+        Log.d("Distance in allocated ",distance.toString())
         if(distance > 500){
           showDistanceAlert = true
         }else{

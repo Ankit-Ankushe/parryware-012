@@ -113,24 +113,15 @@ fun VisitDetails(
   //WE HAVE NOT ADDED IMAGE FILES HERE BECAUSE WE HAVE IT IN OTHER APP STATE
   if(nextButtonClicked.value){
     customViewModel.onServiceCallVisitDetailsEdit(purchaseDetails,selectedBrandType,selectedNoOfProducts,selectedWarranty)
-    if(selectedWarranty == "In Warranty"){
-      if(purchaseDetails.isEmpty()){
+    if(selectedWarranty == "In Warranty" && purchaseDetails.isEmpty()){
         nextButtonClicked.value =false
         navigateToForm2.value = false
         alertMessage.value = "Add purchase details"
         showAlertMessage = true
-      }else if(appState.purchaseDetailsSelectedImageUris.isEmpty()) {
-        navigateToForm2.value = false
-        nextButtonClicked.value = false
-        alertMessage.value = "Upload purchase details"
-        showAlertMessage = true
-      } else{
+      }else{
         navigateToForm2.value = true
         function()
       }
-    }else{
-      navigateToForm2.value = true
-    }
   }
   if(showAlertMessage){
     if(alertMessage.value.isNotEmpty()){

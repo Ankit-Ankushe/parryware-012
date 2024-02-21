@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
@@ -32,6 +33,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
@@ -77,6 +79,10 @@ fun WorkDetails(
   val showImageDialog = remember { mutableStateOf(false) }
   val showSuccessDialog = remember { mutableStateOf(false) }
   val successMessage = remember { mutableStateOf("") }
+  var travelledKm by remember { mutableStateOf("") }
+  val alertMessage =  remember { mutableStateOf("") }
+  var showAlertMessage = false
+
 
   showVisitDetails.value = selectedVisitStatus === "Closed"
 
@@ -145,67 +151,63 @@ fun WorkDetails(
   var repairId : Int = 0
   if(form1Submit.value){
     form1Submit.value = false
-    if(selectedDefectCode.isNotEmpty()){ appState.defectCodes.forEach { if(selectedDefectCode == it.DefectName){ defectId = it.DefectID.toInt() } } }
-    if(selectedRepairCode.isNotEmpty()){ appState.repairCodes.forEach { if(selectedRepairCode == it.RepairDesc){ repairId = it.RepairID.toInt() } } }
-   if(selectedVisitStatus == "Revisit"){
-     selectedCallDetails?.let { selectedCall->
-       val revisitFormDetails = PostRevisitCallRequest(
-         complaintID = selectedCall.ComplaintID.toInt(), plumberID = appState.profileDetails.PlumberID.toInt(), warrantyStatus = selectedCall.WarrantyStatus, noOfProducts = selectedCall.NoofProducts.toInt(), brandType = selectedCall.BrandType, purchaseDetails = selectedCall.PurchaseDetails, visitDate = convertDateToMMDDYYYY(getTodaysDate()), productChange = productChange, defect = defectId, repair = repairId, imgUrl = "", visitStatus = selectedVisitStatus, promoCode = selectedCall.PromoCode, remarks = remarks, imageNames = arrayOf(""), imageNamesProduct = arrayOf(""))
+    if(travelledKm.isEmpty()){
+      alertMessage.value = "Add travelled KM"
+      showAlertMessage = true
+    }else{
+      if(selectedDefectCode.isNotEmpty()){ appState.defectCodes.forEach { if(selectedDefectCode == it.DefectName){ defectId = it.DefectID.toInt() } } }
+      if(selectedRepairCode.isNotEmpty()){ appState.repairCodes.forEach { if(selectedRepairCode == it.RepairDesc){ repairId = it.RepairID.toInt() } } }
+      if(selectedVisitStatus == "Revisit"){
+        selectedCallDetails?.let { selectedCall->
+          val revisitFormDetails = PostRevisitCallRequest(
+            complaintID = selectedCall.ComplaintID.toInt(), plumberID = appState.profileDetails.PlumberID.toInt(), warrantyStatus = selectedCall.WarrantyStatus, noOfProducts = selectedCall.NoofProducts.toInt(), brandType = selectedCall.BrandType, purchaseDetails = selectedCall.PurchaseDetails, visitDate = convertDateToMMDDYYYY(getTodaysDate()), productChange = productChange, defect = defectId, repair = repairId, imgUrl = "", visitStatus = selectedVisitStatus, promoCode = selectedCall.PromoCode, remarks = remarks, imageNames = arrayOf(""), imageNamesProduct = arrayOf(""),travelledKm = travelledKm.toInt())
           Log.d("revisit form details",revisitFormDetails.toString())
-       customViewModel.postRevisitCall(revisitFormDetails!!){
-         if(it){ customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt()){
-             if(it){
-               successMessage.value ="Complaint added to revisit successfully"
-               showSuccessDialog.value = true
-               navController.navigate("dashboard") } }
-         }else{
-           Toast.makeText(context,"Request unsuccessful", Toast.LENGTH_SHORT).show()
-         }
-       }
-     }
-   }else{
+          customViewModel.postRevisitCall(revisitFormDetails!!){
+            if(it){ customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt()){
+              if(it){
+                successMessage.value ="Complaint added to revisit successfully"
+                showSuccessDialog.value = true
+                navController.navigate("dashboard") } }
+            }else{
+              Toast.makeText(context,"Request unsuccessful", Toast.LENGTH_SHORT).show()
+            }
+          }
+        }
+      } else{
+        selectedCallDetails?.let { selectedCall->
+          val cancelledFormDetails = PostCancelledCallRequest(visitStatus = "Cancelled", remarks = remarks, plumberid = appState.profileDetails.PlumberID.toInt(), complaintid = selectedCall.ComplaintID.toInt(), travelledKm = travelledKm.toInt())
+          Log.d("Cancelled form details",cancelledFormDetails.toString())
 
-     selectedCallDetails?.let { selectedCall->
-       val cancelledFormDetails = PostCancelledCallRequest(visitStatus = "Cancelled", remarks = remarks, plumberid = appState.profileDetails.PlumberID.toInt(), complaintid = selectedCall.ComplaintID.toInt())
-       Log.d("Cancelled form details",cancelledFormDetails.toString())
+          customViewModel.postCancelledCall(cancelledFormDetails){
+            if(it){ customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt()){
+              successMessage.value ="Complaint Cancelled successfully"
+              showSuccessDialog.value = true
+              if(it){ navController.navigate("dashboard") } }
+            }else{
+              Toast.makeText(context,"Request unsuccessful", Toast.LENGTH_SHORT).show()
+            }
+          }
+        }
+      }
+    }
 
-       customViewModel.postCancelledCall(cancelledFormDetails){
-         if(it){ customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt()){
-           successMessage.value ="Complaint Cancelled successfully"
-           showSuccessDialog.value = true
-           if(it){ navController.navigate("dashboard") } }
-         }else{
-           Toast.makeText(context,"Request unsuccessful", Toast.LENGTH_SHORT).show()
-         }
-       }
-     }
-   }
   }
-  val alertMessage =  remember { mutableStateOf("") }
-  var showAlertMessage = false
+
   //IF NEXT BUTTON CLICKED MEANS VISIT STATUS = CLOSED
   //WE HAVE NOT ADDED IMAGE FILES HERE BECAUSE WE HAVE IT IN OTHER APP STATE
   if(nextButtonClicked.value){
-    customViewModel.onServiceCallWorkDetailsEdit(productChange, selectedDefectCode, selectedRepairCode, selectedVisitStatus, remarks)
-    if(productChange.isEmpty()){
+    if(travelledKm.isNotEmpty()){
+      customViewModel.onServiceCallWorkDetailsEdit(productChange, selectedDefectCode, selectedRepairCode, selectedVisitStatus, remarks, travelledKm.toInt())
+    }
+    if(travelledKm.isEmpty()){
       nextButtonClicked.value =false
       navigateToForm2.value = false
-      alertMessage.value = "Add Model/Product Change"
-      showAlertMessage = true
-    }else if(selectedDefectCode.isEmpty()){
-      nextButtonClicked.value =false
-      navigateToForm2.value = false
-      alertMessage.value = "Add  Defect Code"
-      showAlertMessage = true
-    }else if(selectedRepairCode.isEmpty()){
-      nextButtonClicked.value =false
-      navigateToForm2.value = false
-      alertMessage.value = "Add Repair Code"
+      alertMessage.value = "Add travelled KM"
       showAlertMessage = true
     }else{
       navigateToForm2.value = true
-      function()
     }
+
   }
   if(showAlertMessage){
     if(alertMessage.value.isNotEmpty()){
@@ -297,17 +299,29 @@ fun WorkDetails(
       Row(modifier = Modifier.height(40.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween
       ) {
         BasicTextField(
-          modifier = Modifier
-            .clip(RoundedCornerShape(50.dp))
-            .border(1.dp, Grey700, RoundedCornerShape(50.dp))
-            .padding(10.dp)
-            .background(Color.White, MaterialTheme.shapes.small)
-            .fillMaxWidth(),
+          modifier = Modifier.clip(RoundedCornerShape(50.dp)).border(1.dp, Grey700, RoundedCornerShape(50.dp)).padding(10.dp).background(Color.White, MaterialTheme.shapes.small).fillMaxWidth(),
           value = remarks,
           onValueChange = { remarks = it },
           singleLine = true,
           cursorBrush = SolidColor(Grey900),
           textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp),
+        )
+      }
+    }
+    Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
+    Row(Modifier.fillMaxWidth(),verticalAlignment = Alignment.CenterVertically
+    ) {
+      Text(text = stringResource(R.string.travelled_km).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
+      Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
+      Row(modifier = Modifier.height(40.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween
+      ) {
+        BasicTextField(
+          modifier = Modifier.clip(RoundedCornerShape(50.dp)).border(1.dp, Grey700, RoundedCornerShape(50.dp)).padding(10.dp).background(Color.White, MaterialTheme.shapes.small).fillMaxWidth(),
+          value = travelledKm, onValueChange = {newValue ->
+            if (newValue.matches("^[0-9]+\$".toRegex())) {
+              travelledKm = newValue
+            }}, singleLine = true, textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 14.sp,),
+          keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
         )
       }
     }

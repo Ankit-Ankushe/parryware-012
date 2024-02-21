@@ -17,6 +17,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -24,6 +25,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.example.parrywareapp.R
 import com.example.parrywareapp.readFromCache
 import com.example.parrywareapp.ui.screens.*
 import com.example.parrywareapp.ui.theme.Blue100
@@ -88,6 +90,10 @@ fun Navigation(
         appTitle = "Login"
       }else if (currentRoute == "dashboard") {
         appTitle = "Dashboard"
+      }else if (currentRoute == "help") {
+        appTitle = "Help"
+      }else if (currentRoute == "notification") {
+        appTitle = "Notification"
       }else if (currentRoute == "serviceCallForm1") {
         appTitle = "Service Call"
         navigationIcon = "Back"
@@ -121,19 +127,19 @@ fun Navigation(
         items = listOf(
           DrawerItem(
             id = "dashboard",
-            title = "Dashboard",
+            title = R.string.dashboard,
             icon = Icons.Default.Dashboard,
             route = "dashboard"
           ),
           DrawerItem(
             id = "profile",
-            title = "Profile",
+            title = R.string.profile,
             icon = Icons.Default.Person,
             route = "profile"
           ),
           DrawerItem(
             id = "history",
-            title = "History",
+            title = R.string.history,
             icon = Icons.Default.History,
             route = "history"
           ),
@@ -146,7 +152,7 @@ fun Navigation(
           scope.launch {
             scaffoldState.drawerState.close()
           }
-          appTitle = it.title
+          appTitle = it.title.toString()
         },
         context,
         navController,
@@ -194,7 +200,7 @@ fun Navigation(
                       .padding(4.dp)
                   )
                   Text(
-                    text = it.label,
+                    text = stringResource(id = it.label),
                     fontSize = 12.sp,
                     fontWeight = if(currentRoute == it.route) FontWeight.Bold else FontWeight.Normal,
                     color = if (currentRoute == it.route) Color.White else Color(rgb(139,146,152)),
@@ -209,7 +215,7 @@ fun Navigation(
                   popUpTo(navController.graph.startDestinationId)
                   launchSingleTop = true
                 }
-                appTitle = it.label
+                appTitle = it.label.toString()
               }
             )
           }

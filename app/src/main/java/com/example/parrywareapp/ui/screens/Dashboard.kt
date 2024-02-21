@@ -42,7 +42,7 @@ fun Dashboard(
     customViewModel.onImageSelected("Dashboard", listOf())
     customViewModel.onVideoSelected(listOf())
     customViewModel.onServiceCallVisitDetailsEdit("", "", "", "")
-    customViewModel.onServiceCallWorkDetailsEdit("", "", "", "", "")
+    customViewModel.onServiceCallWorkDetailsEdit("", "", "", "", "",0)
   }
 
   // LaunchedEffect to fetch profile details and allocated/revisit calls if necessary

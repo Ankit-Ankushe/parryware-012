@@ -114,6 +114,7 @@ fun ServiceCallForm2(
                 visitStatus = "Closed",
                 promoCode = selectedCall.PromoCode,
                 remarks = appState.serviceCallWorkDetails.remarks,
+                travelledKm = appState.serviceCallWorkDetails.travelledKm,
                 labourBillNo = billNos[0],
                 labourAmount = billAmounts[0].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
                 productBillNo = billNos[1],

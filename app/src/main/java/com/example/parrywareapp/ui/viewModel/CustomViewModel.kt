@@ -91,7 +91,7 @@ class CustomViewModel : ViewModel() {
             }
         }
     }
-    fun onServiceCallWorkDetailsEdit(productChange : String, defectCode : String, repairCode : String, visitStatus:String, remarks : String){
+    fun onServiceCallWorkDetailsEdit(productChange : String, defectCode : String, repairCode : String, visitStatus:String, remarks : String,travelledKm:Int){
         _uiState.update { currentState: AppState ->
             val newState = currentState.copy(
                 serviceCallWorkDetails = ServiceCallWorkDetails(
@@ -99,7 +99,8 @@ class CustomViewModel : ViewModel() {
                     defectCode,
                     repairCode,
                     visitStatus,
-                    remarks
+                    remarks,
+                    travelledKm
                 )
             )
             newState

@@ -67,4 +67,17 @@
     <string name="replacement_product_details">प्रतिस्थापन उत्पाद विवरण</string>
     <string name="write_your_comment">अपनी टिप्पणी लिखें</string>
 
+    <string name="help">मदद</string>
+    <string name="profile">" प्रोफ़ाइल"</string>
+    <string name="notification">अधिसूचना</string>
+    <string name="history">इतिहास</string>
+    <string name="login">लॉग इन</string>
+    <string name="otp">" ओ.टी.पी"</string>
+    <string name="service_call">" सेवा कॉल"</string>
+    <string name="reschedule_appointment">नियत समय</string>
+    <string name="service_details">सेवा विवरण</string>
+    <string name="logout">लॉगआउट</string>
+    <string name="language">भाषा</string>
+    <string name="travelled_km">यात्रा  किमी</string>
+
 </resources>

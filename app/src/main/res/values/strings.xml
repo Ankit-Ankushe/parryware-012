@@ -65,7 +65,19 @@
     <string name="remark">Remark</string>
     <string name="replacement_product_details">Replacement Product Details</string>
     <string name="write_your_comment">Write Your Comment</string>
+    <string name="travelled_km">Travelled KM</string>
     <!--    Additional  -->
     <string name="no_data_found">No Data Found</string>
+    <string name="help">Help</string>
+    <string name="profile">Profile</string>
+    <string name="notification">Notification</string>
+    <string name="history">History</string>
+    <string name="login">Login</string>
+    <string name="otp">OTP</string>
+    <string name="service_call">Service Call</string>
+    <string name="reschedule_appointment">Reschedule Appointment</string>
+    <string name="service_details">Service Details</string>
+    <string name="logout">Logout</string>
+    <string name="language">Language</string>
 
 </resources>

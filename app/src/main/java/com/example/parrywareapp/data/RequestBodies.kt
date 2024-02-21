@@ -24,6 +24,7 @@ data class PostRevisitCallRequest(
     @SerializedName("visitStatus") val visitStatus: String,
     @SerializedName("promoCode") val promoCode: String,
     @SerializedName("remarks") val remarks: String,
+    @SerializedName("travelledKm") val travelledKm: Int,
     @SerializedName("imagenames") val imageNames: Array<String>, // Assuming Array<String> for imagenames
     @SerializedName("imagenamesproduct") val imageNamesProduct: Array<String> // Assuming Array<String> for imagenamesproduct
 )
@@ -32,8 +33,9 @@ data class PostCancelledCallRequest(
     @SerializedName("Plumberid") val plumberid: Int,
     @SerializedName("complaintid") val complaintid: Int,
     @SerializedName("visitStatus") val visitStatus: String,
-    @SerializedName("remarks") val remarks: String
-)
+    @SerializedName("remarks") val remarks: String,
+    @SerializedName("travelledKm") val travelledKm: Int
+    )
 data class PostClosedCallRequestBody(
     @SerializedName("complaintid") val complaintId: Int,
     @SerializedName("plumberid") val plumberId: Int,
@@ -49,6 +51,7 @@ data class PostClosedCallRequestBody(
     @SerializedName("visitStatus") val visitStatus: String,
     @SerializedName("promoCode") val promoCode: String,
     @SerializedName("remarks") val remarks: String,
+    @SerializedName("travelledKm") val travelledKm: Int,
     @SerializedName("labourbillno") val labourBillNo: String,  // Using consistent naming conventions
     @SerializedName("labouramt") val labourAmount: Int,
     @SerializedName("Productbillno") val productBillNo: String,
