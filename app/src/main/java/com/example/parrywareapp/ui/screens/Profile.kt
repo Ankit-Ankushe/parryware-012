@@ -49,7 +49,7 @@ private fun ProfileDetailsCard(profileDetails: Plumber) {
 
     Box(
         modifier = Modifier
-            .fillMaxHeight(0.91f)
+            .fillMaxHeight(0.92f)
             .fillMaxWidth(1f)
             .background(color = Color.White)
             .padding(14.dp)

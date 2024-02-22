@@ -169,7 +169,7 @@ fun Navigation(
         BottomNavigation(
           backgroundColor = Color(rgb(22, 36, 48)),
           modifier = Modifier
-            .height(70.dp)
+            .fillMaxHeight(0.08f)
 //            .padding(top = 4.dp)
         ) {
           val navBarItems: List<NavigationItem> = items

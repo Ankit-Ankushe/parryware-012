@@ -95,7 +95,7 @@ fun AllocatedCalls(
     if (appState.showLoader) { ShowLoader()
     } else { if (appState.allocatedCalls.isEmpty()) { NoData()
       } else {
-        LazyColumn(modifier = Modifier.fillMaxHeight(0.89f)
+        LazyColumn(modifier = Modifier.fillMaxHeight(0.91f)
         ) {
           items(appState.allocatedCalls) {
             Column(modifier = Modifier

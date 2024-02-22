@@ -65,6 +65,16 @@ fun RevisitCalls(
       }
     }
   }
+  fun onIcon1Clicked(call: Call){
+    customViewModel.getCustomerComplaintHistory(call.ComplaintID.toLong()){ it ->
+      if(it){
+        navController.navigate("complaintHistory")
+      }else{
+        showAlertDialog = true
+      }
+
+    }
+  }
   fun onArrowClicked(call: Call) {
     customViewModel.getCustomerLatLongValues(call.ComplaintID.toLong()){lat,long ->
       if(lat.isNotEmpty() && long.isNotEmpty()){
@@ -99,7 +109,7 @@ fun RevisitCalls(
       if (appState.revisitCalls.isEmpty()) {
         NoData()
       } else {
-        LazyColumn(modifier = Modifier.fillMaxHeight(0.89f)
+        LazyColumn(modifier = Modifier.fillMaxHeight(0.91f)
         ) {
           items(appState.revisitCalls) {
             Column(modifier = Modifier.fillMaxWidth().padding(0.dp, 20.dp, 0.dp, 10.dp),horizontalAlignment = Alignment.CenterHorizontally
@@ -191,7 +201,7 @@ fun RevisitCalls(
                   ) {
                     Icon(imageVector = Icons.Default.PermContactCalendar, contentDescription = "arrow right", tint = Blue700, modifier = Modifier
                       .size(30.dp)
-                      .clickable { showAlertDialog = true })
+                      .clickable { onIcon1Clicked(it) })
                     Icon(imageVector = Icons.Default.Call, contentDescription = "arrow right", tint = Blue700, modifier = Modifier
                       .size(30.dp)
                       .clickable {
