@@ -1,6 +1,5 @@
 package com.example.parrywareapp.ui.components
 
-import java.net.URL
 import java.net.URLDecoder
 
 fun getFileTypeFromUrl(url: String): String {

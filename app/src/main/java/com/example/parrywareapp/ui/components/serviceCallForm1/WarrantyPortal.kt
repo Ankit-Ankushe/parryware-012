@@ -32,7 +32,11 @@ import com.example.parrywareapp.ui.viewModel.CustomViewModel
 fun WarrantyPortal(customViewModel: CustomViewModel, context: Context) {
   val appState by customViewModel._stateFlow.collectAsState()
   val selectedCallDetails = appState.complaintDetails
-  val oldBills = selectedCallDetails.CallImagesWP
+  val oldBills = if(selectedCallDetails.CallImagesWP[0].Message.isNullOrEmpty()){
+    selectedCallDetails.CallImagesWP
+  }else{
+    emptyList()
+  }
 
   val (selectedPreviewUri,setSelectedPreviewUri) = remember { mutableStateOf<String?>(null) }
   val showImageDialog = remember { mutableStateOf(false) }
@@ -44,11 +48,15 @@ fun WarrantyPortal(customViewModel: CustomViewModel, context: Context) {
   if(showImageDialog.value){
     UrlImageDialog(uri = selectedPreviewUri!!, state = showImageDialog)
   }
-  Column(modifier = Modifier.fillMaxWidth(0.9f).shadow(elevation = 10.dp, RoundedCornerShape(5.dp)).background(Color.White).padding(7.dp, 0.dp,7.dp,7.dp),
+  Column(modifier = Modifier
+    .fillMaxWidth(0.9f)
+    .shadow(elevation = 10.dp, RoundedCornerShape(5.dp))
+    .background(Color.White)
+    .padding(7.dp, 0.dp, 7.dp, 7.dp),
   ) {
     Column(modifier = Modifier.fillMaxWidth()
     ) {
-      Text(text = stringResource(R.string.warranty_portal).toUpperCase() , Modifier.padding(0.dp, 5.dp), Blue700, fontWeight = FontWeight.W700)
+      Text(text = stringResource(R.string.warranty_portal).toUpperCase() + " - ${oldBills.size}" , Modifier.padding(0.dp, 5.dp), Blue700, fontWeight = FontWeight.W700)
     }
     if (oldBills.isNotEmpty()) {
       Spacer(modifier = Modifier.height(5.dp))

@@ -50,10 +50,12 @@ data class ReplacementProduct(
 )
 
 data class CallImage(
+  val Message: String,
   val ImageName: String,
   val ImageURL: String
 )
 data class CallImageCrmOldBill(
+  val Message: String,
   val ComplaintId: String,
   val ImageType: String,
   val ImageName: String,

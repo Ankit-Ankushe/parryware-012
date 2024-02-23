@@ -33,7 +33,11 @@ import com.example.parrywareapp.ui.viewModel.CustomViewModel
 fun OldBillsDetails(customViewModel: CustomViewModel,context: Context) {
   val appState by customViewModel._stateFlow.collectAsState()
   val selectedCallDetails = appState.complaintDetails
-  val oldBills = selectedCallDetails.CallImagesCrmOldBill
+  val oldBills = if(selectedCallDetails.CallImagesCrmOldBill[0].Message.isNullOrEmpty()){
+    selectedCallDetails.CallImagesCrmOldBill
+  }else{
+    emptyList()
+  }
 
   val (selectedPreviewUri,setSelectedPreviewUri) = remember { mutableStateOf<String?>(null) }
   val showImageDialog = remember { mutableStateOf(false) }
@@ -49,7 +53,7 @@ fun OldBillsDetails(customViewModel: CustomViewModel,context: Context) {
   ) {
     Column(modifier = Modifier.fillMaxWidth()
     ) {
-      Text(text = stringResource(R.string.old_bills_available).toUpperCase() + " (${stringResource(R.string.crm).toUpperCase()})" , Modifier.padding(0.dp, 5.dp), Blue700, fontWeight = FontWeight.W700)
+      Text(text = stringResource(R.string.old_bills_available).toUpperCase() + " (${stringResource(R.string.crm).toUpperCase()}) - ${oldBills.size}" , Modifier.padding(0.dp, 5.dp), Blue700, fontWeight = FontWeight.W700)
     }
     if (oldBills.isNotEmpty()) {
       Spacer(modifier = Modifier.height(5.dp))

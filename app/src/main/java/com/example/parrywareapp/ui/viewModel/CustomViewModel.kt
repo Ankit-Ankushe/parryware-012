@@ -307,8 +307,8 @@ class CustomViewModel : ViewModel() {
             val request = GetAllocatedAndRevisitCallsRequest(
                 plumberID = plumberId,
                 status = "",
-                fromDate = "",
-                toDate = ""
+                fromDate = "01/01/2022",
+                toDate = "01/01/2026"
             )
 
             val response = retrofit.getClosedCalls(request)
