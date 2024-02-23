@@ -48,4 +48,10 @@ data class CallImagesCrmOldBill(
   val ImageType: String,
   val ImageName: String
 )
+data class OldCallHistory(
+  val VisitDate: String = "",
+  val VisitStatus: String = "",
+  val AllocatedDate: String = "",
+  val Observation: String = ""
+)
 

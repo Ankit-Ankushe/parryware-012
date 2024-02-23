@@ -102,7 +102,7 @@ fun RevisitCalls(
   if(showLocationAlert){
     ShowAlertDialog(message = "Don't have customer's location", context = context, onDismiss = { showLocationAlert = false })
   }
-  Column(verticalArrangement = Arrangement.Center,horizontalAlignment = Alignment.CenterHorizontally) {
+  Column(modifier = Modifier.padding(bottom = 20.dp) ,verticalArrangement = Arrangement.Center,horizontalAlignment = Alignment.CenterHorizontally) {
     if (appState.showLoader) {
       ShowLoader()
     } else {

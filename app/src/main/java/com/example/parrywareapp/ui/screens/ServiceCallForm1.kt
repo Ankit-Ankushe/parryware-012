@@ -76,9 +76,11 @@ fun ServiceCallForm1(
     Spacer(modifier = Modifier.height(20.dp))
     ComplaintDetails(customViewModel)
     Spacer(modifier = Modifier.height(20.dp))
-    ReplacementDetails(customViewModel)
+    BillDetails(customViewModel,context)
     Spacer(modifier = Modifier.height(20.dp))
-    OldBillsDetails(customViewModel)
+    OldBillsDetails(customViewModel,context)
+    Spacer(modifier = Modifier.height(20.dp))
+    WarrantyPortal(customViewModel,context)
     Spacer(modifier = Modifier.height(20.dp))
     if(showVisitDetails.value){
       VisitDetails(customViewModel,context,nextButtonClicked,navigateToForm2VisitDetails) {

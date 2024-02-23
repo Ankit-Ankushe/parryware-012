@@ -160,7 +160,7 @@ fun WorkDetails(
       if(selectedVisitStatus == "Revisit"){
         selectedCallDetails?.let { selectedCall->
           val revisitFormDetails = PostRevisitCallRequest(
-            complaintID = selectedCall.ComplaintID.toInt(), plumberID = appState.profileDetails.PlumberID.toInt(), warrantyStatus = selectedCall.WarrantyStatus, noOfProducts = selectedCall.NoofProducts.toInt(), brandType = selectedCall.BrandType, purchaseDetails = selectedCall.PurchaseDetails, visitDate = convertDateToMMDDYYYY(getTodaysDate()), productChange = productChange, defect = defectId, repair = repairId, imgUrl = "", visitStatus = selectedVisitStatus, promoCode = selectedCall.PromoCode, remarks = remarks, imageNames = arrayOf(""), imageNamesProduct = arrayOf(""),travelledKm = travelledKm.toInt())
+            complaintID = selectedCall.ComplaintID.toInt(), plumberID = appState.profileDetails.PlumberID.toInt(), warrantyStatus = if (selectedCall.WarrantyStatus == "In Warranty") "T" else "F", noOfProducts = selectedCall.NoofProducts.toInt(), brandType = selectedCall.BrandType, purchaseDetails = selectedCall.PurchaseDetails, visitDate = convertDateToMMDDYYYY(getTodaysDate()), productChange = productChange, defect = defectId, repair = repairId, imgUrl = "", visitStatus = selectedVisitStatus, promoCode = selectedCall.PromoCode, remarks = remarks, imageNames = arrayOf(""), imageNamesProduct = arrayOf(""),travelledKm = travelledKm.toInt())
           Log.d("revisit form details",revisitFormDetails.toString())
           customViewModel.postRevisitCall(revisitFormDetails!!){
             if(it){ customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt()){
@@ -360,21 +360,25 @@ fun WorkDetails(
         Spacer(modifier = Modifier.height(10.dp))
         LazyRow(){
           items(appState.productDetailsSelectedVideoUris){ uri ->
-            Box(modifier = Modifier
-              .clickable { uri.openVideoPlayer(context) }
-              .background(Color.Black)
-            ) {
-              Image(painter = painterResource(id = R.drawable.play_icon), contentDescription = null, modifier = Modifier
-                .size(100.dp)
-                .padding(20.dp), contentScale = ContentScale.Crop)
+            val isValidVideoUri = isVideoUriValid(context, uri)
+            if (isValidVideoUri) {
               Box(modifier = Modifier
-                .padding(75.dp, 0.dp, 0.dp, 0.dp)
-                .fillMaxWidth()
-                .clickable { removeVideoFromSelectedVideos(uri) }
+                .clickable { uri.openVideoPlayer(context) }
+                .background(Color.Black)
               ) {
-                Icon(imageVector = Icons.Filled.Cancel, contentDescription = null, tint = Color.White)
+                Image(painter = painterResource(id = R.drawable.play_icon), contentDescription = null, modifier = Modifier
+                  .size(100.dp)
+                  .padding(20.dp), contentScale = ContentScale.Crop)
+                Box(modifier = Modifier
+                  .padding(75.dp, 0.dp, 0.dp, 0.dp)
+                  .fillMaxWidth()
+                  .clickable { removeVideoFromSelectedVideos(uri) }
+                ) {
+                  Icon(imageVector = Icons.Filled.Cancel, contentDescription = null, tint = Color.White)
+                }
               }
             }
+
             Spacer(modifier = Modifier.width(10.dp))
           }
         }
@@ -382,4 +386,14 @@ fun WorkDetails(
     }
     Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
   }
+}
+
+fun isVideoUriValid(context: Context, videoUri: Uri?): Boolean {
+  if (videoUri == null) {
+    return false
+  }
+  val cursor = context.contentResolver.query(videoUri, null, null, null, null)
+  val isValid = cursor != null && cursor.moveToFirst()
+  cursor?.close()
+  return isValid
 }

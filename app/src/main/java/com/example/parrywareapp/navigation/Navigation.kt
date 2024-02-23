@@ -169,7 +169,7 @@ fun Navigation(
         BottomNavigation(
           backgroundColor = Color(rgb(22, 36, 48)),
           modifier = Modifier
-            .fillMaxHeight(0.08f)
+            .height(70.dp)
 //            .padding(top = 4.dp)
         ) {
           val navBarItems: List<NavigationItem> = items
@@ -281,7 +281,7 @@ fun NavigationController(
       ServiceCallForm2(customViewModel, navController,context,fusedLocationClient,locationCallback)
     }
     composable(ParrywareTechnicianNavItems.ServiceDetails.route){
-      ServiceDetails(customViewModel, navController)
+      ServiceDetails(customViewModel, navController,context)
     }
     composable(ParrywareTechnicianRouteItems.RescheduleCall.route){
       RescheduleCall(customViewModel,navController,context)

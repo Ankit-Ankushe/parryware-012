@@ -5,7 +5,7 @@ data class HistoryServiceDetailsResponse (
     val status: Int,
     val complaints: List<ServiceDetailsComplaint>,
     val replacementProducts: List<ReplacementProduct>,
-    val productCategoryDetails: List<ProductCategoryDetail>,
+    val productCategoryDetails: List<ProductCategoryDetail2>,
     val callImagesApp: List<CallImage>,
     val callImagesAppVideo: List<CallImage>,
     val callImagesCrm: List<CallImage>,
@@ -43,7 +43,7 @@ data class ServiceDetailsComplaint (
     val ComplaintID : String
 )
 
-data class ReplacementProduct(
+data class ReplacementProductHistory(
     val message: String
 )
 
@@ -51,17 +51,17 @@ data class CallHistoryItem(
     val VisitStatus: String,
 )
 
-data class OldCallHistory(
+data class OldCallHistory2(
     val VisitDate: String ,
     val VisitStatus: String ,
     val AllocatedDate: String,
     val Observation: String
 )
-data class ProductCategoryDetail(
+data class ProductCategoryDetail2(
     val message: String
 )
 
-data class CallImage(
+data class CallImage2(
     val message: String?,
     val complaintId: String?,
     val imageType: String?,

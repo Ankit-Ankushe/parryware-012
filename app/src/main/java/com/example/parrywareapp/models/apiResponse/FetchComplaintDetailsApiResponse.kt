@@ -3,20 +3,19 @@ package com.example.parrywareapp.models.apiResponse
 import com.example.parrywareapp.models.*
 
 data class FetchComplaintDetailsApiResponse(
-  val status: Int,
-  val Complaint: List<Complaint>,
-  val ReplacementProducts: List<ReplacementProduct>,
-  val ProductCategoryDetails: List<ProductCategoryDetail>,
-  val CallImagesApp: List<CallImage>,
-  val CallImagesAppVideo: List<CallImage>,
-  val CallImagesCrm: List<CallImage>,
-  val CallImagesCrmVideos: List<CallImage>,
-  val CallImagesCrmBill: List<CallImage>,
-  val CallImagesCrmOldBill: List<CallImageCrmBill>,
-  val CallHistory: List<Any>,
-  val OldCallHistory: List<OldCallHistory>
+  val status: Int =0,
+  val Complaint: List<DetailedComplaint> = emptyList(),
+  val ReplacementProducts: List<ReplacementProduct> = emptyList(),
+  val CallImagesApp: List<CallImage> = emptyList(),
+  val CallImagesAppVideo: List<CallImage> = emptyList(),
+  val CallImagesCrm: List<CallImage> = emptyList(),
+  val CallImagesCrmBill: List<CallImage> = emptyList(),
+  val CallImagesCrmOldBill: List<CallImage> = emptyList(),
+  val CallImagesCrmVideos: List<CallImage> = emptyList(),
+  val CallImagesWP: List<CallImage> = emptyList()
 )
-data class Complaint(
+
+data class DetailedComplaint(
   val ComplaintNo: String,
   val CustomerName: String,
   val CustomerID: String,
@@ -45,3 +44,19 @@ data class Complaint(
   val BrandType: String,
   val ComplaintID: String
 )
+
+data class ReplacementProduct(
+  val Message: String
+)
+
+data class CallImage(
+  val ImageName: String,
+  val ImageURL: String
+)
+data class CallImageCrmOldBill(
+  val ComplaintId: String,
+  val ImageType: String,
+  val ImageName: String,
+  val ImageURL: String
+)
+

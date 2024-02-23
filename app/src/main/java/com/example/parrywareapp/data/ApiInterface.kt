@@ -1,6 +1,5 @@
 package com.example.parrywareapp.data
 
-import com.example.parrywareapp.models.ComplaintDetails
 import com.example.parrywareapp.models.apiResponse.*
 import retrofit2.Response
 import retrofit2.http.Body
@@ -37,7 +36,7 @@ public interface ApiInterface {
     @GET("/api/DefectRepair/GetData")
     suspend fun getDefectAndRepairCodes(): Response<FetchDefectAndRepairCodesApiResponse>
     @GET("/api/ComplaintDetails/GetComplaintDetail/{complaintId}")
-    suspend fun getComplaintDetails(@Path("complaintId") complaintId: Long):Response<ComplaintDetails>
+    suspend fun getComplaintDetails(@Path("complaintId") complaintId: Long):Response<FetchComplaintDetailsApiResponse>
     @POST("/api/StoreServiceDetails/StoreService")
     suspend fun postRevisitCall(
         @Body requestBody: PostRevisitCallRequest

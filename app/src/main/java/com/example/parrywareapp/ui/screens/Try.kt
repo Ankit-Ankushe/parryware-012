@@ -29,6 +29,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
+import coil.compose.AsyncImage
 import com.example.parrywareapp.R
 import com.example.parrywareapp.ui.theme.Grey200
 import com.example.parrywareapp.ui.theme.Purple700
@@ -37,6 +38,13 @@ import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
 @Composable
 fun Try(customViewModel: CustomViewModel, navController: NavHostController) {
+// TRIED IMAGE VIEW USING URL
+//    AsyncImage(
+//        model = "http://appapi.parrywareccc.com/UploadedImages/1000128384.jpg",
+//        contentDescription = "Crm image",
+//    )
+
+
 
 // Tried Multiple Photo Upload from External Storage
 

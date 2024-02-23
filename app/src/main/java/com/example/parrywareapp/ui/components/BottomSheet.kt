@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import com.example.parrywareapp.createVideoFile
+import com.example.parrywareapp.deleteFile
 import com.example.parrywareapp.getUri
 import com.example.parrywareapp.ui.theme.Grey700
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
@@ -101,7 +102,9 @@ fun Content(
       appState.productDetailsSelectedImageUris + uris
     }
     imageDone = true
-    Toast.makeText(context,"Image Added successfully", Toast.LENGTH_SHORT).show()
+    if(uris.isNotEmpty()){
+      Toast.makeText(context,"Image Added successfully", Toast.LENGTH_SHORT).show()
+    }
   }
 
   // CAMERA IMAGE CAPTURE
@@ -114,36 +117,46 @@ fun Content(
   val cameraLauncher = rememberLauncherForActivityResult(
     contract = ActivityResultContracts.TakePicturePreview()
   ) { bitmap ->
-    capturedImageBitmap = bitmap
-    val uri = convertBitmapToUri(context , capturedImageBitmap!!)
-    selectedImageUris = if(sourceButton == "Purchase Details"){
-      appState.purchaseDetailsSelectedImageUris + uri
-    }else{
-      appState.productDetailsSelectedImageUris + uri
+    if (bitmap != null) {
+      capturedImageBitmap = bitmap
+      val uri = convertBitmapToUri(context, capturedImageBitmap!!)
+      selectedImageUris = if (sourceButton == "Purchase Details") {
+        appState.purchaseDetailsSelectedImageUris + uri
+      } else {
+        appState.productDetailsSelectedImageUris + uri
+      }
+      imageDone = true
+      Toast.makeText(context, "Image Added successfully", Toast.LENGTH_SHORT).show()
     }
-    imageDone = true
-    Toast.makeText(context,"Image Added successfully", Toast.LENGTH_SHORT).show()
   }
 
   // CAMERA Video CAPTURE
-  var videoCaptured by remember { mutableStateOf<Uri?>(null) }
-
-  val captureVideoLauncher = rememberLauncherForActivityResult(
-    contract = ActivityResultContracts.CaptureVideo()) { captured ->
-    if (captured) {
-      println("Video captured . Uri = $videoCaptured")
-    } else {
-      videoCaptured = null
-    }
-    imageDone = true
-    Toast.makeText(context,"Video Added successfully", Toast.LENGTH_SHORT).show()
-  }
+  val videoCaptured = remember { mutableStateOf<File?>(null) }
   var videoFile by remember {
     mutableStateOf<File?>(null)
   }
   var videoUri by remember {
     mutableStateOf<Uri?>(null)
   }
+
+  val captureVideoLauncher = rememberLauncherForActivityResult(
+    contract = ActivityResultContracts.CaptureVideo()) { captured ->
+    if (captured) {
+      println("Video captured . Uri = $videoCaptured")
+      imageDone = true
+      Toast.makeText(context,"Video Added successfully", Toast.LENGTH_SHORT).show()
+    } else {
+      //REMOVE THE CREATED FILE IF VIDEO IS NOT TAKEN
+      val file = File(videoFile!!.path)
+      file.delete()
+      val updatedList = appState.productDetailsSelectedVideoUris.subList(0,appState.productDetailsSelectedVideoUris.size-1)
+      selectedVideoUris = updatedList
+      customViewModel.onVideoSelected(selectedVideoUris)
+      videoCaptured.value?.delete()
+      videoCaptured.value = null
+    }
+  }
+
 
   Column(
     Modifier
@@ -207,8 +220,11 @@ fun Content(
           .background(Color.Transparent)
           .align(Alignment.Start),
         onClick = {
+          // Check if videoFile is null or if the file does not exist
           videoFile = context.createVideoFile()
+          Log.d("Video File", videoFile!!.absolutePath)
           videoUri = videoFile?.getUri(context = context)
+          Log.d("Video Uri", videoUri.toString())
           selectedVideoUris = appState.productDetailsSelectedVideoUris + videoUri!!
           customViewModel.onVideoSelected(selectedVideoUris)
           captureVideoLauncher.launch(videoUri)

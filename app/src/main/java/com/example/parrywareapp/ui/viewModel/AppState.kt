@@ -27,7 +27,7 @@ data class AppState(
   val productDetailsSelectedImageUris: List<Uri> = listOf(),
   val productDetailsSelectedVideoUris: List<Uri> = listOf(),
   val productCategoryDetails: ProductCategoryDetails = ProductCategoryDetails(),
-  val complaintDetails: ComplaintDetails = ComplaintDetails(),
+  val complaintDetails: FetchComplaintDetailsApiResponse = FetchComplaintDetailsApiResponse(),
   val serviceCallWorkDetails: ServiceCallWorkDetails = ServiceCallWorkDetails(),
   val serviceCallVisitDetails: ServiceCallVisitDetails = ServiceCallVisitDetails(),
   val userCurrentLocation: Location? = null,

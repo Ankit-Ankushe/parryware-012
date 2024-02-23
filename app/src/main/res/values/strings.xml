@@ -82,5 +82,7 @@
     <string name="customer_complaint_history">Customer Complaint History</string>
     <string name="customer_details">Customer Details</string>
     <string name="plumber_name">Plumber Name</string>
+    <string name="warranty_portal">Warranty Portal</string>
+    <string name="crm">CRM</string>
 
 </resources>

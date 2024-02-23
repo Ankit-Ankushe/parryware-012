@@ -372,6 +372,7 @@ class CustomViewModel : ViewModel() {
                         newState
                     }
                     callback(true)
+                    Log.d("complaint details",response.toString())
                 }
             } else {
                 callback(false)
