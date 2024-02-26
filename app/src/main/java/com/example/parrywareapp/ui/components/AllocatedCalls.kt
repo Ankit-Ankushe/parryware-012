@@ -31,12 +31,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import com.example.parrywareapp.R
 import com.example.parrywareapp.models.Call
+import com.google.android.gms.location.FusedLocationProviderClient
+import com.google.android.gms.location.LocationCallback
 
 @Composable
 fun AllocatedCalls(
   customViewModel: CustomViewModel,
   navController: NavHostController,
-  context: Context
+  context: Context,
 ) {
   val appState by customViewModel._stateFlow.collectAsState()
   var showLoader by remember { mutableStateOf(false) }

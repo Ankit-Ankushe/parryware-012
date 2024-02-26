@@ -162,7 +162,7 @@ fun VisitDetails(
     ) {
       Text(text = stringResource(R.string.warranty_status).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700, fontSize = 12.sp)
       Text(text = ":", Modifier.padding(20.dp, 0.dp), Grey900, fontWeight = FontWeight.W700, fontSize = 12.sp)
-      Row(modifier = Modifier.clickable { onDropDownArrowClicked("WARRANTY STATUS", listOf("In Warranty","Out Warranty")) }, horizontalArrangement = Arrangement.SpaceBetween
+      Row(modifier = Modifier.clickable { onDropDownArrowClicked("WARRANTY STATUS", listOf("In Warranty","Out Warranty","Standard Exemption")) }, horizontalArrangement = Arrangement.SpaceBetween
       ) {
         val text = selectedWarranty.takeIf { it.isNotEmpty() }?.toUpperCase() ?: "-SELECT-"
         Text(text = text, Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91, 166, 224)), fontWeight = FontWeight.W700, fontSize = 12.sp)

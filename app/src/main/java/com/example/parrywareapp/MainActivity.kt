@@ -36,6 +36,7 @@ class MainActivity : ComponentActivity() {
     private lateinit var fusedLocationClient: FusedLocationProviderClient
     private val locationCallback = object : LocationCallback() {
         override fun onLocationResult(locationResult: LocationResult) {
+
             location= locationResult.lastLocation
             viewModel.updateUserCurrentLocation(location!!)
             Log.d("Got location:", "Latitude: ${location!!.latitude}, Longitude: ${location!!.longitude}")
@@ -71,6 +72,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colors.background
                 ) {
+
                     AppScreen(this@MainActivity, fusedLocationClient = fusedLocationClient,
                         locationCallback = locationCallback
                     )

@@ -23,6 +23,7 @@ import androidx.navigation.NavHostController
 import com.example.parrywareapp.R
 import com.example.parrywareapp.ui.components.GetLocation
 import com.example.parrywareapp.ui.components.ShowAlertDialog
+import com.example.parrywareapp.ui.components.getFileLocationFromUri
 import com.example.parrywareapp.ui.components.serviceCallForm1.*
 import com.example.parrywareapp.ui.theme.ButtonColor
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
@@ -51,6 +52,10 @@ fun ServiceCallForm1(
   var navigateForm2ByVisitDetails = false
   var navigateForm2ByWorkDetails = false
   fun onNextButtonClicked(){
+    val fileLocations = appState.productDetailsSelectedImageUris.forEach {
+      val filePath = getFileLocationFromUri(context,it)
+      Log.d("Locations",filePath.toString())
+    }
     nextButtonClicked.value = true
   }
   LaunchedEffect(nextButtonClicked.value) {

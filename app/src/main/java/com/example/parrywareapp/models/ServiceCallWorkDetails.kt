@@ -6,5 +6,5 @@ data class ServiceCallWorkDetails(
   val repairCode: String = "",
   val visitStatus: String = "",
   val remarks: String = "",
-  val travelledKm: Int = 0
+  val travelledKm: String = ""
 )

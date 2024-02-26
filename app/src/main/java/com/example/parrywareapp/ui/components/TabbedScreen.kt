@@ -22,19 +22,25 @@ import com.example.parrywareapp.ui.components.RevisitCalls
 import com.example.parrywareapp.ui.components.TabRowItem
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 import androidx.compose.runtime.collectAsState
+import com.google.android.gms.location.FusedLocationProviderClient
+import com.google.android.gms.location.LocationCallback
 
 @Composable
 fun TabbedScreen(
   customViewModel: CustomViewModel,
   navController: NavHostController,
   context: Context,
-  tabViewModel: TabViewModel // Add TabViewModel parameter
+  tabViewModel: TabViewModel
 ) {
   val appState by customViewModel._stateFlow.collectAsState()
   val selectedTabIndex by tabViewModel.selectedTabIndex
 
   val tabRowItems = listOf(
-    TabRowItem(title = stringResource(R.string.allocated_calls).toUpperCase(), screen = { AllocatedCalls(customViewModel, navController, context) }),
+    TabRowItem(title = stringResource(R.string.allocated_calls).toUpperCase(), screen = { AllocatedCalls(
+      customViewModel,
+      navController,
+      context
+    ) }),
     TabRowItem(title = stringResource(R.string.revisit_calls).toUpperCase(), screen = { RevisitCalls(customViewModel, navController, context) })
   )
   val tabs = tabRowItems

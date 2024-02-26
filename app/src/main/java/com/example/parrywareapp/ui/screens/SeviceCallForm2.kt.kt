@@ -102,7 +102,7 @@ fun ServiceCallForm2(
               val closedFormDetails = PostClosedCallRequestBody(
                 complaintId = selectedCall.ComplaintID.toInt(),
                 plumberId = appState.profileDetails.PlumberID.toInt(),
-                warrantyStatus = if (appState.serviceCallVisitDetails.warrantyStatus == "In Warranty") "T" else "F",
+                warrantyStatus = if (appState.serviceCallVisitDetails.warrantyStatus == "In Warranty") "T" else if(appState.serviceCallVisitDetails.warrantyStatus == "Out Warranty") "F" else "S",
                 noOfProducts =appState.serviceCallVisitDetails.noOfProducts.takeIf { it.isNotEmpty() }?.toInt() ?: 0,
                 brandType = appState.serviceCallVisitDetails.brandType,
                 purchaseDetails = appState.serviceCallVisitDetails.purchaseDetails,
@@ -114,7 +114,7 @@ fun ServiceCallForm2(
                 visitStatus = "Closed",
                 promoCode = selectedCall.PromoCode,
                 remarks = appState.serviceCallWorkDetails.remarks,
-                travelledKm = appState.serviceCallWorkDetails.travelledKm,
+                travelledKm = appState.serviceCallWorkDetails.travelledKm.takeIf { it.isNotEmpty() }?.toInt() ?: 0,
                 labourBillNo = billNos[0],
                 labourAmount = billAmounts[0].takeIf { it.isNotEmpty() }?.toInt() ?: 0,
                 productBillNo = billNos[1],

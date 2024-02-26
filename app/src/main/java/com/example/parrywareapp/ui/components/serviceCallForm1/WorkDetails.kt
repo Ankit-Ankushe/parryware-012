@@ -79,9 +79,11 @@ fun WorkDetails(
   val showImageDialog = remember { mutableStateOf(false) }
   val showSuccessDialog = remember { mutableStateOf(false) }
   val successMessage = remember { mutableStateOf("") }
-  var travelledKm by remember { mutableStateOf("") }
+  var travelledKm by remember { mutableStateOf(appState.serviceCallWorkDetails.travelledKm) }
   val alertMessage =  remember { mutableStateOf("") }
   var showAlertMessage = false
+
+  Log.d("travelled km",travelledKm)
 
 
   showVisitDetails.value = selectedVisitStatus === "Closed"
@@ -160,7 +162,7 @@ fun WorkDetails(
       if(selectedVisitStatus == "Revisit"){
         selectedCallDetails?.let { selectedCall->
           val revisitFormDetails = PostRevisitCallRequest(
-            complaintID = selectedCall.ComplaintID.toInt(), plumberID = appState.profileDetails.PlumberID.toInt(), warrantyStatus = if (selectedCall.WarrantyStatus == "In Warranty") "T" else "F", noOfProducts = selectedCall.NoofProducts.toInt(), brandType = selectedCall.BrandType, purchaseDetails = selectedCall.PurchaseDetails, visitDate = convertDateToMMDDYYYY(getTodaysDate()), productChange = productChange, defect = defectId, repair = repairId, imgUrl = "", visitStatus = selectedVisitStatus, promoCode = selectedCall.PromoCode, remarks = remarks, imageNames = arrayOf(""), imageNamesProduct = arrayOf(""),travelledKm = travelledKm.toInt())
+            complaintID = selectedCall.ComplaintID.toInt(), plumberID = appState.profileDetails.PlumberID.toInt(), warrantyStatus = if (selectedCall.WarrantyStatus == "In Warranty") "T" else if(selectedCall.WarrantyStatus =="Out Warranty") "F" else "S", noOfProducts = selectedCall.NoofProducts.toInt(), brandType = selectedCall.BrandType, purchaseDetails = selectedCall.PurchaseDetails, visitDate = convertDateToMMDDYYYY(getTodaysDate()), productChange = productChange, defect = defectId, repair = repairId, imgUrl = "", visitStatus = selectedVisitStatus, promoCode = selectedCall.PromoCode, remarks = remarks, imageNames = arrayOf(""), imageNamesProduct = arrayOf(""),travelledKm = travelledKm.toInt())
           Log.d("revisit form details",revisitFormDetails.toString())
           customViewModel.postRevisitCall(revisitFormDetails!!){
             if(it){ customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt()){
@@ -196,13 +198,13 @@ fun WorkDetails(
   //IF NEXT BUTTON CLICKED MEANS VISIT STATUS = CLOSED
   //WE HAVE NOT ADDED IMAGE FILES HERE BECAUSE WE HAVE IT IN OTHER APP STATE
   if(nextButtonClicked.value){
-    if(travelledKm.isNotEmpty()){
-      customViewModel.onServiceCallWorkDetailsEdit(productChange, selectedDefectCode, selectedRepairCode, selectedVisitStatus, remarks, travelledKm.toInt())
+    if(travelledKm.isNotEmpty() && travelledKm.toInt() > 0){
+      customViewModel.onServiceCallWorkDetailsEdit(productChange, selectedDefectCode, selectedRepairCode, selectedVisitStatus, remarks, travelledKm)
     }
-    if(travelledKm.isEmpty()){
+    if(travelledKm.isEmpty()&& travelledKm.toInt() <= 0){
       nextButtonClicked.value =false
       navigateToForm2.value = false
-      alertMessage.value = "Add travelled KM"
+      alertMessage.value = "Add travelled KM and it can't be ZERO"
       showAlertMessage = true
     }else{
       navigateToForm2.value = true
@@ -318,9 +320,10 @@ fun WorkDetails(
         BasicTextField(
           modifier = Modifier.clip(RoundedCornerShape(50.dp)).border(1.dp, Grey700, RoundedCornerShape(50.dp)).padding(10.dp).background(Color.White, MaterialTheme.shapes.small).fillMaxWidth(),
           value = travelledKm, onValueChange = {newValue ->
-            if (newValue.matches("^[0-9]+\$".toRegex())) {
+            if (newValue.matches("^[0-9]+\$".toRegex()) || newValue.isEmpty()) {
               travelledKm = newValue
-            }}, singleLine = true, textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 14.sp,),
+            }
+                                               }, singleLine = true, textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 14.sp,),
           keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
         )
       }
