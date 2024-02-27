@@ -1,11 +1,10 @@
 package com.example.parrywareapp.data
 
 import com.example.parrywareapp.models.apiResponse.*
+import okhttp3.MultipartBody
+import okhttp3.RequestBody
 import retrofit2.Response
-import retrofit2.http.Body
-import retrofit2.http.GET
-import retrofit2.http.POST
-import retrofit2.http.Path
+import retrofit2.http.*
 import javax.inject.Singleton
 
 
@@ -53,7 +52,7 @@ public interface ApiInterface {
     suspend fun postRescheduledCall(
         @Body requestBody: ReschedulingRequestBody
     ): Response<String>
-    @GET("/api/ComplaintDetails/GetComplaintDetail/{complaintId}")
+    @GET("/api/ComplaintDetails/GetClosedComplaintDetail/{complaintId}")
     suspend fun getClosedCallDetails(@Path("complaintId") complaintId: Long):Response<FetchClosedComplaintDetailsApiResponse>
 
     @POST("/api/ClosedCalls/getNewClosedCalls")
@@ -64,6 +63,14 @@ public interface ApiInterface {
     @GET("/api/ComplaintHistory/GetCustomerComplaintHistory/{complaintId}")
     suspend fun getCustomerComplaintHistory(@Path("complaintId") complaintId: Long):Response<FetchCustomerComplaintHistoryApiResponse>
 
+    @Multipart
+    @POST("/api/StoreUploadImages/UploadFile")
+    suspend fun uploadFile(
+        @Part file: MultipartBody.Part?,
+        @Part("ComplaintId") complaintId: RequestBody?,
+        @Part("plumberId") plumberId: RequestBody?,
+        @Part("fileFrom") fileFrom: RequestBody?
+    ): Response<String>
 }
 
 object ApiInterfaceFactory {

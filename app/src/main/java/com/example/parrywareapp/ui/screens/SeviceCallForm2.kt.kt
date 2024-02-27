@@ -29,6 +29,9 @@ import com.example.parrywareapp.ui.theme.ButtonColor
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationCallback
+import kotlinx.coroutines.MainScope
+import java.text.SimpleDateFormat
+import java.util.*
 
 @Composable
 fun ServiceCallForm2(
@@ -155,6 +158,24 @@ fun ServiceCallForm2(
               )
               Log.d("closed form detail",closedFormDetails.toString())
               submitClicked.value = false
+              appState.productDetailsSelectedImageUris.forEachIndexed {count,it ->
+                val timestamp = SimpleDateFormat("yyyyMMdd_HHmmssSSS", Locale.getDefault()).format(
+                  Date()
+                )
+                customViewModel.uploadFiles(MainScope(), createFileInDataDir(context,"ProDelImg_$timestamp",it)!!,selectedCall.ComplaintID,appState.profileDetails.PlumberID,"product",context,"ProDelImg_$timestamp")
+              }
+              appState.productDetailsSelectedVideoUris.forEachIndexed { index, uri ->
+                val timestamp = SimpleDateFormat("yyyyMMdd_HHmmssSSS", Locale.getDefault()).format(
+                  Date()
+                )
+                customViewModel.uploadFiles(MainScope(), createFileInDataDir(context,"ProDelVid_$timestamp",uri)!!,selectedCall.ComplaintID,appState.profileDetails.PlumberID,"product",context,"ProDelVid_$timestamp")
+              }
+              appState.purchaseDetailsSelectedImageUris.forEachIndexed { index, uri ->
+                val timestamp = SimpleDateFormat("yyyyMMdd_HHmmssSSS", Locale.getDefault()).format(
+                  Date()
+                )
+                customViewModel.uploadFiles(MainScope(), createFileInDataDir(context,"PurDelImg_$timestamp",uri)!!,selectedCall.ComplaintID,appState.profileDetails.PlumberID,"bill",context,"PurDelImg_$timestamp")
+              }
               customViewModel.postClosedCall(closedFormDetails){
                 if(it){ customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt()){
                     if(it){

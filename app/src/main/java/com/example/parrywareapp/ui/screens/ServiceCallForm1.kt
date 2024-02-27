@@ -70,6 +70,32 @@ fun ServiceCallForm1(
   if(showAlert.value){
     ShowAlertDialog(message = alertMessage.value, context = context, onDismiss = { showAlert.value = false })
   }
+
+  val selectedCallDetails = appState.complaintDetails
+
+  //BILL DETAILS CRM FILES
+  val oldBillsCrm = if(selectedCallDetails.CallImagesCrm[0].Message.isNullOrEmpty()){selectedCallDetails.CallImagesCrm}else{
+    emptyList()
+  } +if(selectedCallDetails.CallImagesCrmBill[0].Message.isNullOrEmpty()){selectedCallDetails.CallImagesCrmBill}else{
+    emptyList()}  + if(selectedCallDetails.CallImagesCrmVideos[0].Message.isNullOrEmpty()){
+    selectedCallDetails.CallImagesCrmVideos
+  }else{
+    emptyList()
+  }
+  //CALL IMAGE CRM OLD BILLS
+  val oldBills = if(selectedCallDetails.CallImagesCrmOldBill[0].Message.isNullOrEmpty()){
+    selectedCallDetails.CallImagesCrmOldBill
+  }else{
+    emptyList()
+  }
+  //WARRANTY PORTAL FILES
+  val warrantyPortalBills = if(selectedCallDetails.CallImagesWP[0].Message.isNullOrEmpty()){
+    selectedCallDetails.CallImagesWP
+  }else{
+    emptyList()
+  }
+
+
   Column(
     modifier = Modifier
       .fillMaxSize()
@@ -81,11 +107,11 @@ fun ServiceCallForm1(
     Spacer(modifier = Modifier.height(20.dp))
     ComplaintDetails(customViewModel)
     Spacer(modifier = Modifier.height(20.dp))
-    BillDetails(customViewModel,context)
+    BillDetails(customViewModel,context,oldBillsCrm)
     Spacer(modifier = Modifier.height(20.dp))
-    OldBillsDetails(customViewModel,context)
+    OldBillsDetails(customViewModel,context,oldBills)
     Spacer(modifier = Modifier.height(20.dp))
-    WarrantyPortal(customViewModel,context)
+    WarrantyPortal(customViewModel,context,warrantyPortalBills)
     Spacer(modifier = Modifier.height(20.dp))
     if(showVisitDetails.value){
       VisitDetails(customViewModel,context,nextButtonClicked,navigateToForm2VisitDetails) {

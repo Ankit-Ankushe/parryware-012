@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
 import com.example.parrywareapp.R
+import com.example.parrywareapp.data.ApiInterfaceFactory
 import com.example.parrywareapp.data.PostCancelledCallRequest
 import com.example.parrywareapp.data.PostRevisitCallRequest
 import com.example.parrywareapp.openVideoPlayer
@@ -47,6 +48,18 @@ import com.example.parrywareapp.ui.components.dialogs.ImageDialog
 import com.example.parrywareapp.ui.components.dialogs.ShowSuccessDialog
 import com.example.parrywareapp.ui.theme.*
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.launch
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.MultipartBody
+import okhttp3.RequestBody.Companion.asRequestBody
+import okhttp3.RequestBody.Companion.toRequestBody
+import java.io.File
+import java.text.SimpleDateFormat
+import java.util.*
+
+private val retrofit = ApiInterfaceFactory.instance
 
 @SuppressLint("SuspiciousIndentation")
 @RequiresApi(Build.VERSION_CODES.S)
@@ -163,7 +176,15 @@ fun WorkDetails(
         selectedCallDetails?.let { selectedCall->
           val revisitFormDetails = PostRevisitCallRequest(
             complaintID = selectedCall.ComplaintID.toInt(), plumberID = appState.profileDetails.PlumberID.toInt(), warrantyStatus = if (selectedCall.WarrantyStatus == "In Warranty") "T" else if(selectedCall.WarrantyStatus =="Out Warranty") "F" else "S", noOfProducts = selectedCall.NoofProducts.toInt(), brandType = selectedCall.BrandType, purchaseDetails = selectedCall.PurchaseDetails, visitDate = convertDateToMMDDYYYY(getTodaysDate()), productChange = productChange, defect = defectId, repair = repairId, imgUrl = "", visitStatus = selectedVisitStatus, promoCode = selectedCall.PromoCode, remarks = remarks, imageNames = arrayOf(""), imageNamesProduct = arrayOf(""),travelledKm = travelledKm.toInt())
-          Log.d("revisit form details",revisitFormDetails.toString())
+          appState.productDetailsSelectedImageUris.forEachIndexed {count,it ->
+            val timestamp = SimpleDateFormat("yyyyMMdd_HHmmssSSS", Locale.getDefault()).format(Date())
+            customViewModel.uploadFiles(MainScope(), createFileInDataDir(context,"ProDelImg_$timestamp",it)!!,selectedCall.ComplaintID,appState.profileDetails.PlumberID,"product",context,"ProDelImg_$timestamp")
+          }
+          appState.productDetailsSelectedVideoUris.forEachIndexed { count, uri ->
+            val timestamp = SimpleDateFormat("yyyyMMdd_HHmmssSSS", Locale.getDefault()).format(Date())
+            customViewModel.uploadFiles(MainScope(), createFileInDataDir(context,"ProDelVid_$timestamp",uri)!!,selectedCall.ComplaintID,appState.profileDetails.PlumberID,"product",context,"ProDelVid_$timestamp")
+          }
+
           customViewModel.postRevisitCall(revisitFormDetails!!){
             if(it){ customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt()){
               if(it){
@@ -198,10 +219,10 @@ fun WorkDetails(
   //IF NEXT BUTTON CLICKED MEANS VISIT STATUS = CLOSED
   //WE HAVE NOT ADDED IMAGE FILES HERE BECAUSE WE HAVE IT IN OTHER APP STATE
   if(nextButtonClicked.value){
-    if(travelledKm.isNotEmpty() && travelledKm.toInt() > 0){
+    if(travelledKm.isNotEmpty() || travelledKm.toInt() > 0){
       customViewModel.onServiceCallWorkDetailsEdit(productChange, selectedDefectCode, selectedRepairCode, selectedVisitStatus, remarks, travelledKm)
     }
-    if(travelledKm.isEmpty()&& travelledKm.toInt() <= 0){
+    if(travelledKm.isEmpty() || travelledKm.toInt() <= 0){
       nextButtonClicked.value =false
       navigateToForm2.value = false
       alertMessage.value = "Add travelled KM and it can't be ZERO"
@@ -301,7 +322,12 @@ fun WorkDetails(
       Row(modifier = Modifier.height(40.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween
       ) {
         BasicTextField(
-          modifier = Modifier.clip(RoundedCornerShape(50.dp)).border(1.dp, Grey700, RoundedCornerShape(50.dp)).padding(10.dp).background(Color.White, MaterialTheme.shapes.small).fillMaxWidth(),
+          modifier = Modifier
+            .clip(RoundedCornerShape(50.dp))
+            .border(1.dp, Grey700, RoundedCornerShape(50.dp))
+            .padding(10.dp)
+            .background(Color.White, MaterialTheme.shapes.small)
+            .fillMaxWidth(),
           value = remarks,
           onValueChange = { remarks = it },
           singleLine = true,
@@ -318,7 +344,12 @@ fun WorkDetails(
       Row(modifier = Modifier.height(40.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween
       ) {
         BasicTextField(
-          modifier = Modifier.clip(RoundedCornerShape(50.dp)).border(1.dp, Grey700, RoundedCornerShape(50.dp)).padding(10.dp).background(Color.White, MaterialTheme.shapes.small).fillMaxWidth(),
+          modifier = Modifier
+            .clip(RoundedCornerShape(50.dp))
+            .border(1.dp, Grey700, RoundedCornerShape(50.dp))
+            .padding(10.dp)
+            .background(Color.White, MaterialTheme.shapes.small)
+            .fillMaxWidth(),
           value = travelledKm, onValueChange = {newValue ->
             if (newValue.matches("^[0-9]+\$".toRegex()) || newValue.isEmpty()) {
               travelledKm = newValue

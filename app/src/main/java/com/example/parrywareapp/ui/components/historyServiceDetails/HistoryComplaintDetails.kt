@@ -77,6 +77,13 @@ fun HistoryComplaintDetails(customViewModel: CustomViewModel) {
       Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
       Row(Modifier.fillMaxWidth(),verticalAlignment = Alignment.CenterVertically
       ) {
+        Text(text = stringResource(R.string.travelled_km).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
+        Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
+        Text(text = selectedCall.TravelledKM.toUpperCase(), Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
+      }
+      Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
+      Row(Modifier.fillMaxWidth(),verticalAlignment = Alignment.CenterVertically
+      ) {
         Text(text = stringResource(R.string.mobile_number).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
         Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
         Text(text = selectedCall.TelephoneNo.toUpperCase(), Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)

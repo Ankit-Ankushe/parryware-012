@@ -10,7 +10,7 @@ data class FetchComplaintDetailsApiResponse(
   val CallImagesAppVideo: List<CallImage> = emptyList(),
   val CallImagesCrm: List<CallImage> = emptyList(),
   val CallImagesCrmBill: List<CallImage> = emptyList(),
-  val CallImagesCrmOldBill: List<CallImage> = emptyList(),
+  val CallImagesCrmOldBill: List<CallImageCrmOldBill> = emptyList(),
   val CallImagesCrmVideos: List<CallImage> = emptyList(),
   val CallImagesWP: List<CallImage> = emptyList()
 )

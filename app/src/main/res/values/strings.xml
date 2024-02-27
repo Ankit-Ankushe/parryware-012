@@ -26,6 +26,20 @@
     <string name="ccc_name">CCC Name (Assignee)</string>
     <string name="status">Status</string>
     <string name="completed_date">Completed Date</string>
+    <string name="revisit_date">Re-visit Date</string>
+    <string name="end_date">End Date</string>
+    <string name="repair_description">Repair Description</string>
+    <string name="defect_name">Defect Name</string>
+    <string name="labour_bill_no">Labour Bill No</string>
+    <string name="labour_bill_amt">Labour Bill Amount</string>
+    <string name="product_bill_no">Product Bill No</string>
+    <string name="product_bill_amt">Product Bill Amount</string>
+    <string name="spares_bill_no">Spares Bill No</string>
+    <string name="spares_bill_amt">Spares Bill Amount</string>
+    <string name="ccc_expenses_bill_no">CCC Expenses Bill No</string>
+    <string name="ccc_expenses_bill_amt">CCC Expenses Bill Amount</string>
+    <string name="others_bill_no">Others Bill No</string>
+    <string name="others_bill_amt">Others Bill Amount</string>
     <!--    Help    -->
     <string name="dashboard">Dashboard</string>
     <string name="closed_calls">Closed/Reschedule Calls</string>
@@ -84,5 +98,6 @@
     <string name="plumber_name">Plumber Name</string>
     <string name="warranty_portal">Warranty Portal</string>
     <string name="crm">CRM</string>
+    <string name="app">App</string>
 
 </resources>

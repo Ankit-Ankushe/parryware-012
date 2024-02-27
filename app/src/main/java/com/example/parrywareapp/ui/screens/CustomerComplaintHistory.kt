@@ -5,6 +5,7 @@ import android.graphics.Color.rgb
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.Divider
 import androidx.compose.material.Icon
 import androidx.compose.material.Text
 import androidx.compose.material.icons.Icons
@@ -138,14 +139,14 @@ fun ExpandedContent(complaint: ComplaintDetail) {
       Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
       Text(text = complaint.ComplaintDate, Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
     }
-    Spacer(modifier = Modifier.height(10.dp))
+    Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
     Row(Modifier.fillMaxWidth(),verticalAlignment = Alignment.CenterVertically
     ) {
       Text(text = stringResource(R.string.visit_date).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
       Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
       Text(text = complaint.VisitDate, Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
     }
-    Spacer(modifier = Modifier.height(10.dp))
+    Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
     Row(Modifier.fillMaxWidth(),verticalAlignment = Alignment.CenterVertically
     ) {
       Text(text = stringResource(R.string.completed_date).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
@@ -153,21 +154,21 @@ fun ExpandedContent(complaint: ComplaintDetail) {
       Text(text = complaint.CompletedDate, Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
     }
     // DATE FORMAT HERE IS "02 FEB 2022" LIKE THIS
-    Spacer(modifier = Modifier.height(10.dp))
+    Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
     Row(Modifier.fillMaxWidth(),verticalAlignment = Alignment.CenterVertically
     ) {
       Text(text = stringResource(R.string.visit_status).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
       Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
       Text(text = complaint.Status, Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
     }
-    Spacer(modifier = Modifier.height(10.dp))
+    Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
     Row(Modifier.fillMaxWidth(),verticalAlignment = Alignment.CenterVertically
     ) {
       Text(text = stringResource(R.string.remarks).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
       Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
       Text(text = complaint.VisitRemarks, Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
     }
-    Spacer(modifier = Modifier.height(10.dp))
+    Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
     Row(Modifier.fillMaxWidth(),verticalAlignment = Alignment.CenterVertically
     ) {
       Text(text = stringResource(R.string.plumber_name).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)

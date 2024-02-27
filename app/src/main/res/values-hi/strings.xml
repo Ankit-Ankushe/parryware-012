@@ -84,5 +84,20 @@
     <string name="plumber_name">प्लम्बर का नाम</string>
     <string name="warranty_portal">वारंटी पोर्टल</string>
     <string name="crm">सीआरएम</string>
+    <string name="app">अनुप्रयोग</string>
+    <string name="revisit_date">" पुनरीक्षण तिथि"</string>
+    <string name="end_date">अंतिम तिथि</string>
+    <string name="repair_description">" मरम्मत विवरण"</string>
+    <string name="defect_name">दोष नाम</string>
+    <string name="labour_bill_no">" लेबर बिल नं"</string>
+    <string name="labour_bill_amt">" लेबर बिल राशि"</string>
+    <string name="product_bill_no">उत्पाद बिल नं</string>
+    <string name="product_bill_amt">उत्पाद बिल राशि</string>
+    <string name="spares_bill_no">अतिरिक्त बिल नं</string>
+    <string name="spares_bill_amt">अतिरिक्त बिल राशि</string>
+    <string name="ccc_expenses_bill_no">सीसीसी व्यय बिल नं</string>
+    <string name="ccc_expenses_bill_amt">सीसीसी व्यय बिल राशि</string>
+    <string name="others_bill_no">अन्य बिल नं</string>
+    <string name="others_bill_amt">अन्य बिल राशि</string>
 
 </resources>

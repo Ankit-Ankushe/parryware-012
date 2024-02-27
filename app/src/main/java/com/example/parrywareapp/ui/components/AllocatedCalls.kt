@@ -94,8 +94,7 @@ fun AllocatedCalls(
     ShowAlertDialog(message = "You are not under 500meter from the customer location", context = context, onDismiss = { showDistanceAlert = false })
   }
   Column(modifier = Modifier.padding(bottom = 20.dp) ,verticalArrangement = Arrangement.Center,horizontalAlignment = Alignment.CenterHorizontally) {
-    if (appState.showLoader) { ShowLoader()
-    } else { if (appState.allocatedCalls.isEmpty()) { NoData()
+    if (appState.showLoader) { ShowLoader() } else { if (appState.allocatedCalls.isEmpty()) { NoData()
       } else {
         LazyColumn(modifier = Modifier.fillMaxHeight(0.91f)
         ) {

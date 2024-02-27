@@ -2,7 +2,6 @@ package com.example.parrywareapp.ui.components.serviceCallForm1
 
 import android.content.Context
 import android.net.Uri
-import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -20,6 +19,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.parrywareapp.R
+import com.example.parrywareapp.models.apiResponse.CallImage
 import com.example.parrywareapp.openImageViewer
 import com.example.parrywareapp.openPdfViewer
 import com.example.parrywareapp.openVideoPlayer
@@ -29,14 +29,12 @@ import com.example.parrywareapp.ui.theme.Blue700
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 
 @Composable
-fun WarrantyPortal(customViewModel: CustomViewModel, context: Context) {
+fun WarrantyPortal(
+  customViewModel: CustomViewModel,
+  context: Context,
+  oldBills: List<CallImage>
+) {
   val appState by customViewModel._stateFlow.collectAsState()
-  val selectedCallDetails = appState.complaintDetails
-  val oldBills = if(selectedCallDetails.CallImagesWP[0].Message.isNullOrEmpty()){
-    selectedCallDetails.CallImagesWP
-  }else{
-    emptyList()
-  }
 
   val (selectedPreviewUri,setSelectedPreviewUri) = remember { mutableStateOf<String?>(null) }
   val showImageDialog = remember { mutableStateOf(false) }

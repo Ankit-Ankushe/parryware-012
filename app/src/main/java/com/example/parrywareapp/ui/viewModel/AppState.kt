@@ -3,6 +3,7 @@ package com.example.parrywareapp.ui.viewModel
 import android.location.Location
 import android.net.Uri
 import com.example.parrywareapp.models.*
+import com.example.parrywareapp.models.ProductCategoryDetails
 import com.example.parrywareapp.models.apiResponse.*
 
 data class AppState(

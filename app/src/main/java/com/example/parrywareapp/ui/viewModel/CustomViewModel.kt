@@ -1,5 +1,6 @@
 package com.example.parrywareapp.ui.viewModel
 
+import android.content.Context
 import android.location.Location
 import android.net.Uri
 import android.util.Log
@@ -7,12 +8,21 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.parrywareapp.data.*
 import com.example.parrywareapp.models.*
+import com.example.parrywareapp.ui.components.deleteFileFromDataDir
 import com.google.gson.GsonBuilder
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.MultipartBody
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.RequestBody.Companion.asRequestBody
+import okhttp3.RequestBody.Companion.toRequestBody
+import java.io.File
 
 
 class CustomViewModel : ViewModel() {
@@ -31,6 +41,7 @@ class CustomViewModel : ViewModel() {
             newState
         }
     }
+
     fun updateUserCurrentLocation(currentLocation: Location) {
         _uiState.update { currentState: AppState ->
             val newState = currentState.copy(
@@ -40,7 +51,7 @@ class CustomViewModel : ViewModel() {
         }
     }
 
-    fun onCallSelected(call:Call){
+    fun onCallSelected(call: Call) {
         _uiState.update { currentState: AppState ->
             val newState = currentState.copy(
                 selectedCall = call
@@ -48,22 +59,23 @@ class CustomViewModel : ViewModel() {
             newState
         }
     }
+
     fun onImageSelected(sourceButton: String, selectedImageUris: List<Uri>) {
-        if(sourceButton == "Purchase Details"){
+        if (sourceButton == "Purchase Details") {
             _uiState.update { currentState: AppState ->
                 val newState = currentState.copy(
                     purchaseDetailsSelectedImageUris = selectedImageUris
                 )
                 newState
             }
-        }else if(sourceButton == "Product Details"){
+        } else if (sourceButton == "Product Details") {
             _uiState.update { currentState: AppState ->
                 val newState = currentState.copy(
                     productDetailsSelectedImageUris = selectedImageUris
                 )
                 newState
             }
-        }else if(sourceButton == "Dashboard"){
+        } else if (sourceButton == "Dashboard") {
             _uiState.update { currentState: AppState ->
                 val newState = currentState.copy(
                     purchaseDetailsSelectedImageUris = listOf(),
@@ -73,7 +85,8 @@ class CustomViewModel : ViewModel() {
             }
         }
     }
-    fun onVideoSelected(selectedVideoUris: List<Uri>){
+
+    fun onVideoSelected(selectedVideoUris: List<Uri>) {
         _uiState.update { currentState: AppState ->
             val newState = currentState.copy(
                 productDetailsSelectedVideoUris = selectedVideoUris
@@ -81,8 +94,13 @@ class CustomViewModel : ViewModel() {
             newState
         }
     }
-    fun onProductCategoryDetailsEdit(productCategory:String, qty: Int? = null, remark: String? = null ){
-        if(productCategory == ""){
+
+    fun onProductCategoryDetailsEdit(
+        productCategory: String,
+        qty: Int? = null,
+        remark: String? = null
+    ) {
+        if (productCategory == "") {
             _uiState.update { currentState: AppState ->
                 val newState = currentState.copy(
                     productCategoryDetails = ProductCategoryDetails()
@@ -91,7 +109,15 @@ class CustomViewModel : ViewModel() {
             }
         }
     }
-    fun onServiceCallWorkDetailsEdit(productChange : String, defectCode : String, repairCode : String, visitStatus:String, remarks : String,travelledKm:String){
+
+    fun onServiceCallWorkDetailsEdit(
+        productChange: String,
+        defectCode: String,
+        repairCode: String,
+        visitStatus: String,
+        remarks: String,
+        travelledKm: String
+    ) {
         _uiState.update { currentState: AppState ->
             val newState = currentState.copy(
                 serviceCallWorkDetails = ServiceCallWorkDetails(
@@ -106,7 +132,13 @@ class CustomViewModel : ViewModel() {
             newState
         }
     }
-    fun onServiceCallVisitDetailsEdit(purchaseDetails : String, brandType : String, noOfProducts : String, warrantyStatus:String){
+
+    fun onServiceCallVisitDetailsEdit(
+        purchaseDetails: String,
+        brandType: String,
+        noOfProducts: String,
+        warrantyStatus: String
+    ) {
         _uiState.update { currentState: AppState ->
             val newState = currentState.copy(
                 serviceCallVisitDetails = ServiceCallVisitDetails(
@@ -119,6 +151,7 @@ class CustomViewModel : ViewModel() {
             newState
         }
     }
+
     //API CALL FUNCTIONS
     fun getProductCategories() {
         viewModelScope.launch {
@@ -171,14 +204,14 @@ class CustomViewModel : ViewModel() {
         }
     }
 
-    fun getOTP(mobileNo: Long){
+    fun getOTP(mobileNo: Long) {
         viewModelScope.launch {
             val response = retrofit.getOTP(mobileNo)
             val gson = GsonBuilder().setPrettyPrinting().create()
 
             if (response.isSuccessful) {
                 val otpResponse = response.body()?.ViewOTP?.get(0)?.OTP
-                Log.d("otp response",otpResponse.toString())
+                Log.d("otp response", otpResponse.toString())
                 if (otpResponse != null) {
                     _uiState.update { currentState: AppState ->
                         val newState = currentState.copy(
@@ -193,14 +226,14 @@ class CustomViewModel : ViewModel() {
         }
     }
 
-    fun validateOTP(mobileNo: Long,otp:String ,callback: (Boolean) -> Unit){
+    fun validateOTP(mobileNo: Long, otp: String, callback: (Boolean) -> Unit) {
         viewModelScope.launch {
-            val response = retrofit.validateOTP(mobileNo,otp)
+            val response = retrofit.validateOTP(mobileNo, otp)
             val gson = GsonBuilder().setPrettyPrinting().create()
 
             if (response.isSuccessful) {
                 val response = response.body()
-                if (response?.status == 200 && response?.Validation?.get(0)?.Message == "Successfull" ) {
+                if (response?.status == 200 && response?.Validation?.get(0)?.Message == "Successfull") {
                     callback(true)
                 } else {
                     callback(false)
@@ -211,7 +244,8 @@ class CustomViewModel : ViewModel() {
             }
         }
     }
-    fun getPlumberId(mobileNo: Long,callback: (Int) -> Unit){
+
+    fun getPlumberId(mobileNo: Long, callback: (Int) -> Unit) {
         viewModelScope.launch {
             val response = retrofit.getProfileDetails(mobileNo)
             val gson = GsonBuilder().setPrettyPrinting().create()
@@ -236,7 +270,7 @@ class CustomViewModel : ViewModel() {
         }
     }
 
-    fun getProfileDetails(mobileNo: Long){
+    fun getProfileDetails(mobileNo: Long) {
         viewModelScope.launch {
             val response = retrofit.getProfileDetails(mobileNo)
             val gson = GsonBuilder().setPrettyPrinting().create()
@@ -256,7 +290,8 @@ class CustomViewModel : ViewModel() {
             }
         }
     }
-    fun getAllocatedAndRevisitCalls(plumberId : Int,callback: (Boolean) -> Unit){
+
+    fun getAllocatedAndRevisitCalls(plumberId: Int, callback: (Boolean) -> Unit) {
 
         _uiState.update { currentState: AppState ->
             val newState = currentState.copy(
@@ -317,7 +352,7 @@ class CustomViewModel : ViewModel() {
             if (response.isSuccessful) {
                 val response = response.body()
                 if (response != null) {
-                    Log.d("History Details",response.toString())
+                    Log.d("History Details", response.toString())
                 }
                 if (response?.Status == 200) {
                     _uiState.update { currentState: AppState ->
@@ -336,7 +371,7 @@ class CustomViewModel : ViewModel() {
         }
     }
 
-    fun getDefectAndRepairCodes(){
+    fun getDefectAndRepairCodes() {
         viewModelScope.launch {
             val response = retrofit.getDefectAndRepairCodes()
             val gson = GsonBuilder().setPrettyPrinting().create()
@@ -357,7 +392,8 @@ class CustomViewModel : ViewModel() {
             }
         }
     }
-    fun getComplaintDetails(complaintId:Long,callback: (Boolean) -> Unit ){
+
+    fun getComplaintDetails(complaintId: Long, callback: (Boolean) -> Unit) {
         viewModelScope.launch {
             val response = retrofit.getComplaintDetails(complaintId)
             val gson = GsonBuilder().setPrettyPrinting().create()
@@ -367,12 +403,12 @@ class CustomViewModel : ViewModel() {
                 if (response?.status == 200) {
                     _uiState.update { currentState: AppState ->
                         val newState = currentState.copy(
-                           complaintDetails = response
+                            complaintDetails = response
                         )
                         newState
                     }
                     callback(true)
-                    Log.d("complaint details",response.toString())
+                    Log.d("complaint details", response.toString())
                 }
             } else {
                 callback(false)
@@ -381,31 +417,18 @@ class CustomViewModel : ViewModel() {
         }
     }
 
-    fun postRevisitCall(postRevisitCallsRequest: PostRevisitCallRequest,callback: (Boolean) -> Unit ){
-            viewModelScope.launch {
+    fun postRevisitCall(
+        postRevisitCallsRequest: PostRevisitCallRequest,
+        callback: (Boolean) -> Unit
+    ) {
+        viewModelScope.launch {
             val response = retrofit.postRevisitCall(postRevisitCallsRequest)
             val gson = GsonBuilder().setPrettyPrinting().create()
 
             if (response.isSuccessful) {
-                if(response.body() == "Successfull") {
+                if (response.body() == "Successfull") {
                     callback(true)
-                }else{
-                    callback(false)
-                }
-            } else {
-                callback(false)
-                Log.d("error response", "${response.errorBody()}")
-            }
-        }
-    }
-    fun postCancelledCall(postCancelledCall: PostCancelledCallRequest,callback: (Boolean) -> Unit){
-        viewModelScope.launch {
-            val response = retrofit.postCancelledCall(postCancelledCall)
-            val gson = GsonBuilder().setPrettyPrinting().create()
-            if (response.isSuccessful) {
-                if(response.body() == "Successfull"){
-                    callback(true)
-                }else{
+                } else {
                     callback(false)
                 }
             } else {
@@ -415,14 +438,37 @@ class CustomViewModel : ViewModel() {
         }
     }
 
-    fun postClosedCall(postClosedCallRequest: PostClosedCallRequestBody,callback: (Boolean) -> Unit){
+    fun postCancelledCall(
+        postCancelledCall: PostCancelledCallRequest,
+        callback: (Boolean) -> Unit
+    ) {
+        viewModelScope.launch {
+            val response = retrofit.postCancelledCall(postCancelledCall)
+            val gson = GsonBuilder().setPrettyPrinting().create()
+            if (response.isSuccessful) {
+                if (response.body() == "Successfull") {
+                    callback(true)
+                } else {
+                    callback(false)
+                }
+            } else {
+                callback(false)
+                Log.d("error response", "${response.errorBody()}")
+            }
+        }
+    }
+
+    fun postClosedCall(
+        postClosedCallRequest: PostClosedCallRequestBody,
+        callback: (Boolean) -> Unit
+    ) {
         viewModelScope.launch {
             val response = retrofit.postClosedCall(postClosedCallRequest)
             val gson = GsonBuilder().setPrettyPrinting().create()
             if (response.isSuccessful) {
-                if(response.body() == "Successfull"){
+                if (response.body() == "Successfull") {
                     callback(true)
-                }else{
+                } else {
                     callback(false)
                 }
             } else {
@@ -431,14 +477,18 @@ class CustomViewModel : ViewModel() {
             }
         }
     }
-    fun postRescheduledCall(postRescheduledCallRequest : ReschedulingRequestBody,callback: (Boolean) -> Unit){
+
+    fun postRescheduledCall(
+        postRescheduledCallRequest: ReschedulingRequestBody,
+        callback: (Boolean) -> Unit
+    ) {
         viewModelScope.launch {
             val response = retrofit.postRescheduledCall(postRescheduledCallRequest)
             val gson = GsonBuilder().setPrettyPrinting().create()
             if (response.isSuccessful) {
-                if(response.body() == "Successfull"){
+                if (response.body() == "Successfull") {
                     callback(true)
-                }else{
+                } else {
                     callback(false)
                 }
             } else {
@@ -447,7 +497,8 @@ class CustomViewModel : ViewModel() {
             }
         }
     }
-    fun getCustomerLatLongValues(complaintId:Long,callback: (lat:String,long:String) -> Unit ){
+
+    fun getCustomerLatLongValues(complaintId: Long, callback: (lat: String, long: String) -> Unit) {
         viewModelScope.launch {
             val response = retrofit.getComplaintDetails(complaintId)
             val gson = GsonBuilder().setPrettyPrinting().create()
@@ -462,15 +513,19 @@ class CustomViewModel : ViewModel() {
                         )
                         newState
                     }
-                    callback(response.Complaint[0].Customer_Latitude,response.Complaint[0].Customer_Longitude)
+                    callback(
+                        response.Complaint[0].Customer_Latitude,
+                        response.Complaint[0].Customer_Longitude
+                    )
                 }
             } else {
-                callback("","")
+                callback("", "")
                 Log.d("error response in get complaint details Api", "${response.errorBody()}")
             }
         }
     }
-    fun getClosedCallDetails(complaintId:Long,callback: (Boolean) -> Unit ){
+
+    fun getClosedCallDetails(complaintId: Long, callback: (Boolean) -> Unit) {
         viewModelScope.launch {
             val response = retrofit.getClosedCallDetails(complaintId)
             val gson = GsonBuilder().setPrettyPrinting().create()
@@ -478,7 +533,7 @@ class CustomViewModel : ViewModel() {
             if (response.isSuccessful) {
                 val response = response.body()
                 if (response?.status == 200) {
-                    Log.d("response Details",response.toString())
+                    Log.d("response Details", response.toString())
                     _uiState.update { currentState: AppState ->
                         val newState = currentState.copy(
                             selectedHistoryCallDetails = response
@@ -493,7 +548,8 @@ class CustomViewModel : ViewModel() {
             }
         }
     }
-    fun getCustomerComplaintHistory(complaintId: Long,callback: (Boolean) -> Unit){
+
+    fun getCustomerComplaintHistory(complaintId: Long, callback: (Boolean) -> Unit) {
         viewModelScope.launch {
             val response = retrofit.getCustomerComplaintHistory(complaintId)
             val gson = GsonBuilder().setPrettyPrinting().create()
@@ -501,18 +557,60 @@ class CustomViewModel : ViewModel() {
             if (response.isSuccessful) {
                 val response = response.body()
                 if (response?.Status == 200) {
-                    Log.d("response Details",response.toString())
+                    Log.d("response Details", response.toString())
                     _uiState.update { currentState: AppState ->
                         val newState = currentState.copy(
                             customerCallHistory = response.CallHistory[0]
                         )
                         newState
                     }
-                    if(response.CallHistory.isEmpty())callback(false)else callback(true)
+                    if (response.CallHistory.isEmpty()) callback(false) else callback(true)
                 }
             } else {
                 callback(false)
                 Log.d("error response in get complaint details Api", "${response.errorBody()}")
+            }
+        }
+    }
+
+    fun uploadFiles(
+        viewModelScope: CoroutineScope,
+        filePath: String,
+        complaintId: String,
+        plumberId: String,
+        fileFrom: String,
+        context: Context,
+        fileName: String
+    ) {
+        Log.d("file path", filePath)
+        val file = File(filePath)
+        val requestFile = file.asRequestBody("application/octet-stream".toMediaType())
+        val body = MultipartBody.Part.createFormData("file", file.name, requestFile)
+        val complaintIdBody = complaintId.toRequestBody("text/plain".toMediaType())
+        val plumberIdBody = plumberId.toRequestBody("text/plain".toMediaType())
+        val fileFromBody = fileFrom.toRequestBody("text/plain".toMediaType())
+
+        viewModelScope.launch {
+            try {
+                val response =
+                    retrofit.uploadFile(
+                        body,
+                        complaintIdBody,
+                        plumberIdBody,
+                        fileFromBody
+                    )
+                if (response.isSuccessful) {
+                    val responseString = response.body() ?: ""
+                    Log.d("Upload response 2", responseString)
+                    val done = deleteFileFromDataDir(context, fileName)
+                    if (done) {
+                        Log.d("file deleted", "deleted successfully")
+                    }
+                } else {
+                    Log.d("Upload response failed", "failed")
+                }
+            } catch (e: Exception) {
+                Log.e("error", e.toString())
             }
         }
     }

@@ -68,28 +68,6 @@ data class CallImage2(
     val imageName: String?
 )
 
-data class CallHistory(
-    val visitDate: String,
-    val visitRemarks: String,
-    val purchaseDetails: String,
-    val replacement: String,
-    val visitStatus: String,
-    val endDate: String,
-    val revisitDate: String,
-    val labourBillNo: String,
-    val labourBillAmt: String,
-    val productsBillNo: String,
-    val productsBillAmt: String,
-    val sparesBillNo: String,
-    val sparesBillAmt: String,
-    val ccExpensesBillNo: String,
-    val ccExpensesAmt: String,
-    val othersBillNo: String,
-    val othersBillAmt: String,
-    val defectName: String,
-    val repairName: String
-)
-
 data class OldCallHistoryDetail(
     val visitDate: String?,
     val visitRemarks: String?,
