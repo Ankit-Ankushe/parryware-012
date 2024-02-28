@@ -1,49 +1,51 @@
 package com.example.parrywareapp.ui.components
 
 import TabViewModel
+import android.os.Build
+import android.util.Range
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.*
 import androidx.compose.material.TabRowDefaults.tabIndicatorOffset
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.example.parrywareapp.R
-import com.example.parrywareapp.ui.theme.Grey100
-import com.example.parrywareapp.ui.theme.Grey200
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
+import java.time.LocalDate
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
-fun TabbedScreenHistory(customViewModel: CustomViewModel,navController: NavHostController,
-    tabViewModel: TabViewModel) {
+fun TabbedScreenHistory(
+    customViewModel: CustomViewModel, navController: NavHostController,
+    tabViewModel: TabViewModel,
+    selectedRange: MutableState<Range<LocalDate>?>
+) {
     val appState by customViewModel._stateFlow.collectAsState()
 
     val tabbedRowItems = listOf(
         TabRowItem(
             title = "PFR",
-            screen = { PfrHistoryTab(customViewModel, navController) }
+            screen = { PfrHistoryTab(customViewModel, navController, selectedRange) }
         ),
 
         TabRowItem(
             title = "WC/CN",
-            screen = { WcCnHistoryTab(customViewModel, navController) }
+            screen = { WcCnHistoryTab(customViewModel, navController, selectedRange) }
         ),
 
         TabRowItem(
             title = "CLOSED",
-            screen = { ClosedHistoryTab(customViewModel, navController) }
+            screen = { ClosedHistoryTab(customViewModel, navController, selectedRange) }
         )
     )
 
@@ -66,6 +68,7 @@ fun TabbedScreenHistory(customViewModel: CustomViewModel,navController: NavHostC
             modifier = Modifier
                 .fillMaxWidth()
         ) {
+
             // Tabs
             TabRow(selectedTabIndex = selectedTabIndex,
                 contentColor = Color.White,
@@ -121,9 +124,9 @@ fun TabbedScreenHistory(customViewModel: CustomViewModel,navController: NavHostC
             }
 
             when (selectedTabIndex) {
-                0 -> PfrHistoryTab(customViewModel,navController)
-                1 -> WcCnHistoryTab(customViewModel,navController)
-                2 -> ClosedHistoryTab(customViewModel, navController)
+                0 -> PfrHistoryTab(customViewModel,navController,selectedRange)
+                1 -> WcCnHistoryTab(customViewModel,navController,selectedRange)
+                2 -> ClosedHistoryTab(customViewModel, navController,selectedRange)
             }
         }
     }

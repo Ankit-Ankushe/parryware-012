@@ -31,7 +31,7 @@ fun  AppScreen(
     Log.d("CurrentRouteInAppScreen","$currentRoute")
 
 
-  // LaunchedEffect to perform initialization tasks
+    // Location access
     GetLocation(fusedLocationClient = fusedLocationClient, customViewModel = customViewModel,context,locationCallback){
       it
     }

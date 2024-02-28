@@ -67,7 +67,7 @@ fun UploadProductDetails(customViewModel: CustomViewModel, context: Context, old
             }}
           ) {
             Image(
-              painter =if(fileType == "jpg"||fileType == "jpeg"){
+              painter =if(fileType == "jpg"||fileType == "jpeg"||fileType == "png"){
                 painterResource(id = R.drawable.image_icon)
               }
               else if(fileType == "pdf"){

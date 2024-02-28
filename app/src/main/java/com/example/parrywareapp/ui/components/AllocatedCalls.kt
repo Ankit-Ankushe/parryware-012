@@ -92,6 +92,7 @@ fun AllocatedCalls(
  if(showAlertDialog){ ShowAlertDialog(message = "Customer doesn't have call history", context = context,onDismiss = { showAlertDialog = false },title ="INFO") }
   if(showDistanceAlert){
     ShowAlertDialog(message = "You are not under 500meter from the customer location", context = context, onDismiss = { showDistanceAlert = false })
+    ShowAlertDialog(message = "You are not under 500meter from the customer location", context = context, onDismiss = { showDistanceAlert = false })
   }
   Column(modifier = Modifier.padding(bottom = 20.dp) ,verticalArrangement = Arrangement.Center,horizontalAlignment = Alignment.CenterHorizontally) {
     if (appState.showLoader) { ShowLoader() } else { if (appState.allocatedCalls.isEmpty()) { NoData()

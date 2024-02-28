@@ -68,7 +68,7 @@ fun OldBillsDetails(
             }
           ) {
             Image(
-              painter = if(fileType == "jpg"||fileType == "jpeg"){painterResource(id = R.drawable.image_icon)}
+              painter = if(fileType == "jpg"||fileType == "jpeg"||fileType == "png"){painterResource(id = R.drawable.image_icon)}
               else if(fileType == "pdf"){painterResource(id = R.drawable.pdf_icon)}
               else{painterResource(id = R.drawable.video_icon)},
               contentDescription = "",

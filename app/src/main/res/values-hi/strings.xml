@@ -99,5 +99,6 @@
     <string name="ccc_expenses_bill_amt">सीसीसी व्यय बिल राशि</string>
     <string name="others_bill_no">अन्य बिल नं</string>
     <string name="others_bill_amt">अन्य बिल राशि</string>
+    <string name="select_date_range">दिनांक सीमा चुनें</string>
 
 </resources>

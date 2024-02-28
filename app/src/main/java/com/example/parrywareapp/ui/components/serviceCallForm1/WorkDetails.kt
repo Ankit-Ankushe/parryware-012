@@ -178,11 +178,11 @@ fun WorkDetails(
             complaintID = selectedCall.ComplaintID.toInt(), plumberID = appState.profileDetails.PlumberID.toInt(), warrantyStatus = if (selectedCall.WarrantyStatus == "In Warranty") "T" else if(selectedCall.WarrantyStatus =="Out Warranty") "F" else "S", noOfProducts = selectedCall.NoofProducts.toInt(), brandType = selectedCall.BrandType, purchaseDetails = selectedCall.PurchaseDetails, visitDate = convertDateToMMDDYYYY(getTodaysDate()), productChange = productChange, defect = defectId, repair = repairId, imgUrl = "", visitStatus = selectedVisitStatus, promoCode = selectedCall.PromoCode, remarks = remarks, imageNames = arrayOf(""), imageNamesProduct = arrayOf(""),travelledKm = travelledKm.toInt())
           appState.productDetailsSelectedImageUris.forEachIndexed {count,it ->
             val timestamp = SimpleDateFormat("yyyyMMdd_HHmmssSSS", Locale.getDefault()).format(Date())
-            customViewModel.uploadFiles(MainScope(), createFileInDataDir(context,"ProDelImg_$timestamp",it)!!,selectedCall.ComplaintID,appState.profileDetails.PlumberID,"product",context,"ProDelImg_$timestamp")
+            customViewModel.uploadFiles(MainScope(), createFileInDataDir(context,"ProDelImg_$timestamp.jpg",it)!!,selectedCall.ComplaintID,appState.profileDetails.PlumberID,"Product",context,"ProDelImg_$timestamp")
           }
           appState.productDetailsSelectedVideoUris.forEachIndexed { count, uri ->
             val timestamp = SimpleDateFormat("yyyyMMdd_HHmmssSSS", Locale.getDefault()).format(Date())
-            customViewModel.uploadFiles(MainScope(), createFileInDataDir(context,"ProDelVid_$timestamp",uri)!!,selectedCall.ComplaintID,appState.profileDetails.PlumberID,"product",context,"ProDelVid_$timestamp")
+            customViewModel.uploadFiles(MainScope(), createFileInDataDir(context,"ProDelVid_$timestamp.jpg",uri)!!,selectedCall.ComplaintID,appState.profileDetails.PlumberID,"Product",context,"ProDelVid_$timestamp")
           }
 
           customViewModel.postRevisitCall(revisitFormDetails!!){

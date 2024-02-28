@@ -162,19 +162,19 @@ fun ServiceCallForm2(
                 val timestamp = SimpleDateFormat("yyyyMMdd_HHmmssSSS", Locale.getDefault()).format(
                   Date()
                 )
-                customViewModel.uploadFiles(MainScope(), createFileInDataDir(context,"ProDelImg_$timestamp",it)!!,selectedCall.ComplaintID,appState.profileDetails.PlumberID,"product",context,"ProDelImg_$timestamp")
+                customViewModel.uploadFiles(MainScope(), createFileInDataDir(context,"ProDelImg_$timestamp.jpg",it)!!,selectedCall.ComplaintID,appState.profileDetails.PlumberID,"Product",context,"ProDelImg_$timestamp")
               }
               appState.productDetailsSelectedVideoUris.forEachIndexed { index, uri ->
                 val timestamp = SimpleDateFormat("yyyyMMdd_HHmmssSSS", Locale.getDefault()).format(
                   Date()
                 )
-                customViewModel.uploadFiles(MainScope(), createFileInDataDir(context,"ProDelVid_$timestamp",uri)!!,selectedCall.ComplaintID,appState.profileDetails.PlumberID,"product",context,"ProDelVid_$timestamp")
+                customViewModel.uploadFiles(MainScope(), createFileInDataDir(context,"ProDelVid_$timestamp.mp4",uri)!!,selectedCall.ComplaintID,appState.profileDetails.PlumberID,"Product",context,"ProDelVid_$timestamp")
               }
               appState.purchaseDetailsSelectedImageUris.forEachIndexed { index, uri ->
                 val timestamp = SimpleDateFormat("yyyyMMdd_HHmmssSSS", Locale.getDefault()).format(
                   Date()
                 )
-                customViewModel.uploadFiles(MainScope(), createFileInDataDir(context,"PurDelImg_$timestamp",uri)!!,selectedCall.ComplaintID,appState.profileDetails.PlumberID,"bill",context,"PurDelImg_$timestamp")
+                customViewModel.uploadFiles(MainScope(), createFileInDataDir(context,"PurDelImg_$timestamp.jpg",uri)!!,selectedCall.ComplaintID,appState.profileDetails.PlumberID,"Bill",context,"PurDelImg_$timestamp")
               }
               customViewModel.postClosedCall(closedFormDetails){
                 if(it){ customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt()){

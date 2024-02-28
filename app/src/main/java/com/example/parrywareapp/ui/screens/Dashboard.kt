@@ -2,7 +2,11 @@ package com.example.parrywareapp.ui.screens
 
 import TabViewModel
 import TabbedScreen
+import android.Manifest
 import android.content.Context
+import android.util.Log
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -33,8 +37,18 @@ fun Dashboard(
 
   val appState by customViewModel._stateFlow.collectAsState()
 
+  val externalStoragePermissionLauncher = rememberLauncherForActivityResult(
+    contract = ActivityResultContracts.RequestPermission(),
+    onResult = { isGranted -> Log.d("permission Granted", isGranted.toString()) }
+  )
+  val cameraPermissionLauncher = rememberLauncherForActivityResult(
+    contract = ActivityResultContracts.RequestPermission(),
+    onResult = { isGranted -> Log.d("permission Granted", isGranted.toString()) }
+  )
   // LaunchedEffect to perform initialization tasks
   LaunchedEffect(Unit) {
+    cameraPermissionLauncher.launch( Manifest.permission.CAMERA)
+    externalStoragePermissionLauncher.launch(Manifest.permission.READ_EXTERNAL_STORAGE)
     GetLocation(fusedLocationClient = fusedLocationClient, customViewModel = customViewModel,context,locationCallback){
       it
     }

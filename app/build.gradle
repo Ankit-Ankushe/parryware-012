@@ -116,4 +116,9 @@ dependencies {
 
     //EXO PLAYER
     implementation 'com.google.android.exoplayer:exoplayer:2.19.1'
+
+    //Core
+    implementation 'com.maxkeppeler.sheets-compose-dialogs:core:1.0.2'
+    //Calendar
+    implementation 'com.maxkeppeler.sheets-compose-dialogs:calendar:1.0.2'
 }

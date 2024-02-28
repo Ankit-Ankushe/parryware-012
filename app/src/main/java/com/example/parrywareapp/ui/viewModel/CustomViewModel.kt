@@ -330,7 +330,7 @@ class CustomViewModel : ViewModel() {
         }
     }
 
-    fun getHistoryCalls(plumberId: Int) {
+    fun getHistoryCalls(plumberId: Int,fromDate:String?,toDate:String?) {
         _uiState.update { currentState: AppState ->
             val newState = currentState.copy(
                 showLoader = true
@@ -339,12 +339,21 @@ class CustomViewModel : ViewModel() {
         }
 
         viewModelScope.launch {
-            val request = GetAllocatedAndRevisitCallsRequest(
-                plumberID = plumberId,
-                status = "",
-                fromDate = "01/01/2022",
-                toDate = "01/01/2026"
-            )
+            val request = if(fromDate == null && toDate == null){
+                GetAllocatedAndRevisitCallsRequest(
+                    plumberID = plumberId,
+                    status = "",
+                    fromDate = "",
+                    toDate = ""
+                )
+            }else{
+                GetAllocatedAndRevisitCallsRequest(
+                    plumberID = plumberId,
+                    status = "",
+                    fromDate = fromDate!!,
+                    toDate = toDate!!
+                )
+            }
 
             val response = retrofit.getClosedCalls(request)
             val gson = GsonBuilder().setPrettyPrinting().create()
