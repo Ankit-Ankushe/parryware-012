@@ -26,8 +26,8 @@ import com.example.parrywareapp.ui.viewModel.CustomViewModel
 fun ProductCategoryDetailsHistory(customViewModel: CustomViewModel){
   val appState by customViewModel._stateFlow.collectAsState()
   val selectedCallDetails = appState.selectedHistoryCallDetails
-  //WARRANTY PORTAL FILES
-  val productCategoryDetails = if(selectedCallDetails.ProductCategoryDetails[0].Message.isNullOrEmpty()){
+  //PRODUCT CATEGORY DETAILS FILES
+  val productCategoryDetails = if(selectedCallDetails.ProductCategoryDetails[0].Message.isNullOrBlank()){
     selectedCallDetails.ProductCategoryDetails
   }else{
     emptyList()

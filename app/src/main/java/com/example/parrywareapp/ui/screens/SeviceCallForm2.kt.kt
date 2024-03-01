@@ -54,6 +54,7 @@ fun ServiceCallForm2(
   val submitForm2 =remember {mutableStateOf(false)}
   val showSuccessDialog = remember { mutableStateOf(false) }
   val successMessage = remember { mutableStateOf("") }
+  val showSpinner = remember { mutableStateOf(false) }
 
   if(showSuccessDialog.value){
     ShowSuccessDialog(message = successMessage.value, context = context, onDismiss = { showSuccessDialog.value = false })
@@ -62,7 +63,7 @@ fun ServiceCallForm2(
     ShowAlertDialog(message = "You are not under 500meter from the customer location", context = context, onDismiss = { showDialog.value = false })
   }
   if(submitClicked.value && submitForm2.value){
-    submitClicked.value = false
+    showSpinner.value = true
     GetLocation(fusedLocationClient = fusedLocationClient, customViewModel = customViewModel,context,locationCallback,){
       if(it){
         var technicianLongitude = appState.userCurrentLocation?.longitude.toString()
@@ -157,7 +158,6 @@ fun ServiceCallForm2(
                 close_complaint_longitude = technicianLongitude
               )
               Log.d("closed form detail",closedFormDetails.toString())
-              submitClicked.value = false
               appState.productDetailsSelectedImageUris.forEachIndexed {count,it ->
                 val timestamp = SimpleDateFormat("yyyyMMdd_HHmmssSSS", Locale.getDefault()).format(
                   Date()
@@ -177,8 +177,11 @@ fun ServiceCallForm2(
                 customViewModel.uploadFiles(MainScope(), createFileInDataDir(context,"PurDelImg_$timestamp.jpg",uri)!!,selectedCall.ComplaintID,appState.profileDetails.PlumberID,"Bill",context,"PurDelImg_$timestamp")
               }
               customViewModel.postClosedCall(closedFormDetails){
-                if(it){ customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt()){
+                if(it){
+                  submitClicked.value = false
+                  customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt()){
                     if(it){
+                      showSpinner.value = false
                       successMessage.value ="Complaint closed successfully"
                       showSuccessDialog.value = true
                       navController.navigate("dashboard") } }
@@ -202,31 +205,42 @@ fun ServiceCallForm2(
       .fillMaxSize()
       .background(Color.White)
       .verticalScroll(rememberScrollState()),
+    verticalArrangement = Arrangement.Center,
     horizontalAlignment = Alignment.CenterHorizontally
   ) {
-    Spacer(modifier = Modifier.height(20.dp))
-    ComplaintDetails2(customViewModel)
-    Spacer(modifier = Modifier.height(20.dp))
-    BillDetailsForm(customViewModel,submitClicked,setBillNos,setBillAmounts)
-    Spacer(modifier = Modifier.height(20.dp))
-    ProductCategoryDetailsForm(customViewModel,submitClicked,replacementProductDetails,comment,setPCQuantities,setPCRemarks,context,submitForm2)
-    Spacer(modifier = Modifier.height(20.dp))
+    if(showSpinner.value){
+      Column(modifier = Modifier.fillMaxHeight(),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+      ){
+        ShowLoader()
+      }
+    }else{
+      Spacer(modifier = Modifier.height(20.dp))
+      ComplaintDetails2(customViewModel)
+      Spacer(modifier = Modifier.height(20.dp))
+      BillDetailsForm(customViewModel,submitClicked,setBillNos,setBillAmounts)
+      Spacer(modifier = Modifier.height(20.dp))
+      ProductCategoryDetailsForm(customViewModel,submitClicked,replacementProductDetails,comment,setPCQuantities,setPCRemarks,context,submitForm2)
+      Spacer(modifier = Modifier.height(20.dp))
 
-    Column(
-      modifier = Modifier
-        .fillMaxWidth()
-        .background(Color.White)
-        .padding(0.dp, 10.dp),
-      horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-      Button(onClick = { submitClicked.value = true },
+      Column(
         modifier = Modifier
-          .fillMaxWidth(0.7f),
-        colors = ButtonDefaults.buttonColors(ButtonColor),
-        shape = RoundedCornerShape(50.dp)
+          .fillMaxWidth()
+          .background(Color.White)
+          .padding(0.dp, 10.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
       ) {
-        Text(text = stringResource(R.string.submit).toUpperCase(),color = Color.White)
+        Button(onClick = { submitClicked.value = true },
+          modifier = Modifier
+            .fillMaxWidth(0.7f),
+          colors = ButtonDefaults.buttonColors(ButtonColor),
+          shape = RoundedCornerShape(50.dp)
+        ) {
+          Text(text = stringResource(R.string.submit).toUpperCase(),color = Color.White)
+        }
       }
     }
+
   }
 }

@@ -185,6 +185,7 @@ fun WorkDetails(
             customViewModel.uploadFiles(MainScope(), createFileInDataDir(context,"ProDelVid_$timestamp.jpg",uri)!!,selectedCall.ComplaintID,appState.profileDetails.PlumberID,"Product",context,"ProDelVid_$timestamp")
           }
 
+          Log.d("revisit before submit data",revisitFormDetails.toString())
           customViewModel.postRevisitCall(revisitFormDetails!!){
             if(it){ customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt()){
               if(it){
@@ -219,8 +220,13 @@ fun WorkDetails(
   //IF NEXT BUTTON CLICKED MEANS VISIT STATUS = CLOSED
   //WE HAVE NOT ADDED IMAGE FILES HERE BECAUSE WE HAVE IT IN OTHER APP STATE
   if(nextButtonClicked.value){
-    if(travelledKm.isNotEmpty() || travelledKm.toInt() > 0){
+    if(travelledKm.isNotEmpty() && travelledKm.toInt() > 0){
       customViewModel.onServiceCallWorkDetailsEdit(productChange, selectedDefectCode, selectedRepairCode, selectedVisitStatus, remarks, travelledKm)
+    }else{
+      nextButtonClicked.value =false
+      navigateToForm2.value = false
+      alertMessage.value = "Add travelled KM and it can't be ZERO"
+      showAlertMessage = true
     }
     if(travelledKm.isEmpty() || travelledKm.toInt() <= 0){
       nextButtonClicked.value =false

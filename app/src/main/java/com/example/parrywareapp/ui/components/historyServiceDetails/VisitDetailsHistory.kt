@@ -35,7 +35,11 @@ fun VisitDetailsHistory(
   customViewModel: CustomViewModel,
 ){
   val appState by customViewModel._stateFlow.collectAsState()
-  val visitDetails = appState.selectedHistoryCallDetails.CallHistory
+  val visitDetails = if( appState.selectedHistoryCallDetails.CallHistory[0].VisitDate.isNullOrEmpty()){
+    emptyList()
+  }else{
+    appState.selectedHistoryCallDetails.CallHistory
+  }
 
   Log.d("visit details",visitDetails.toString())
 
@@ -58,39 +62,40 @@ fun VisitDetailsHistory(
     ){
       Text(text = stringResource(R.string.visit_details).toUpperCase(), Modifier.padding(0.dp,5.dp), Blue700, fontWeight = FontWeight.W700)
       Spacer(modifier = Modifier.height(10.dp))
-      visitDetails.forEach{visit ->
-        Row(
-          Modifier
-            .fillMaxWidth()
-            .border(1.dp, Grey700)
-            .background(Color(android.graphics.Color.rgb(241, 241, 241)))
-            .padding(12.dp)
-            .clickable {
-              if(expandedVisitDate ==  visit.VisitDate){
-                expandedVisitDate = ""
-              }else{
-                expandedVisitDate = visit.VisitDate
-              }
-              expandedBox = if (expandedBox == visit) null else visit
-            },
-          verticalAlignment = Alignment.CenterVertically
-        ){
-          Text(text = stringResource(R.string.visit_date).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
-          Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
-          Text(text = convertToFormattedDate(visit.VisitDate), Modifier.fillMaxWidth(0.8f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
-          if(visit.VisitDate == expandedVisitDate){
-            Icon(imageVector = Icons.Default.ArrowDropDown, contentDescription = null, tint = Color.Black,modifier = Modifier.size(30.dp))
-          }else{
-            Icon(imageVector = Icons.Default.ArrowRight, contentDescription = null, tint = Color.Black,modifier = Modifier.size(30.dp))
+      if(visitDetails.isNotEmpty()){
+        visitDetails.forEach{visit ->
+          Row(
+            Modifier
+              .fillMaxWidth()
+              .border(1.dp, Grey700)
+              .background(Color(android.graphics.Color.rgb(241, 241, 241)))
+              .padding(12.dp)
+              .clickable {
+                if(expandedVisitDate ==  visit.VisitDate){
+                  expandedVisitDate = ""
+                }else{
+                  expandedVisitDate = visit.VisitDate
+                }
+                expandedBox = if (expandedBox == visit) null else visit
+              },
+            verticalAlignment = Alignment.CenterVertically
+          ){
+            Text(text = stringResource(R.string.visit_date).toUpperCase(), Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
+            Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
+            Text(text = convertToFormattedDate(visit.VisitDate), Modifier.fillMaxWidth(0.8f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
+            if(visit.VisitDate == expandedVisitDate){
+              Icon(imageVector = Icons.Default.ArrowDropDown, contentDescription = null, tint = Color.Black,modifier = Modifier.size(30.dp))
+            }else{
+              Icon(imageVector = Icons.Default.ArrowRight, contentDescription = null, tint = Color.Black,modifier = Modifier.size(30.dp))
+            }
           }
-        }
-        if(visit.VisitDate == expandedVisitDate){
-          Spacer(modifier = Modifier.height(5.dp))
-          VisitExpandedContent(visit)
+          if(visit.VisitDate == expandedVisitDate){
+            Spacer(modifier = Modifier.height(5.dp))
+            VisitExpandedContent(visit)
+            Spacer(modifier = Modifier.height(10.dp))
+          }
           Spacer(modifier = Modifier.height(10.dp))
-        }
-        Spacer(modifier = Modifier.height(10.dp))
-      }
+        }      }
     }
     Spacer(modifier = Modifier.height(10.dp))
   }
