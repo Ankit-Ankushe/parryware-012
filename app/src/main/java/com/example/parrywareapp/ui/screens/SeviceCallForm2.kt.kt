@@ -99,7 +99,7 @@ fun ServiceCallForm2(
           }
         }
         if (distance != null) {
-          if(distance < 500){
+          if(distance > 500){
             showDialog.value = true
             submitClicked.value = false
           }else{

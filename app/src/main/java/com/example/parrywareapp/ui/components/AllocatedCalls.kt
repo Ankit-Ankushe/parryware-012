@@ -72,19 +72,16 @@ fun AllocatedCalls(
         val distance =  calculateDistance(
           lat.toDouble(),
           long.toDouble(),
-          latitude!!.toDouble(),
-          longitude!!.toDouble()
+          latitude.toDouble(),
+          longitude.toDouble()
         )
         Log.d("Distance in allocated ",distance.toString())
-        if(distance < 500){
+        if(distance > 500){
           showDistanceAlert = true
         }else{
           customViewModel.getComplaintDetails(call.ComplaintID.toLong()){
             if(it){ navController.navigate("serviceCallForm1") } }
         }
-      }else{
-        customViewModel.getComplaintDetails(call.ComplaintID.toLong()){
-          if(it){ navController.navigate("serviceCallForm1") } }
       }
     }
   }
