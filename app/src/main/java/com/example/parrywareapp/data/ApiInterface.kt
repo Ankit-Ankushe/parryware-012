@@ -44,10 +44,11 @@ public interface ApiInterface {
     suspend fun postCancelledCall(
         @Body requestBody: PostCancelledCallRequest
     ): Response<String>
-    @POST("/api/StoreServiceDetails/StoreServiceClosed")
+    @POST("/api/StoreServiceDetails/StoreServiceClosedNew")
     suspend fun postClosedCall(
         @Body requestBody: PostClosedCallRequestBody
     ): Response<String>
+
     @POST("/api/StoreServiceDetails/StoreServiceClosed")
     suspend fun postRescheduledCall(
         @Body requestBody: ReschedulingRequestBody

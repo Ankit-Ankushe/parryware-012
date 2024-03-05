@@ -476,6 +476,7 @@ class CustomViewModel : ViewModel() {
             val gson = GsonBuilder().setPrettyPrinting().create()
             if (response.isSuccessful) {
                 if (response.body() == "Successfull") {
+                    Log.d("closed call res",response.body().toString())
                     callback(true)
                 } else {
                     callback(false)

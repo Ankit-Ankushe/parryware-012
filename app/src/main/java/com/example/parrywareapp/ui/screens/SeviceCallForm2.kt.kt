@@ -63,6 +63,7 @@ fun ServiceCallForm2(
     ShowAlertDialog(message = "You are not under 500meter from the customer location", context = context, onDismiss = { showDialog.value = false })
   }
   if(submitClicked.value && submitForm2.value){
+    submitClicked.value = false
     showSpinner.value = true
     GetLocation(fusedLocationClient = fusedLocationClient, customViewModel = customViewModel,context,locationCallback,){
       if(it){
@@ -98,7 +99,7 @@ fun ServiceCallForm2(
           }
         }
         if (distance != null) {
-          if(distance > 500){
+          if(distance < 500){
             showDialog.value = true
             submitClicked.value = false
           }else{
@@ -178,7 +179,6 @@ fun ServiceCallForm2(
               }
               customViewModel.postClosedCall(closedFormDetails){
                 if(it){
-                  submitClicked.value = false
                   customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt()){
                     if(it){
                       showSpinner.value = false
