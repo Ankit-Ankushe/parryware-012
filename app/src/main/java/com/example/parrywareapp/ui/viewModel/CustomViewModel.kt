@@ -137,7 +137,8 @@ class CustomViewModel : ViewModel() {
         purchaseDetails: String,
         brandType: String,
         noOfProducts: String,
-        warrantyStatus: String
+        warrantyStatus: String,
+        standardExemptionRemarks:String
     ) {
         _uiState.update { currentState: AppState ->
             val newState = currentState.copy(
@@ -145,7 +146,8 @@ class CustomViewModel : ViewModel() {
                     purchaseDetails = purchaseDetails,
                     brandType = brandType,
                     noOfProducts = noOfProducts,
-                    warrantyStatus = warrantyStatus
+                    warrantyStatus = warrantyStatus,
+                    standardExemptionRemark = standardExemptionRemarks
                 )
             )
             newState

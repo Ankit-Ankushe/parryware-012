@@ -88,7 +88,8 @@ data class PostClosedCallRequestBody(
     @SerializedName("close_complaint_longitude") val close_complaint_longitude: String,
     @SerializedName("closeremarks") val closeRemarks: String,
     @SerializedName("imagenames") val imageNames: List<String>,  // Using List for clarity
-    @SerializedName("imagenamesproduct") val imageNamesProduct: List<String>
+    @SerializedName("imagenamesproduct") val imageNamesProduct: List<String>,
+    @SerializedName("Standardexemptionremarks") val Standardexemptionremarks: String
 )
 
 data class ReschedulingRequestBody(

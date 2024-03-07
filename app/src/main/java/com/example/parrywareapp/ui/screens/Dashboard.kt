@@ -55,7 +55,7 @@ fun Dashboard(
    customViewModel.onImageSelected("Dashboard", listOf())
     customViewModel.onImageSelected("Dashboard", listOf())
     customViewModel.onVideoSelected(listOf())
-    customViewModel.onServiceCallVisitDetailsEdit("", "", "", "")
+    customViewModel.onServiceCallVisitDetailsEdit("", "", "", "","")
     customViewModel.onServiceCallWorkDetailsEdit("", "", "", "", "","")
   }
 

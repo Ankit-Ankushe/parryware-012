@@ -65,25 +65,33 @@ fun AllocatedCalls(
   }
 
   fun onArrowClicked(call: Call) {
-    customViewModel.getCustomerLatLongValues(call.ComplaintID.toLong()){lat,long ->
-      if(lat.isNotEmpty() && long.isNotEmpty()){
-        val longitude = appState.userCurrentLocation?.longitude.toString()
-        val latitude = appState.userCurrentLocation?.latitude.toString()
-        val distance =  calculateDistance(
-          lat.toDouble(),
-          long.toDouble(),
-          latitude.toDouble(),
-          longitude.toDouble()
-        )
-        Log.d("Distance in allocated ",distance.toString())
-        if(distance > 500){
-          showDistanceAlert = true
-        }else{
-          customViewModel.getComplaintDetails(call.ComplaintID.toLong()){
+
+//    TO CHECK LOCATION GIVE PERMISSION TO USER TO GO INTO THE COMPLAINT IF HE IS UNDER 500 METER RADIUS
+//    customViewModel.getCustomerLatLongValues(call.ComplaintID.toLong()){lat,long ->
+//      if(lat.isNotEmpty() && long.isNotEmpty()){
+//        val longitude = appState.userCurrentLocation?.longitude.toString()
+//        val latitude = appState.userCurrentLocation?.latitude.toString()
+//        val distance =  calculateDistance(
+//          lat.toDouble(),
+//          long.toDouble(),
+//          latitude.toDouble(),
+//          longitude.toDouble()
+//        )
+//        Log.d("Distance in allocated ",distance.toString())
+//        if(distance > 500){
+//          showDistanceAlert = true
+//        }else{
+//          customViewModel.getComplaintDetails(call.ComplaintID.toLong()){
+//            if(it){ navController.navigate("serviceCallForm1") } }
+//        }
+//      }
+//    }
+//    ---------------------------------------------------------------------------------------
+
+//    THIS IS TO DIRECTLY GIVE ACCESS TO USER WITHOUT CHECKING LOCATION
+    customViewModel.getComplaintDetails(call.ComplaintID.toLong()){
             if(it){ navController.navigate("serviceCallForm1") } }
-        }
-      }
-    }
+//    -----------------------------------------------------------------------------------------
   }
   fun onRescheduleClicked(call: Call){
     customViewModel.getComplaintDetails(call.ComplaintID.toLong()){

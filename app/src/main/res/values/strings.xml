@@ -81,6 +81,7 @@
     <string name="replacement_product_details">Replacement Product Details</string>
     <string name="write_your_comment">Write Your Comment</string>
     <string name="travelled_km">Travelled KM</string>
+    <string name="standard_exemption">Standard Exemption</string>
     <!--    Additional  -->
     <string name="no_data_found">No Data Found</string>
     <string name="help">Help</string>
@@ -128,6 +129,7 @@
     <string name="complaint_cancelled">Complaint Cancelled successfully</string>
     <string name="complaint_rescheduled">Complaint rescheduled successfully</string>
     <string name="complaint_closed">Complaint closed successfully</string>
+    <string name="add_remark_standard_exemption">Add remark for standard exemption</string>
     <!--TOAST MESSAGES-->
     <string name="image_added_success">Image Added Successfully</string>
     <string name="video_added_success">Video Added Successfully</string>

@@ -151,6 +151,15 @@ fun HistoryComplaintDetails(customViewModel: CustomViewModel) {
           Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
           Text(text = selectedCall.WarrantyStatus.toUpperCase(), Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
         }
+        if(selectedCall.WarrantyStatus.toUpperCase() == "STANDARD EXEMPTION"){
+          Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
+          Row(Modifier.fillMaxWidth()
+          ) {
+            Text(text = "${stringResource(R.string.standard_exemption).toUpperCase()} ${stringResource(R.string.remark).toUpperCase()}", Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
+            Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
+            Text(text = selectedCall.StandardExemption.toUpperCase(), Modifier.fillMaxWidth(0.9f), Color(android.graphics.Color.rgb(91,166,224)),fontWeight = FontWeight.W700,fontSize = 12.sp)
+          }
+        }
         Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
         Row(Modifier.fillMaxWidth()
         ) {

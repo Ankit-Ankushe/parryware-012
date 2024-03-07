@@ -69,6 +69,7 @@ fun VisitDetails(
   val (selectedNoOfProducts,setSelectedNoOfProducts) = remember { mutableStateOf(if (appState.serviceCallVisitDetails.noOfProducts.isEmpty()) selectedCall?.NoofProducts ?: "" else appState.serviceCallVisitDetails.noOfProducts) }
   val (selectedPreviewUri,setSelectedPreviewUri) = remember { mutableStateOf<Uri?>(null) }
   val showImageDialog = remember { mutableStateOf(false) }
+  var standardExemptionremark by remember { mutableStateOf("") }
 
   fun onDropDownArrowClicked(title:String, optionArray: List<String>){
     showSingleDialog.value =true
@@ -112,13 +113,18 @@ fun VisitDetails(
   //IF NEXT BUTTON CLICKED MEANS VISIT STATUS = CLOSED
   //WE HAVE NOT ADDED IMAGE FILES HERE BECAUSE WE HAVE IT IN OTHER APP STATE
   if(nextButtonClicked.value){
-    customViewModel.onServiceCallVisitDetailsEdit(purchaseDetails,selectedBrandType,selectedNoOfProducts,selectedWarranty)
+    customViewModel.onServiceCallVisitDetailsEdit(purchaseDetails,selectedBrandType,selectedNoOfProducts,selectedWarranty,standardExemptionremark)
     if(selectedWarranty == "In Warranty" && purchaseDetails.isEmpty()){
         nextButtonClicked.value =false
         navigateToForm2.value = false
         alertMessage.value = "Add purchase details"
         showAlertMessage = true
-      }else{
+      } else if(selectedWarranty == "Standard Exemption" && standardExemptionremark.isEmpty()){
+      nextButtonClicked.value =false
+      navigateToForm2.value = false
+      alertMessage.value = "Add remark for standard exemption"
+      showAlertMessage = true
+    } else{
         navigateToForm2.value = true
         function()
       }
@@ -198,6 +204,30 @@ fun VisitDetails(
           .fillMaxWidth(), value = purchaseDetails, onValueChange = { purchaseDetails = it }, singleLine = true, cursorBrush = SolidColor(Grey900), textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp,),)
       }
     }
+    if(selectedWarranty == "Standard Exemption"){
+      Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
+      Row(Modifier.fillMaxWidth(),verticalAlignment = Alignment.CenterVertically
+      ) {
+        Text(text = "${stringResource(R.string.standard_exemption).toUpperCase()} ${stringResource(R.string.remarks).toUpperCase()}", Modifier.fillMaxWidth(0.4f), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
+        Text(text = ":", Modifier.padding(20.dp,0.dp), Grey900, fontWeight = FontWeight.W700,fontSize = 12.sp)
+        Row(modifier = Modifier.height(40.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+          BasicTextField(
+            modifier = Modifier
+              .clip(RoundedCornerShape(50.dp))
+              .border(1.dp, Grey700, RoundedCornerShape(50.dp))
+              .padding(10.dp)
+              .background(Color.White, MaterialTheme.shapes.small)
+              .fillMaxWidth(),
+            value = standardExemptionremark,
+            onValueChange = { standardExemptionremark = it },
+            singleLine = true,
+            cursorBrush = SolidColor(Grey900),
+            textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp),
+          )
+        }
+      }
+    }
     Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically
     ) {
@@ -233,3 +263,4 @@ fun VisitDetails(
     Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
   }
 }
+

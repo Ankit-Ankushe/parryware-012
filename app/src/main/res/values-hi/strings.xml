@@ -130,5 +130,7 @@
     <string name="video_removed_success">वीडियो सफलतापूर्वक हटा दिया गया</string>
     <string name="image_removed_success">चित्र सफलतापूर्वक हटा दिया गया</string>
     <string name="request_unsucsessful">अनुरोध असफल</string>
+    <string name="standard_exemption">मानक छूट</string>
+    <string name="add_remark_standard_exemption">" मानक छूट के लिए टिप्पणी जोड़ें"</string>
 
 </resources>

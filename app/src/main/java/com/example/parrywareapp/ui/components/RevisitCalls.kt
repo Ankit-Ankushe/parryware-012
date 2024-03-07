@@ -76,25 +76,35 @@ fun RevisitCalls(
     }
   }
   fun onArrowClicked(call: Call) {
-    customViewModel.getCustomerLatLongValues(call.ComplaintID.toLong()){lat,long ->
-      if(lat.isNotEmpty() && long.isNotEmpty()){
-        val longitude = appState.userCurrentLocation?.longitude.toString()
-        val latitude = appState.userCurrentLocation?.latitude.toString()
-        val distance =  calculateDistance(
-          lat.toDouble(),
-          long.toDouble(),
-          latitude.toDouble(),
-          longitude.toDouble()
-        )
-        if(distance > 500){
-          showDistanceAlert = true
-        }else{
-          customViewModel.getComplaintDetails(call.ComplaintID.toLong()){
-            if(it){ navController.navigate("serviceCallForm1") } }
-        }
-      }
-    }
-  }
+
+//  TO CHECK LOCATION GIVE PERMISSION TO USER TO GO INTO THE COMPLAINT IF HE IS UNDER 500 METER RADIUS
+
+//    customViewModel.getCustomerLatLongValues(call.ComplaintID.toLong()){lat,long ->
+//      if(lat.isNotEmpty() && long.isNotEmpty()){
+//        val longitude = appState.userCurrentLocation?.longitude.toString()
+//        val latitude = appState.userCurrentLocation?.latitude.toString()
+//        val distance =  calculateDistance(
+//          lat.toDouble(),
+//          long.toDouble(),
+//          latitude.toDouble(),
+//          longitude.toDouble()
+//        )
+//        if(distance > 500){
+//          showDistanceAlert = true
+//        }else{
+//          customViewModel.getComplaintDetails(call.ComplaintID.toLong()){
+//            if(it){ navController.navigate("serviceCallForm1") } }
+//        }
+//      }
+//    }
+//    ---------------------------------------------------
+
+//    THIS IS TO DIRECTLY GIVE ACCESS TO USER WITHOUT CHECKING LOCATION
+    customViewModel.getComplaintDetails(call.ComplaintID.toLong()){
+      if(it){ navController.navigate("serviceCallForm1") } }
+//    -----------------------------------------------------------------------------------------
+
+}
   if(showAlertDialog){ ShowAlertDialog(message = "Customer doesn't have call history", context = context,onDismiss = { showAlertDialog = false },title ="INFO") }
   if(showDistanceAlert){
     ShowAlertDialog(message = "You are not under 500meter from the customer location", context = context, onDismiss = { showDistanceAlert = false })

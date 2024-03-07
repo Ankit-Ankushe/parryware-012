@@ -69,18 +69,17 @@ fun ServiceCallForm2(
       if(it){
         var technicianLongitude = appState.userCurrentLocation?.longitude.toString()
         var technicianLatitude = appState.userCurrentLocation?.latitude.toString()
+//COMMENTED CODE IS FOR LOCATION CHECK (USER UNDER 500M RADIUS) IF REQUIRED UNCOMMENT
 
-        val distance = selectedCallDetails?.let { selectedCall ->
-            calculateDistance(
-                selectedCall.Customer_Latitude.toDouble(),
-                selectedCall.Customer_Longitude.toDouble(),
-                technicianLatitude.toDouble(),
-                technicianLongitude.toDouble()
-              )
-        }
-
-
-        Log.d("Finally The distance is","$distance")
+//        val distance = selectedCallDetails?.let { selectedCall ->
+//            calculateDistance(
+//                selectedCall.Customer_Latitude.toDouble(),
+//                selectedCall.Customer_Longitude.toDouble(),
+//                technicianLatitude.toDouble(),
+//                technicianLongitude.toDouble()
+//              )
+//        }
+//        Log.d("Finally The distance is","$distance")
 
         var defectId : Int = 0
         var repairId : Int = 0
@@ -98,11 +97,11 @@ fun ServiceCallForm2(
             }
           }
         }
-        if (distance != null) {
-          if(distance > 500){
-            showDialog.value = true
-            submitClicked.value = false
-          }else{
+//        if (distance != null) {
+//          if(distance > 500){
+//            showDialog.value = true
+//            submitClicked.value = false
+//          }else{
             selectedCallDetails?.let { selectedCall->
               val closedFormDetails = PostClosedCallRequestBody(
                 complaintId = selectedCall.ComplaintID.toInt(),
@@ -156,7 +155,8 @@ fun ServiceCallForm2(
                 imageNames = listOf(),
                 imageNamesProduct = listOf(),
                 close_complaint_latitude = technicianLatitude,
-                close_complaint_longitude = technicianLongitude
+                close_complaint_longitude = technicianLongitude,
+                Standardexemptionremarks = appState.serviceCallVisitDetails.standardExemptionRemark
               )
               Log.d("closed form detail",closedFormDetails.toString())
               appState.productDetailsSelectedImageUris.forEachIndexed {count,it ->
@@ -190,8 +190,8 @@ fun ServiceCallForm2(
                 }
               }
             }
-          }
-        }
+//          }
+//        }
       }
     }
   }

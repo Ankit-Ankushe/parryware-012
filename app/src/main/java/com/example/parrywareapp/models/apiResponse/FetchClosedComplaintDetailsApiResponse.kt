@@ -42,7 +42,8 @@ data class HistoryComplaintDetails(
   val NoofProducts: String,
   val BrandType: String,
   val ComplaintID: String,
-  val TravelledKM : String
+  val TravelledKM : String,
+  val StandardExemption:String
 )
 
 data class OldCallHistory(
