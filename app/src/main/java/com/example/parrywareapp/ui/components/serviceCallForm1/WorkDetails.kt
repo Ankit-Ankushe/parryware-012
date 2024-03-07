@@ -145,7 +145,7 @@ fun WorkDetails(
       if(it !== uri){ newArr.add(it) }
     }
     customViewModel.onImageSelected("Product Details", newArr)
-    Toast.makeText(context,"Image removed successfully",Toast.LENGTH_SHORT).show()
+    Toast.makeText(context,context.getString(R.string.image_removed_success),Toast.LENGTH_SHORT).show()
   }
   fun removeVideoFromSelectedVideos(uri: Uri){
     val newArr :  MutableList<Uri> = mutableListOf()
@@ -153,7 +153,7 @@ fun WorkDetails(
       if(it !== uri){ newArr.add(it) }
     }
     customViewModel.onVideoSelected( newArr)
-    Toast.makeText(context,"Video removed successfully",Toast.LENGTH_SHORT).show()
+    Toast.makeText(context,context.getString(R.string.video_removed_success),Toast.LENGTH_SHORT).show()
   }
   fun showImagePreview(uri: Uri) {
     setSelectedPreviewUri(uri)
@@ -193,7 +193,7 @@ fun WorkDetails(
                 showSuccessDialog.value = true
                 navController.navigate("dashboard") } }
             }else{
-              Toast.makeText(context,"Request unsuccessful", Toast.LENGTH_SHORT).show()
+              Toast.makeText(context,context.getString(R.string.request_unsucsessful), Toast.LENGTH_SHORT).show()
             }
           }
         }
@@ -208,7 +208,7 @@ fun WorkDetails(
               showSuccessDialog.value = true
               if(it){ navController.navigate("dashboard") } }
             }else{
-              Toast.makeText(context,"Request unsuccessful", Toast.LENGTH_SHORT).show()
+              Toast.makeText(context,context.getString(R.string.request_unsucsessful), Toast.LENGTH_SHORT).show()
             }
           }
         }

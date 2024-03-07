@@ -3,6 +3,8 @@ package com.example.parrywareapp.ui.components.dialogs
 import android.app.AlertDialog
 import android.content.Context
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.example.parrywareapp.R
 
 @Composable
 fun ShowLogoutAlertDialog(
@@ -13,14 +15,14 @@ fun ShowLogoutAlertDialog(
 ){
 
   AlertDialog.Builder(context)
-    .setTitle("ALERT")
-    .setMessage("Do you want to Logout?")
-    .setPositiveButton("YES") { dialog, which ->
+    .setTitle(stringResource(id = R.string.alert))
+    .setMessage(stringResource(id = R.string.want_to_logout))
+    .setPositiveButton(stringResource(id = R.string.yes)) { dialog, which ->
       onYes()
       onDismiss()
       dialog.dismiss()
     }
-    .setNegativeButton("NO") { dialog, which ->
+    .setNegativeButton(stringResource(id = R.string.no)) { dialog, which ->
       // Perform action for "No" button
       onDismiss()
       onNo()

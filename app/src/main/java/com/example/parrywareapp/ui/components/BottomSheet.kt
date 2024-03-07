@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
+import com.example.parrywareapp.R
 import com.example.parrywareapp.createVideoFile
 import com.example.parrywareapp.deleteFile
 import com.example.parrywareapp.getUri
@@ -103,7 +104,7 @@ fun Content(
     }
     imageDone = true
     if(uris.isNotEmpty()){
-      Toast.makeText(context,"Image Added successfully", Toast.LENGTH_SHORT).show()
+      Toast.makeText(context,context.getString(R.string.image_added_success), Toast.LENGTH_SHORT).show()
     }
   }
 
@@ -126,7 +127,7 @@ fun Content(
         appState.productDetailsSelectedImageUris + uri
       }
       imageDone = true
-      Toast.makeText(context, "Image Added successfully", Toast.LENGTH_SHORT).show()
+      Toast.makeText(context, context.getString(R.string.image_added_success), Toast.LENGTH_SHORT).show()
     }
   }
 
@@ -144,7 +145,7 @@ fun Content(
     if (captured) {
       println("Video captured . Uri = $videoCaptured")
       imageDone = true
-      Toast.makeText(context,"Video Added successfully", Toast.LENGTH_SHORT).show()
+      Toast.makeText(context,context.getString(R.string.video_added_success), Toast.LENGTH_SHORT).show()
     } else {
       //REMOVE THE CREATED FILE IF VIDEO IS NOT TAKEN
       val file = File(videoFile!!.path)

@@ -100,5 +100,40 @@
     <string name="warranty_portal">Warranty Portal</string>
     <string name="crm">CRM</string>
     <string name="app">App</string>
+    <!--  Login & OTP  -->
+    <string name="enter_code">Enter Code</string>
+    <string name="confirm">Confirm</string>
+    <string name="resend_code">Resend code</string>
+    <!--  Alert Messages  -->
+    <string name="alert">ALERT</string>
+    <string name="yes">YES</string>
+    <string name="no">NO</string>
+    <string name="dismiss">DISMISS</string>
+    <string name="success">SUCCESS</string>
+    <string name="ok">OK</string>
+    <string name="invalid_m_no">Invalid Mobile Number</string>
+    <string name="m_no_not_register">Mobile Number is not registered with Parryware</string>
+    <string name="invalid_otp">Invalid OTP</string>
+    <string name="want_to_logout">Do you want to Logout?</string>
+    <!-- allocated calls alerts   -->
+    <string name="customer_doesnt_have_call_history">Customer does\'t have call history</string>
+    <string name="not_under_500m">You are not under 500meter from the customer location</string>
+    <string name="dont_have_customer_location">Don\'t have customer\'s location</string>
+    <string name="add_purchase_details">Add purchase details</string>
+    <string name="add_travelled_km">Add travelled KM</string>
+    <string name="travelled_km_cannot_be_zero">Add travelled KM and it can\'t be ZERO</string>
+    <string name="atleast_one_product_category">Add At Least 1 Product Category</string>
+    <string name="add_reason_for_rescheduling">Add reason for rescheduling</string>
+    <string name="complaint_added_to_revisit">Complaint added to revisit successfully</string>
+    <string name="complaint_cancelled">Complaint Cancelled successfully</string>
+    <string name="complaint_rescheduled">Complaint rescheduled successfully</string>
+    <string name="complaint_closed">Complaint closed successfully</string>
+    <!--TOAST MESSAGES-->
+    <string name="image_added_success">Image Added Successfully</string>
+    <string name="video_added_success">Video Added Successfully</string>
+    <string name="video_removed_success">Video Removed Successfully</string>
+    <string name="image_removed_success">Image Removed Successfully</string>
+    <string name="request_unsucsessful">Request Unsuccessful</string>
+
 
 </resources>

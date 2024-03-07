@@ -7,15 +7,23 @@ import androidx.compose.material.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowRight
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import com.example.parrywareapp.R
 
 @Composable
 fun ShowSuccessDialog(message: String, context: Context, onDismiss: () -> Unit, title: String? = null){
 
-  AlertDialog.Builder(context)
-    .setTitle(title?:"SUCCESS")
-    .setMessage(message)
-    .setPositiveButton("OK") { dialog, which ->
+  val newMessage = when (message) {
+    "Complaint added to revisit successfully" -> stringResource(id = R.string.complaint_added_to_revisit)
+    "Complaint Cancelled successfully" -> stringResource(id = R.string.complaint_cancelled)
+    "Complaint rescheduled successfully" -> stringResource(id = R.string.complaint_rescheduled)
+    "Complaint closed successfully" -> stringResource(id = R.string.complaint_closed)
+    else -> message
+    }
+    AlertDialog.Builder(context)
+    .setTitle(title?: stringResource(id = R.string.success))
+    .setMessage(newMessage)
+    .setPositiveButton(stringResource(id = R.string.ok)) { dialog, which ->
       onDismiss()
       dialog.dismiss()
     }

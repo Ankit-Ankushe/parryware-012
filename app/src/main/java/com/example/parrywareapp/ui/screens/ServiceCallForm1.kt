@@ -46,8 +46,6 @@ fun ServiceCallForm1(
   val showVisitDetails = remember { mutableStateOf(true) }
   val navigateToForm2VisitDetails = remember { mutableStateOf(false) }
   val navigateToForm2ByWorkDetails = remember { mutableStateOf(false) }
-  val showAlert = remember { mutableStateOf(false) }
-  val alertMessage = remember {mutableStateOf("") }
 
   var navigateForm2ByVisitDetails = false
   var navigateForm2ByWorkDetails = false
@@ -66,9 +64,6 @@ fun ServiceCallForm1(
       // Reset the state
       nextButtonClicked.value = false
     }
-  }
-  if(showAlert.value){
-    ShowAlertDialog(message = alertMessage.value, context = context, onDismiss = { showAlert.value = false })
   }
 
   val selectedCallDetails = appState.complaintDetails

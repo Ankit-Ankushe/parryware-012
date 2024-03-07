@@ -100,5 +100,35 @@
     <string name="others_bill_no">अन्य बिल नं</string>
     <string name="others_bill_amt">अन्य बिल राशि</string>
     <string name="select_date_range">दिनांक सीमा चुनें</string>
+    <string name="enter_code">" कोड दर्ज करें"</string>
+    <string name="confirm">पुष्टि</string>
+    <string name="resend_code">पुन: कोड भेजे</string>
+    <string name="invalid_m_no">अमान्य मोबाइल नंबर</string>
+    <string name="m_no_not_register">" मोबाइल नंबर पैरीवेयर के साथ पंजीकृत नहीं है"</string>
+    <string name="invalid_otp">" अमान्य ओटीपी"</string>
+    <string name="want_to_logout">" क्या आप लॉगआउट करना चाहते हैं?"</string>
+    <string name="alert">" चेतावनी"</string>
+    <string name="yes">" हाँ"</string>
+    <string name="no">नहीं</string>
+    <string name="dismiss">खारिज</string>
+    <string name="success">सफलता</string>
+    <string name="ok">" ठीक है"</string>
+    <string name="customer_doesnt_have_call_history">ग्राहक के पास कॉल इतिहास नहीं है</string>
+    <string name="not_under_500m">आप ग्राहक स्थान से 500 मीटर के दायरे में नहीं हैं</string>
+    <string name="dont_have_customer_location">ग्राहक का स्थान नहीं है</string>
+    <string name="add_purchase_details">" खरीद विवरण जोड़ें"</string>
+    <string name="add_travelled_km">यात्रा की गई किमी जोड़ें</string>
+    <string name="travelled_km_cannot_be_zero">यात्रा किए गए किलोमीटर जोड़ें और यह शून्य नहीं हो सकता</string>
+    <string name="atleast_one_product_category">" कम से कम 1 उत्पाद श्रेणी जोड़ें"</string>
+    <string name="add_reason_for_rescheduling">" पुनर्निर्धारण का कारण जोड़ें"</string>
+    <string name="complaint_added_to_revisit">शिकायत पुनः सफलतापूर्वक दर्ज की गई</string>
+    <string name="complaint_cancelled">" शिकायत सफलतापूर्वक रद्द कर दी गई"</string>
+    <string name="complaint_rescheduled">" शिकायत सफलतापूर्वक पुनर्निर्धारित की गई"</string>
+    <string name="complaint_closed">" शिकायत सफलतापूर्वक बंद हो गई"</string>
+    <string name="image_added_success">चित्र सफलतापूर्वक जोड़ा गया</string>
+    <string name="video_added_success">वीडियो सफलतापूर्वक जोड़ा गया</string>
+    <string name="video_removed_success">वीडियो सफलतापूर्वक हटा दिया गया</string>
+    <string name="image_removed_success">चित्र सफलतापूर्वक हटा दिया गया</string>
+    <string name="request_unsucsessful">अनुरोध असफल</string>
 
 </resources>

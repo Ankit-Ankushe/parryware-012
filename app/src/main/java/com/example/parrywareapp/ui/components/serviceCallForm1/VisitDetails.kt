@@ -99,7 +99,7 @@ fun VisitDetails(
       }
     }
     customViewModel.onImageSelected("Purchase Details", newArr)
-    Toast.makeText(context,"Image removed successfully", Toast.LENGTH_SHORT).show()
+    Toast.makeText(context,context.getString(R.string.image_removed_success), Toast.LENGTH_SHORT).show()
   }
   fun showImagePreview(uri: Uri) {
     setSelectedPreviewUri(uri)

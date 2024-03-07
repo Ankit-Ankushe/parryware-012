@@ -72,9 +72,8 @@ fun RescheduleCall(
                 navController.navigate("dashboard")
               }
             }
-            Toast.makeText(context,"Complaint rescheduled successfully", Toast.LENGTH_SHORT).show()
           }else{
-            Toast.makeText(context,"Request unsuccessful", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context,context.getString(R.string.request_unsucsessful), Toast.LENGTH_SHORT).show()
 
           }
         }

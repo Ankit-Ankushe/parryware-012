@@ -18,9 +18,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.toUpperCase
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
@@ -83,20 +85,47 @@ fun Login(customViewModel: CustomViewModel, navController: NavHostController, co
             }
             Column(modifier = Modifier.padding(0.dp, 50.dp, 0.dp, 0.dp), horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                TextField(value = inputMobileNumber, onValueChange = { setInputMobileNumber(it) }, modifier = Modifier.fillMaxWidth(0.9f).clip(RoundedCornerShape(25.dp)).background(Color(rgb(14, 75, 127))).border(3.dp, Color(rgb(132, 172, 199)), RoundedCornerShape(25.dp)),
+                TextField(
+                    value = inputMobileNumber, onValueChange = { setInputMobileNumber(it) },
+                    modifier = Modifier
+                        .fillMaxWidth(0.9f)
+                        .clip(RoundedCornerShape(25.dp))
+                        .background(Color(rgb(14, 75, 127)))
+                        .border(3.dp, Color(rgb(132, 172, 199)), RoundedCornerShape(25.dp)),
                     keyboardOptions = KeyboardOptions.Default.copy(
                         keyboardType = KeyboardType.Number
-                    ), textStyle = TextStyle(color = Color.White, fontSize = 20.sp), leadingIcon = {
-                        Row(modifier = Modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center
+                    ),
+                    textStyle = TextStyle(color = Color.White, fontSize = 20.sp),
+                    leadingIcon = {
+                        Row(
+                            modifier = Modifier,
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center
                         ) {
-                            Text(color = Color.White, fontSize = 20.sp, text = "Mobile No", modifier = Modifier.padding(30.dp, 0.dp),)
-                            Divider(modifier = Modifier.padding(0.dp, 0.dp, 10.dp, 0.dp).width(1.dp).height(40.dp).background(Color.White))
+                            Text(
+                                color = Color.White,
+                                fontSize = 20.sp,
+                                text = stringResource(id = R.string.mobile_number),
+                                modifier = Modifier.padding(30.dp, 0.dp)
+                            )
+                            Divider(
+                                modifier = Modifier
+                                    .padding(0.dp, 0.dp, 10.dp, 0.dp)
+                                    .width(1.dp)
+                                    .height(40.dp)
+                                    .background(Color.White)
+                            )
                         }
                     },
                 )
-                Button(modifier = Modifier.padding(0.dp, 30.dp, 0.dp, 0.dp).width(140.dp).height(50.dp).clip(RoundedCornerShape(50.dp)).background(color = Blue100), colors = ButtonDefaults.buttonColors(backgroundColor = Blue100), onClick = { onLoginClicked() },
+                Button(modifier = Modifier
+                    .padding(0.dp, 30.dp, 0.dp, 0.dp)
+                    .width(140.dp)
+                    .height(50.dp)
+                    .clip(RoundedCornerShape(50.dp))
+                    .background(color = Blue100), colors = ButtonDefaults.buttonColors(backgroundColor = Blue100), onClick = { onLoginClicked() },
                 ) {
-                    Text(text = "LOGIN", color = Color.White, fontSize = 16.sp)
+                    Text(text = stringResource(id = R.string.login).toUpperCase(), color = Color.White, fontSize = 16.sp)
                 }
             }
             Column(modifier = Modifier.padding(0.dp, 50.dp, 0.dp, 0.dp)
