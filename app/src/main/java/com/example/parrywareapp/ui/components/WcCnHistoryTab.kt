@@ -23,6 +23,7 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.toUpperCase
 import androidx.compose.ui.unit.dp
@@ -30,6 +31,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.example.parrywareapp.R
 import com.example.parrywareapp.models.apiResponse.HistoryCall
+import com.example.parrywareapp.readFromCache
 import com.example.parrywareapp.ui.theme.*
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 import com.maxkeppeker.sheets.core.models.base.rememberSheetState
@@ -50,9 +52,11 @@ fun WcCnHistoryTab(
   selectedRange: MutableState<Range<LocalDate>?>
 ){
   val appState by customViewModel._stateFlow.collectAsState()
+  val context = LocalContext.current
+  val language = readFromCache(context, "lang.txt")
 
   fun onArrowClicked(call: HistoryCall) {
-    customViewModel.getClosedCallDetails(call.ComplaintID.toLong()){
+    customViewModel.getClosedCallDetails(call.ComplaintID.toLong(),language){
       if(it){ navController.navigate("serviceDetails") } }
   }
   //CALENDAR DIALOG

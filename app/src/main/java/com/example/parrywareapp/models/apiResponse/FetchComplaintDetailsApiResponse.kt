@@ -34,6 +34,7 @@ data class DetailedComplaint(
   val Status: String,
   val MemberName: String,
   val ComplaintNature: String,
+  val Customer_Location_Flag: String,
   val Customer_Latitude: String,
   val Customer_Longitude: String,
   val PurchaseDetails: String,

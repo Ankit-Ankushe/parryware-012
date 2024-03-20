@@ -27,9 +27,11 @@ import androidx.compose.material.icons.outlined.Cancel
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.*
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.example.parrywareapp.R
 import com.example.parrywareapp.models.apiResponse.HistoryCall
+import com.example.parrywareapp.readFromCache
 import com.example.parrywareapp.ui.theme.*
 import com.maxkeppeker.sheets.core.models.base.rememberSheetState
 import com.maxkeppeler.sheets.calendar.CalendarDialog
@@ -50,9 +52,11 @@ fun PfrHistoryTab(
   selectedRange: MutableState<Range<LocalDate>?>
 ) {
   val appState by customViewModel._stateFlow.collectAsState()
+  val context = LocalContext.current
+  val language = readFromCache(context, "lang.txt")
 
   fun onArrowClicked(call: HistoryCall) {
-    customViewModel.getClosedCallDetails(call.ComplaintID.toLong()){
+    customViewModel.getClosedCallDetails(call.ComplaintID.toLong(),language){
       if(it){ navController.navigate("serviceDetails") } }
   }
 

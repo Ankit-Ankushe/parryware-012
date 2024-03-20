@@ -101,6 +101,7 @@
     <string name="warranty_portal">Warranty Portal</string>
     <string name="crm">CRM</string>
     <string name="app">App</string>
+    <string name="reason_for_rescheduling">Reason For Rescheduling</string>
     <!--  Login & OTP  -->
     <string name="enter_code">Enter Code</string>
     <string name="confirm">Confirm</string>
@@ -136,6 +137,27 @@
     <string name="video_removed_success">Video Removed Successfully</string>
     <string name="image_removed_success">Image Removed Successfully</string>
     <string name="request_unsucsessful">Request Unsuccessful</string>
-
+    <!--HELP-->
+    <string name="dashboard_para_1">In dashboard there are two tabs to indicate the number of open calls and calls that are rescheduled/need revisit.</string>
+    <string name="dashboard_para_2">Each complaint will be displayed as cards. The cards contain the Complaint Number, Complaint Date, Customer Name, Location and Nature of Complaint. There are five icons</string>
+    <string name="dashboard_para_3">To view the details of the complaints made by the customer. The below image is the sample screen for the details that will be displayed</string>
+    <string name="dashboard_para_4">To call the Customer. Will be redirected to Keypad screen along with the customer\'s contact Number.</string>
+    <string name="dashboard_para_5">To view the route map to reach the customer place from the current location of the technician. (You should allow the app turn on the location). The route map will be displayed only when the address of the customer is recognized by the google maps</string>
+    <string name="dashboard_para_6">To view the history of the complaint number.</string>
+    <string name="closed_calls_para_1">Click on the arrow in the Complaint of the dashboard to fill in the details about the service offered.</string>
+    <string name="closed_calls_para_2">Touch on Warranty to choose whether the product is in warranty or not. If the product is in warrant you need to enter the purchase bill details and also you upload the image/video regarding the purchase detail.</string>
+    <string name="closed_calls_para_3">When you touch on select image the following screen will appear.</string>
+    <string name="closed_calls_para_4">If you had already taken the photo you can choose gallery to select the image. If you want to take a photo choose Camera. If you want to take video choose Video Camera</string>
+    <string name="closed_calls_para_5">You can fill in the other details like Model/Product Change, the defect type, the repairs type, the status of the complaint and type the remarks and click on the Button.</string>
+    <string name="closed_calls_para_6">You can reschedule the appointment if required by choosing Revisit in visit status. If the status is closed you will see the following screen</string>
+    <string name="closed_calls_para_7">You can enter the Bill No and the Amount against each row. (whichever is applicable).</string>
+    <string name="closed_calls_para_8">If required you can enter the replacement product details. The Otp code to close which is sent to the customer can be entered.</string>
+    <string name="footer_heading_1">My Profile: </string>
+    <string name="footer_heading_2">History : </string>
+    <string name="footer_para_1">To view the technician\'s details stored in the CRM Database.</string>
+    <string name="footer_para_2"> By default it will display the calls assigned to them for the past seven days.</string>
+    <string name="footer_para_3">You can change the period to view the service history. Change the from and to date and click on search button. You can also search by the complaint Number.</string>
+    <string name="side_menu_para_1">The side menu will be opened when you touch menu icon in the left top corner of the screen. Through the side menu also you can navigate to Dashboard, My Profie and History.</string>
+    <string name="side_menu_para_2">Until you logout whenever you open the app you will be taken to dashboard. To logout click on the logout menu in the Side Menu When you click yes you will be logging out of the application.</string>
 
 </resources>

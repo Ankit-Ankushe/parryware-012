@@ -4,10 +4,12 @@ import android.content.Context
 import android.location.Location
 import android.net.Uri
 import android.util.Log
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.parrywareapp.data.*
 import com.example.parrywareapp.models.*
+import com.example.parrywareapp.readFromCache
 import com.example.parrywareapp.ui.components.deleteFileFromDataDir
 import com.google.gson.GsonBuilder
 import kotlinx.coroutines.CoroutineScope
@@ -247,9 +249,9 @@ class CustomViewModel : ViewModel() {
         }
     }
 
-    fun getPlumberId(mobileNo: Long, callback: (Int) -> Unit) {
+    fun getPlumberId(mobileNo: Long,language: String, callback: (Int) -> Unit) {
         viewModelScope.launch {
-            val response = retrofit.getProfileDetails(mobileNo)
+            val response = retrofit.getProfileDetails(mobileNo,language)
             val gson = GsonBuilder().setPrettyPrinting().create()
 
             if (response.isSuccessful) {
@@ -272,9 +274,9 @@ class CustomViewModel : ViewModel() {
         }
     }
 
-    fun getProfileDetails(mobileNo: Long) {
+    fun getProfileDetails(mobileNo: Long,language: String) {
         viewModelScope.launch {
-            val response = retrofit.getProfileDetails(mobileNo)
+            val response = retrofit.getProfileDetails(mobileNo,language )
             val gson = GsonBuilder().setPrettyPrinting().create()
 
             if (response.isSuccessful) {
@@ -293,7 +295,7 @@ class CustomViewModel : ViewModel() {
         }
     }
 
-    fun getAllocatedAndRevisitCalls(plumberId: Int, callback: (Boolean) -> Unit) {
+    fun getAllocatedAndRevisitCalls(plumberId: Int,language:String, callback: (Boolean) -> Unit) {
 
         _uiState.update { currentState: AppState ->
             val newState = currentState.copy(
@@ -305,7 +307,7 @@ class CustomViewModel : ViewModel() {
         viewModelScope.launch {
             val request = GetAllocatedAndRevisitCallsRequest(
                 plumberID = plumberId,
-                status = "",
+                status = language,
                 fromDate = "",
                 toDate = ""
             )
@@ -332,7 +334,7 @@ class CustomViewModel : ViewModel() {
         }
     }
 
-    fun getHistoryCalls(plumberId: Int,fromDate:String?,toDate:String?) {
+    fun getHistoryCalls(plumberId: Int,fromDate:String?,toDate:String?,language:String) {
         _uiState.update { currentState: AppState ->
             val newState = currentState.copy(
                 showLoader = true
@@ -340,18 +342,19 @@ class CustomViewModel : ViewModel() {
             newState
         }
 
+
         viewModelScope.launch {
             val request = if(fromDate == null && toDate == null){
                 GetAllocatedAndRevisitCallsRequest(
                     plumberID = plumberId,
-                    status = "",
+                    status = language,
                     fromDate = "",
                     toDate = ""
                 )
             }else{
                 GetAllocatedAndRevisitCallsRequest(
                     plumberID = plumberId,
-                    status = "",
+                    status = language,
                     fromDate = fromDate!!,
                     toDate = toDate!!
                 )
@@ -404,9 +407,9 @@ class CustomViewModel : ViewModel() {
         }
     }
 
-    fun getComplaintDetails(complaintId: Long, callback: (Boolean) -> Unit) {
+    fun getComplaintDetails(complaintId: Long,language:String, callback: (Boolean) -> Unit) {
         viewModelScope.launch {
-            val response = retrofit.getComplaintDetails(complaintId)
+            val response = retrofit.getComplaintDetails(complaintId,language)
             val gson = GsonBuilder().setPrettyPrinting().create()
 
             if (response.isSuccessful) {
@@ -510,9 +513,9 @@ class CustomViewModel : ViewModel() {
         }
     }
 
-    fun getCustomerLatLongValues(complaintId: Long, callback: (lat: String, long: String) -> Unit) {
+    fun getCustomerLatLongValues(complaintId: Long,language:String, callback: (lat: String, long: String) -> Unit) {
         viewModelScope.launch {
-            val response = retrofit.getComplaintDetails(complaintId)
+            val response = retrofit.getComplaintDetails(complaintId,language)
             val gson = GsonBuilder().setPrettyPrinting().create()
 
             if (response.isSuccessful) {
@@ -537,9 +540,9 @@ class CustomViewModel : ViewModel() {
         }
     }
 
-    fun getClosedCallDetails(complaintId: Long, callback: (Boolean) -> Unit) {
+    fun getClosedCallDetails(complaintId: Long,language: String, callback: (Boolean) -> Unit) {
         viewModelScope.launch {
-            val response = retrofit.getClosedCallDetails(complaintId)
+            val response = retrofit.getClosedCallDetails(complaintId,language)
             val gson = GsonBuilder().setPrettyPrinting().create()
 
             if (response.isSuccessful) {
@@ -561,9 +564,9 @@ class CustomViewModel : ViewModel() {
         }
     }
 
-    fun getCustomerComplaintHistory(complaintId: Long, callback: (Boolean) -> Unit) {
+    fun getCustomerComplaintHistory(complaintId: Long,language:String, callback: (Boolean) -> Unit) {
         viewModelScope.launch {
-            val response = retrofit.getCustomerComplaintHistory(complaintId)
+            val response = retrofit.getCustomerComplaintHistory(complaintId,language)
             val gson = GsonBuilder().setPrettyPrinting().create()
 
             if (response.isSuccessful) {

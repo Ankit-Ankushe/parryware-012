@@ -20,11 +20,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.toUpperCase
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.example.parrywareapp.R
 import com.example.parrywareapp.data.ReschedulingRequestBody
+import com.example.parrywareapp.readFromCache
 import com.example.parrywareapp.ui.components.ShowAlertDialog
 import com.example.parrywareapp.ui.components.dialogs.ShowSuccessDialog
 import com.example.parrywareapp.ui.components.getTodaysDate
@@ -38,6 +40,8 @@ fun RescheduleCall(
   context: Context
 ) {
   val appState by customViewModel._stateFlow.collectAsState()
+  val language = readFromCache(context, "lang.txt")
+
   val selectedCallDetails = appState.complaintDetails.Complaint.firstOrNull()
   val reasonForReschedule = remember { mutableStateOf("") }
   val showAlert = remember { mutableStateOf(false) }
@@ -67,7 +71,7 @@ fun RescheduleCall(
           if(it){
             successMessage.value ="Complaint rescheduled successfully"
             showSuccessDialog.value = true
-            customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt()){
+            customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt(),language){
               if(it){
                 navController.navigate("dashboard")
               }
@@ -88,10 +92,16 @@ fun RescheduleCall(
   }
 
   selectedCallDetails?.let { selectedCall ->
-    Column(modifier = Modifier.fillMaxSize().background(Color.White), horizontalAlignment = Alignment.CenterHorizontally
+    Column(modifier = Modifier
+      .fillMaxSize()
+      .background(Color.White), horizontalAlignment = Alignment.CenterHorizontally
     ) {
       Spacer(modifier = Modifier.height(20.dp))
-      Column(modifier = Modifier.fillMaxWidth(0.9f).shadow(elevation = 10.dp, RoundedCornerShape(5.dp)).background(Color.White).padding(7.dp, 0.dp),
+      Column(modifier = Modifier
+        .fillMaxWidth(0.9f)
+        .shadow(elevation = 10.dp, RoundedCornerShape(5.dp))
+        .background(Color.White)
+        .padding(7.dp, 0.dp),
       ) {
         Spacer(modifier = Modifier.height(10.dp))
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically
@@ -117,19 +127,29 @@ fun RescheduleCall(
         Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
         Spacer(modifier = Modifier.height(10.dp))
         Column {
-          Text(text = "REASON FOR RESCHEDULING", Modifier, Grey900, fontWeight = FontWeight.W700, fontSize = 12.sp)
+          Text(text = stringResource(R.string.reason_for_rescheduling).toUpperCase(), Modifier, Grey900, fontWeight = FontWeight.W700, fontSize = 12.sp)
           Spacer(modifier = Modifier.height(5.dp))
-          BasicTextField(modifier = Modifier.clip(RoundedCornerShape(20.dp)).fillMaxWidth().height(120.dp).border(1.dp, Grey700, RoundedCornerShape(20.dp)).padding(10.dp).background(Color.White, MaterialTheme.shapes.large,).verticalScroll((rememberScrollState())), value = reasonForReschedule.value, maxLines = 10, onValueChange = {reasonForReschedule.value = it}, singleLine = false, cursorBrush = SolidColor(Grey900), textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp,),)
+          BasicTextField(modifier = Modifier
+            .clip(RoundedCornerShape(20.dp))
+            .fillMaxWidth()
+            .height(120.dp)
+            .border(1.dp, Grey700, RoundedCornerShape(20.dp))
+            .padding(10.dp)
+            .background(Color.White, MaterialTheme.shapes.large,)
+            .verticalScroll((rememberScrollState())), value = reasonForReschedule.value, maxLines = 10, onValueChange = {reasonForReschedule.value = it}, singleLine = false, cursorBrush = SolidColor(Grey900), textStyle = LocalTextStyle.current.copy(color = Color.Black, fontSize = 13.sp,),)
         }
         Spacer(modifier = Modifier.height(10.dp))
       }
       Spacer(modifier = Modifier.height(20.dp))
 
-      Column(modifier = Modifier.fillMaxWidth().background(Color.White).padding(0.dp, 10.dp), horizontalAlignment = Alignment.CenterHorizontally
+      Column(modifier = Modifier
+        .fillMaxWidth()
+        .background(Color.White)
+        .padding(0.dp, 10.dp), horizontalAlignment = Alignment.CenterHorizontally
       ) {
         Button(onClick = {onRescheduleSubmitClicked()}, modifier = Modifier.fillMaxWidth(0.7f), colors = ButtonDefaults.buttonColors(ButtonColor), shape = RoundedCornerShape(50.dp)
         ) {
-          Text(text = "SUBMIT",color = Color.White)
+          Text(text = stringResource(id = R.string.submit),color = Color.White)
         }
       }
     }

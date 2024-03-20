@@ -24,6 +24,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -32,13 +33,17 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.parrywareapp.R
 import com.example.parrywareapp.models.Plumber
+import com.example.parrywareapp.readFromCache
 
 @Composable
 fun Profile(customViewModel: CustomViewModel, navHostController: NavHostController) {
+    val context = LocalContext.current
+    val language = readFromCache(context, "lang.txt")
+
     val appState by customViewModel._stateFlow.collectAsState()
 
     LaunchedEffect(Unit) {
-        customViewModel.getProfileDetails(appState.mobileNo)
+        customViewModel.getProfileDetails(appState.mobileNo,language)
     }
     ProfileDetailsCard(appState.profileDetails)
 }

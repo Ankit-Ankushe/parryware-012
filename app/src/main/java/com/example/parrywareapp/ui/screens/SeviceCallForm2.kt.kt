@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.example.parrywareapp.R
 import com.example.parrywareapp.data.PostClosedCallRequestBody
+import com.example.parrywareapp.readFromCache
 import com.example.parrywareapp.ui.components.*
 import com.example.parrywareapp.ui.components.dialogs.ShowSuccessDialog
 import com.example.parrywareapp.ui.components.serviceCallForm2.BillDetailsForm
@@ -42,6 +43,8 @@ fun ServiceCallForm2(
   locationCallback: LocationCallback
 ) {
   val appState by customViewModel._stateFlow.collectAsState()
+  val language = readFromCache(context, "lang.txt")
+
   val submitClicked = remember {mutableStateOf(false)}
   val replacementProductDetails = remember { mutableStateOf("") }
   val comment = remember { mutableStateOf("") }
@@ -179,7 +182,7 @@ fun ServiceCallForm2(
               }
               customViewModel.postClosedCall(closedFormDetails){
                 if(it){
-                  customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt()){
+                  customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt(),language){
                     if(it){
                       showSpinner.value = false
                       successMessage.value ="Complaint closed successfully"

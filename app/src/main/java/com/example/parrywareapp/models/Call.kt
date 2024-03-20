@@ -18,6 +18,9 @@ data class Call(
     val appointmentslot: String="",
     val pwplus: String="",
     val ComplaintNature: String="",
+    val Customer_Location_Flag:String = "",
+    val Customer_Latitude:String = "",
+    val Customer_Longitude:String = "",
     val Total: String=""
 )
 data class CallGroup(

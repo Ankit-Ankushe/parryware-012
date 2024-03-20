@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.example.parrywareapp.R
+import com.example.parrywareapp.readFromCache
 import com.example.parrywareapp.ui.components.ShowAlertDialog
 import com.example.parrywareapp.ui.theme.Blue100
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
@@ -36,6 +37,7 @@ import com.example.parrywareapp.writeToCache
 @Composable
 fun Login(customViewModel: CustomViewModel, navController: NavHostController, context: Context) {
     val appState by customViewModel._stateFlow.collectAsState()
+
     val (inputMobileNumber, setInputMobileNumber) = remember { mutableStateOf("") }
     val scope = rememberCoroutineScope()
     var showDialog by remember { mutableStateOf(false) }

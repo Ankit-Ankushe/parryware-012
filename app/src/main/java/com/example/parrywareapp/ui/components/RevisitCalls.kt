@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.example.parrywareapp.R
 import com.example.parrywareapp.models.Call
+import com.example.parrywareapp.readFromCache
 import com.example.parrywareapp.ui.viewModel.CustomViewModel
 import com.example.parrywareapp.ui.theme.*
 
@@ -40,13 +41,15 @@ fun RevisitCalls(
   context: Context
 ){
   val appState by customViewModel._stateFlow.collectAsState()
+  val language = readFromCache(context, "lang.txt")
+
   var showAlertDialog by remember { mutableStateOf(false) }
   var showDistanceAlert by remember { mutableStateOf(false) }
   var showLocationAlert by remember { mutableStateOf(false) }
 
   fun onMapIconClicked(call: Call) {
     Log.d("I am here",call.toString())
-    customViewModel.getCustomerLatLongValues(call.ComplaintID.toLong()){lat,long ->
+    customViewModel.getCustomerLatLongValues(call.ComplaintID.toLong(), language){lat,long ->
       Log.d("I am here2","${lat},${long}")
       if(lat.isNotEmpty() && long.isNotEmpty()){
         val location = "${lat},${long}"
@@ -59,14 +62,14 @@ fun RevisitCalls(
     }
   }
   fun onRescheduleClicked(call: Call){
-    customViewModel.getComplaintDetails(call.ComplaintID.toLong()){
+    customViewModel.getComplaintDetails(call.ComplaintID.toLong(),language){
       if(it){
         navController.navigate("rescheduleCall")
       }
     }
   }
   fun onIcon1Clicked(call: Call){
-    customViewModel.getCustomerComplaintHistory(call.ComplaintID.toLong()){ it ->
+    customViewModel.getCustomerComplaintHistory(call.ComplaintID.toLong(),language){ it ->
       if(it){
         navController.navigate("complaintHistory")
       }else{
@@ -79,29 +82,33 @@ fun RevisitCalls(
 
 //  TO CHECK LOCATION GIVE PERMISSION TO USER TO GO INTO THE COMPLAINT IF HE IS UNDER 500 METER RADIUS
 
-//    customViewModel.getCustomerLatLongValues(call.ComplaintID.toLong()){lat,long ->
-//      if(lat.isNotEmpty() && long.isNotEmpty()){
-//        val longitude = appState.userCurrentLocation?.longitude.toString()
-//        val latitude = appState.userCurrentLocation?.latitude.toString()
-//        val distance =  calculateDistance(
-//          lat.toDouble(),
-//          long.toDouble(),
-//          latitude.toDouble(),
-//          longitude.toDouble()
-//        )
-//        if(distance > 500){
-//          showDistanceAlert = true
-//        }else{
-//          customViewModel.getComplaintDetails(call.ComplaintID.toLong()){
-//            if(it){ navController.navigate("serviceCallForm1") } }
-//        }
-//      }
-//    }
+    val customerLat = call.Customer_Latitude
+    val customerLong = call.Customer_Longitude
+    if(call.Customer_Location_Flag == "True"){
+      val longitude = appState.userCurrentLocation?.longitude.toString()
+      val latitude = appState.userCurrentLocation?.latitude.toString()
+      val distance =  calculateDistance(
+        customerLat.toDouble(),
+        customerLong.toDouble(),
+        latitude.toDouble(),
+        longitude.toDouble()
+      )
+      Log.d("Distance in allocated ",distance.toString())
+      if(distance > 500){
+        showDistanceAlert = true
+      }else{
+        customViewModel.getComplaintDetails(call.ComplaintID.toLong(),language){
+          if(it){ navController.navigate("serviceCallForm1") } }
+      }
+    }else{
+      customViewModel.getComplaintDetails(call.ComplaintID.toLong(),language){
+        if(it){ navController.navigate("serviceCallForm1") } }
+    }
 //    ---------------------------------------------------
 
 //    THIS IS TO DIRECTLY GIVE ACCESS TO USER WITHOUT CHECKING LOCATION
-    customViewModel.getComplaintDetails(call.ComplaintID.toLong()){
-      if(it){ navController.navigate("serviceCallForm1") } }
+//    customViewModel.getComplaintDetails(call.ComplaintID.toLong(),language){
+//      if(it){ navController.navigate("serviceCallForm1") } }
 //    -----------------------------------------------------------------------------------------
 
 }

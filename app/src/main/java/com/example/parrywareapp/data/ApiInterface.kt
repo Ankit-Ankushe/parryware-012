@@ -25,8 +25,11 @@ public interface ApiInterface {
         @Path("otp") otp: String
     ): Response<ValidateOTPApiResponse>
 
-    @GET("/api/MyProfile/GetProfile/{mobileNo}")
-    suspend fun getProfileDetails(@Path("mobileNo") mobileNo: Long): Response<ValidateMobileNumberApiResponse>
+    @GET("/api/MyProfile/GetProfileNew/{mobileNo}/{language}")
+    suspend fun getProfileDetails(
+        @Path("mobileNo") mobileNo: Long,
+        @Path("language") language: String
+    ): Response<ValidateMobileNumberApiResponse>
 
     @POST("/api/Calls/Post")
     suspend fun getAllocatedAndRevisitCalls(
@@ -34,8 +37,11 @@ public interface ApiInterface {
     ): Response<GetAllocatedAndRevisitCallsApiResponse>
     @GET("/api/DefectRepair/GetData")
     suspend fun getDefectAndRepairCodes(): Response<FetchDefectAndRepairCodesApiResponse>
-    @GET("/api/ComplaintDetails/GetComplaintDetail/{complaintId}")
-    suspend fun getComplaintDetails(@Path("complaintId") complaintId: Long):Response<FetchComplaintDetailsApiResponse>
+    @GET("/api/ComplaintDetails/GetComplaintDetailNew/{complaintId}/{language}")
+    suspend fun getComplaintDetails(
+        @Path("complaintId") complaintId: Long,
+        @Path("language") language: String
+    ):Response<FetchComplaintDetailsApiResponse>
     @POST("/api/StoreServiceDetails/StoreService")
     suspend fun postRevisitCall(
         @Body requestBody: PostRevisitCallRequest
@@ -53,16 +59,22 @@ public interface ApiInterface {
     suspend fun postRescheduledCall(
         @Body requestBody: ReschedulingRequestBody
     ): Response<String>
-    @GET("/api/ComplaintDetails/GetClosedComplaintDetail/{complaintId}")
-    suspend fun getClosedCallDetails(@Path("complaintId") complaintId: Long):Response<FetchClosedComplaintDetailsApiResponse>
+    @GET("/api/ComplaintDetails/GetClosedComplaintDetailNew/{complaintId}/{language}")
+    suspend fun getClosedCallDetails(
+        @Path("complaintId") complaintId: Long,
+        @Path("language") language : String
+    ):Response<FetchClosedComplaintDetailsApiResponse>
 
     @POST("/api/ClosedCalls/getNewClosedCalls")
     suspend fun getClosedCalls(
         @Body requestBody: GetAllocatedAndRevisitCallsRequest
     ):Response<FetchClosedCallsApiResponse>
 
-    @GET("/api/ComplaintHistory/GetCustomerComplaintHistory/{complaintId}")
-    suspend fun getCustomerComplaintHistory(@Path("complaintId") complaintId: Long):Response<FetchCustomerComplaintHistoryApiResponse>
+    @GET("api/ComplaintHistory/GetCustomerComplaintHistoryNew/{complaintId}/{language}")
+    suspend fun getCustomerComplaintHistory(
+        @Path("complaintId") complaintId: Long,
+        @Path("language") language :String
+    ):Response<FetchCustomerComplaintHistoryApiResponse>
 
     @Multipart
     @POST("/api/StoreUploadImages/UploadFile")

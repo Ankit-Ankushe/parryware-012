@@ -38,7 +38,9 @@ fun Help(customViewModel: CustomViewModel, navController: NavHostController) {
     var expandedBox by remember { mutableStateOf<BoxData?>(null) }
     val versionName = BuildConfig.VERSION_NAME
     LazyColumn(
-        modifier = Modifier.fillMaxSize().background(Color.White),
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.White),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         // First Box with 7% height
@@ -53,7 +55,7 @@ fun Help(customViewModel: CustomViewModel, navController: NavHostController) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(Color(rgb(0,0,255)))
+                    .background(Color(rgb(0, 0, 255)))
                     .padding(horizontal = 16.dp, vertical = 8.dp) // Added padding here
                     .clickable {
                         expandedBox = if (expandedBox == data) null else data
@@ -87,7 +89,7 @@ fun SimpleBox(title: String) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .background(Color(rgb(0,0,255)))
+            .background(Color(rgb(0, 0, 255)))
             .padding(16.dp)
     ) {
         Text(text = title, color = Color.White,  fontSize = 24.sp )
@@ -97,26 +99,26 @@ fun SimpleBox(title: String) {
 fun BoxContent1() {
     val modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
 
-    TextWithListIcon("In dashboard there are two tabs to indicate the number of open calls and calls that are rescheduled/need revisit.", modifier)
-    TextWithListIcon("Each complaint will be displayed as cards. The cards contain the Complaint Number, Complaint Date, Customer Name, Location and Nature of Complaint. There are five icons", modifier)
-    TextWithListIcon("To view the details of the complaints made by the customer. The below image is the sample screen for the details that will be displayed", modifier)
-    TextWithListIcon("To call the Customer. Will be redirected to Keypad screen along with the customer's contact Number.", modifier)
-    TextWithListIcon("To view the route map to reach the customer place from the current location of the technician. (You should allow the app turn on the location). The route map will be displayed only when the address of the customer is recognized by the google maps", modifier)
-    TextWithListIcon("To view the history of the complaint number.", modifier)
+    TextWithListIcon(stringResource(id = R.string.dashboard_para_1), modifier)
+    TextWithListIcon(stringResource(id = R.string.dashboard_para_2), modifier)
+    TextWithListIcon(stringResource(id = R.string.dashboard_para_3), modifier)
+    TextWithListIcon(stringResource(id = R.string.dashboard_para_4), modifier)
+    TextWithListIcon(stringResource(id = R.string.dashboard_para_5), modifier)
+    TextWithListIcon(stringResource(id = R.string.dashboard_para_6), modifier)
 }
 
 @Composable
 fun BoxContent2() {
     val modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
 
-    TextWithListIcon("Click on the arrow in the Complaint of the dashboard to fill in the details about the service offered.", modifier)
-    TextWithListIcon("Touch on Warranty to choose whether the product is in warranty or not. If the product is in warrant you need to enter the purchase bill details and also you upload the image/video regarding the purchase detail.", modifier)
-    TextWithListIcon("When you touch on select image the following screen will appear.", modifier)
-    TextWithListIcon("If you had already taken the photo you can choose gallery to select the image. If you want to take a photo choose Camera. If you want to take video choose Video Camera", modifier)
-    TextWithListIcon("You can fill in the other details like Model/Product Change, the defect type, the repairs type, the status of the complaint and type the remarks and click on the Button.", modifier)
-    TextWithListIcon("You can reschedule the appointment if required by choosing Revisit in visit status. If the status is closed you will see the following screen", modifier)
-    TextWithListIcon("You can enter the Bill No and the Amount against each row. (whichever is applicable).", modifier)
-    TextWithListIcon("If required you can enter the replacement product details. The Otp code to close which is sent to the customer can be entered.", modifier)
+    TextWithListIcon(stringResource(id = R.string.closed_calls_para_1), modifier)
+    TextWithListIcon(stringResource(id = R.string.closed_calls_para_2), modifier)
+    TextWithListIcon(stringResource(id = R.string.closed_calls_para_3), modifier)
+    TextWithListIcon(stringResource(id = R.string.closed_calls_para_4), modifier)
+    TextWithListIcon(stringResource(id = R.string.closed_calls_para_5), modifier)
+    TextWithListIcon(stringResource(id = R.string.closed_calls_para_6), modifier)
+    TextWithListIcon(stringResource(id = R.string.closed_calls_para_7), modifier)
+    TextWithListIcon(stringResource(id = R.string.closed_calls_para_8), modifier)
 }
 
 @Composable
@@ -125,30 +127,30 @@ fun BoxContent3() {
 
     val myProfileText = buildAnnotatedString {
         withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
-            append("My Profile: ")
+            append(stringResource(id = R.string.footer_heading_1))
         }
-        append("To view the technician's details stored in the CRM Database.")
+        append(stringResource(id = R.string.footer_para_1))
     }
 
     TextWithListIcon(myProfileText.toString(), modifier)
 
     val myHistoryText = buildAnnotatedString {
         withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
-            append("History : ")
+            append(stringResource(id = R.string.footer_heading_2))
         }
-        append(" By default it will display the calls assigned to them for the past seven days.")
+        append(stringResource(id = R.string.footer_para_2))
     }
 
     TextWithListIcon(myHistoryText.toString(), modifier)
-    TextWithListIcon("You can change the period to view the service history. Change the from and to date and click on search button. You can also search by the complaint Number.", modifier)
+    TextWithListIcon(stringResource(id = R.string.footer_para_3), modifier)
 }
 
 @Composable
 fun BoxContent4() {
     val modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
 
-    TextWithListIcon("The side menu will be opened when you touch menu icon in the left top corner of the screen. Through the side menu also you can navigate to Dashboard, My Profie and History.", modifier)
-    TextWithListIcon("Until you logout whenever you open the app you will be taken to dashboard. To logout click on the logout menu in the Side Menu When you click yes you will be logging out of the application.", modifier)
+    TextWithListIcon(stringResource(id = R.string.side_menu_para_1), modifier)
+    TextWithListIcon(stringResource(id = R.string.side_menu_para_2), modifier)
 }
 
 @Composable

@@ -43,6 +43,7 @@ import com.example.parrywareapp.data.ApiInterfaceFactory
 import com.example.parrywareapp.data.PostCancelledCallRequest
 import com.example.parrywareapp.data.PostRevisitCallRequest
 import com.example.parrywareapp.openVideoPlayer
+import com.example.parrywareapp.readFromCache
 import com.example.parrywareapp.ui.components.*
 import com.example.parrywareapp.ui.components.dialogs.ImageDialog
 import com.example.parrywareapp.ui.components.dialogs.ShowSuccessDialog
@@ -75,6 +76,8 @@ fun WorkDetails(
   function: () -> Unit
 ) {
   val appState by customViewModel._stateFlow.collectAsState()
+  val language = readFromCache(context, "lang.txt")
+
   val selectedCallDetails = appState.complaintDetails.Complaint.firstOrNull()
   LaunchedEffect(Unit){
     customViewModel.getDefectAndRepairCodes()
@@ -187,7 +190,7 @@ fun WorkDetails(
 
           Log.d("revisit before submit data",revisitFormDetails.toString())
           customViewModel.postRevisitCall(revisitFormDetails!!){
-            if(it){ customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt()){
+            if(it){ customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt(),language){
               if(it){
                 successMessage.value ="Complaint added to revisit successfully"
                 showSuccessDialog.value = true
@@ -203,7 +206,7 @@ fun WorkDetails(
           Log.d("Cancelled form details",cancelledFormDetails.toString())
 
           customViewModel.postCancelledCall(cancelledFormDetails){
-            if(it){ customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt()){
+            if(it){ customViewModel.getAllocatedAndRevisitCalls(appState.profileDetails.PlumberID.toInt(),language){
               successMessage.value ="Complaint Cancelled successfully"
               showSuccessDialog.value = true
               if(it){ navController.navigate("dashboard") } }
