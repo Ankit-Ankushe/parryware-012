@@ -130,6 +130,7 @@ fun DrawerBody(
     scope.launch {
       scaffoldState.drawerState.close()
     }
+    writeToCache(context,"mobNo.txt","")
     navController.navigate("login")
   }
   fun onLogoutClickedNo(){
