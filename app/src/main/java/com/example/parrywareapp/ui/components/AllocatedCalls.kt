@@ -114,192 +114,86 @@ fun AllocatedCalls(
         LazyColumn(modifier = Modifier.fillMaxHeight(0.91f)
         ) {
           items(appState.allocatedCalls) {
-            Column(modifier = Modifier
-              .fillMaxWidth()
-              .padding(0.dp, 20.dp, 0.dp, 10.dp),horizontalAlignment = Alignment.CenterHorizontally
+            Column(modifier = Modifier.fillMaxWidth().padding(0.dp, 20.dp, 0.dp, 10.dp),horizontalAlignment = Alignment.CenterHorizontally
             ) {
-              Column(modifier = Modifier
-                .fillMaxWidth(0.9f)
-                .shadow(
-                  elevation = 10.dp,
-                  RoundedCornerShape(
-                    topStart = 16.dp,
-                    topEnd = 16.dp,
-                    bottomStart = 16.dp,
-                    bottomEnd = 16.dp
-                  )
-                )
-                .background(Color.White),
+              Column(modifier = Modifier.fillMaxWidth(0.9f).shadow(elevation = 10.dp, RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp, bottomStart = 16.dp, bottomEnd = 16.dp)).background(Color.White),
               ) {
-                Card(modifier = Modifier
-                  .height(IntrinsicSize.Min)
-                  .fillMaxWidth(), shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp, bottomStart = 0.dp, bottomEnd = 0.dp)
+                Card(modifier = Modifier.height(IntrinsicSize.Min).fillMaxWidth(), shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp, bottomStart = 0.dp, bottomEnd = 0.dp)
                 ) {
-                  Row(modifier = Modifier
-                    .fillMaxSize()
-                    .background(Color.White)
+                  Row(modifier = Modifier.fillMaxSize().background(Color.White)
                   ) {
-                    Box(modifier = Modifier
-                      .weight(0.5f)
-                      .fillMaxHeight()
+                    Box(modifier = Modifier.weight(0.5f).fillMaxHeight()
                     ) {
                       Column(Modifier.fillMaxWidth()) {
-                        Column(modifier = Modifier
-                          .fillMaxWidth()
-                          .padding(5.dp, 0.dp, 0.dp, 0.dp)
-                          .drawWithContent {
+                        Column(modifier = Modifier.fillMaxWidth().padding(5.dp, 0.dp, 0.dp, 0.dp).drawWithContent {
                             drawContent()
-                            drawLine(
-                              color = Grey100,
-                              start = Offset(size.width, 0f),
-                              end = Offset(size.width, size.height),
-                              strokeWidth = 1.dp.toPx()
-                            )
-                            drawLine(
-                              color = Grey100,
-                              start = Offset(0f, size.height),
-                              end = Offset(size.width, size.height),
-                              strokeWidth = 1.dp.toPx()
-                            )
-                          }
-                          .padding(10.dp)
+                            drawLine(color = Grey100, start = Offset(size.width, 0f), end = Offset(size.width, size.height), strokeWidth = 1.dp.toPx())
+                            drawLine(color = Grey100, start = Offset(0f, size.height), end = Offset(size.width, size.height), strokeWidth = 1.dp.toPx())
+                          }.padding(10.dp)
                         ) {
                           Text(text =  stringResource(R.string.complaint_no), color = Grey700, modifier = Modifier.padding(0.dp, 0.dp, 0.dp, 5.dp), fontSize = 15.sp)
                           Text(text = it.ComplaintNo, color = Blue500, fontSize = 15.sp)
                         }
-                        Column(modifier = Modifier
-                          .fillMaxWidth()
-                          .drawWithContent {
+                        Column(modifier = Modifier.fillMaxWidth().drawWithContent {
                             drawContent()
-                            drawLine(
-                              color = Grey100,
-                              start = Offset(size.width, 0f),
-                              end = Offset(size.width, size.height),
-                              strokeWidth = 1.dp.toPx()
-                            )
-                            drawLine(
-                              color = Grey100,
-                              start = Offset(0f, size.height),
-                              end = Offset(size.width, size.height),
-                              strokeWidth = 1.dp.toPx()
-                            )
-                          }
-                          .padding(10.dp)
+                            drawLine(color = Grey100, start = Offset(size.width, 0f), end = Offset(size.width, size.height), strokeWidth = 1.dp.toPx())
+                            drawLine(color = Grey100, start = Offset(0f, size.height), end = Offset(size.width, size.height), strokeWidth = 1.dp.toPx())
+                          }.padding(10.dp)
                         ) {
                           Text(text = stringResource(R.string.brand_type), color = Grey700, modifier = Modifier.padding(0.dp, 0.dp, 0.dp, 5.dp), fontSize = 15.sp)
                           Text(text = it.BrandType, color = Blue500, fontSize = 15.sp)
                         }
-                        Column(modifier = Modifier
-                          .fillMaxWidth()
-                          .drawWithContent {
+                        Column(modifier = Modifier.fillMaxWidth().drawWithContent {
                             drawContent()
-                            drawLine(
-                              color = Grey100,
-                              start = Offset(size.width, 0f),
-                              end = Offset(size.width, size.height),
-                              strokeWidth = 1.dp.toPx()
-                            )
-                            drawLine(
-                              color = Grey100,
-                              start = Offset(0f, size.height),
-                              end = Offset(size.width, size.height),
-                              strokeWidth = 1.dp.toPx()
-                            )
-                          }
-                          .padding(10.dp)
+                            drawLine(color = Grey100, start = Offset(size.width, 0f), end = Offset(size.width, size.height), strokeWidth = 1.dp.toPx())
+                            drawLine(color = Grey100, start = Offset(0f, size.height), end = Offset(size.width, size.height), strokeWidth = 1.dp.toPx())
+                          }.padding(10.dp)
                         ) {
                           Text(text = stringResource(R.string.complaint_date), color = Grey700, modifier = Modifier.padding(0.dp, 0.dp, 0.dp, 5.dp), fontSize = 15.sp)
                           Text(text = convertToFormattedDate(it.ComplaintDate), color = Blue500, fontSize = 15.sp)
                         }
-                        Column(modifier = Modifier
-                          .fillMaxWidth()
-                          .drawWithContent {
+                        Column(modifier = Modifier.fillMaxWidth().drawWithContent {
                             drawContent()
-                            drawLine(
-                              color = Grey100,
-                              start = Offset(size.width, 0f),
-                              end = Offset(size.width, size.height),
-                              strokeWidth = 1.dp.toPx()
-                            )
-                            drawLine(
-                              color = Grey100,
-                              start = Offset(0f, size.height),
-                              end = Offset(size.width, size.height),
-                              strokeWidth = 1.dp.toPx()
-                            )
-                          }
-                          .padding(10.dp)
+                            drawLine(color = Grey100, start = Offset(size.width, 0f), end = Offset(size.width, size.height), strokeWidth = 1.dp.toPx())
+                            drawLine(color = Grey100, start = Offset(0f, size.height), end = Offset(size.width, size.height), strokeWidth = 1.dp.toPx())
+                          }.padding(10.dp)
                         ) {
                           Text(text = stringResource(R.string.nature_of_complaint), color = Grey700, modifier = Modifier.padding(0.dp, 0.dp, 0.dp, 5.dp), fontSize = 15.sp)
                           Text(text = it.ComplaintNature, color = Blue500, fontSize = 15.sp)
                         }
                       }
                     }
-                    Box(modifier = Modifier
-                      .weight(0.5f)
-                      .fillMaxHeight()
+                    Box(modifier = Modifier.weight(0.5f).fillMaxHeight()
                     ) {
                       Column(Modifier.fillMaxWidth()) {
-                        Column(modifier = Modifier
-                          .fillMaxWidth()
-                          .drawWithContent {
+                        Column(modifier = Modifier.fillMaxWidth().drawWithContent {
                             drawContent()
-                            drawLine(
-                              color = Grey100,
-                              start = Offset(0f, size.height),
-                              end = Offset(size.width, size.height),
-                              strokeWidth = 1.dp.toPx()
-                            )
-                          }
-                          .padding(10.dp)
+                            drawLine(color = Grey100, start = Offset(0f, size.height), end = Offset(size.width, size.height), strokeWidth = 1.dp.toPx())
+                          }.padding(10.dp)
                         ) {
                           Text(text = stringResource(R.string.customer_name), color = Grey700, modifier = Modifier.padding(0.dp, 0.dp, 0.dp, 5.dp), fontSize = 15.sp)
                           Text(text = it.CustomerName, color = Blue500, fontSize = 15.sp)
                         }
-                        Column(modifier = Modifier
-                          .fillMaxWidth()
-                          .drawWithContent {
+                        Column(modifier = Modifier.fillMaxWidth().drawWithContent {
                             drawContent()
-                            drawLine(
-                              color = Grey100,
-                              start = Offset(0f, size.height),
-                              end = Offset(size.width, size.height),
-                              strokeWidth = 1.dp.toPx()
-                            )
-                          }
-                          .padding(10.dp)
+                            drawLine(color = Grey100, start = Offset(0f, size.height), end = Offset(size.width, size.height), strokeWidth = 1.dp.toPx())
+                          }.padding(10.dp)
                         ) {
                           Text(text = stringResource(R.string.pincode), color = Grey700, modifier = Modifier.padding(0.dp, 0.dp, 0.dp, 5.dp), fontSize = 15.sp)
                           Text(text = it.Pincode, color = Blue500, fontSize = 15.sp)
                         }
-                        Column(modifier = Modifier
-                          .fillMaxWidth()
-                          .drawWithContent {
+                        Column(modifier = Modifier.fillMaxWidth().drawWithContent {
                             drawContent()
-                            drawLine(
-                              color = Grey100,
-                              start = Offset(0f, size.height),
-                              end = Offset(size.width, size.height),
-                              strokeWidth = 1.dp.toPx()
-                            )
-                          }
-                          .padding(10.dp)
+                            drawLine(color = Grey100, start = Offset(0f, size.height), end = Offset(size.width, size.height), strokeWidth = 1.dp.toPx())
+                          }.padding(10.dp)
                         ) {
-                          Text(text = stringResource(R.string.area), color = Grey700, modifier = Modifier.padding(0.dp, 0.dp, 0.dp, 5.dp), fontSize = 15.sp)
-                          Text(text = it.Area, color = Blue500, fontSize = 15.sp)
+                          Text(text = stringResource(R.string.mobile_number), color = Grey700, modifier = Modifier.padding(0.dp, 0.dp, 0.dp, 5.dp), fontSize = 15.sp)
+                          Text(text = it.TelephoneNo, color = Blue500, fontSize = 15.sp)
                         }
-                        Column(modifier = Modifier
-                          .fillMaxWidth()
-                          .drawWithContent {
+                        Column(modifier = Modifier.fillMaxWidth().drawWithContent {
                             drawContent()
-                            drawLine(
-                              color = Grey100,
-                              start = Offset(0f, size.height),
-                              end = Offset(size.width, size.height),
-                              strokeWidth = 1.dp.toPx()
-                            )
-                          }
-                          .padding(10.dp)
+                            drawLine(color = Grey100, start = Offset(0f, size.height), end = Offset(size.width, size.height), strokeWidth = 1.dp.toPx())
+                          }.padding(10.dp)
                         ) {
                           Text(text = stringResource(R.string.total_amount), color = Grey700, modifier = Modifier.padding(0.dp, 0.dp, 0.dp, 5.dp), fontSize = 15.sp)
                           Text(text = it.Total, color = Blue500, fontSize = 15.sp)
@@ -309,34 +203,75 @@ fun AllocatedCalls(
                   }
                   Box(modifier = Modifier.fillMaxHeight(), contentAlignment = Alignment.CenterEnd
                   ) {
-                    Icon(imageVector = Icons.Rounded.ArrowCircleRight, contentDescription = "arrow right", modifier = Modifier
-                      .size(40.dp)
-                      .clickable { onArrowClicked(it) }, tint = Blue100) }
+                    Icon(imageVector = Icons.Rounded.ArrowCircleRight, contentDescription = "arrow right", modifier = Modifier.size(40.dp).clickable { onArrowClicked(it) }, tint = Blue100)
                   }
+                }
+
+//----------------------------------------------------------//
+                Column(modifier = Modifier.fillMaxWidth().align(Alignment.CenterHorizontally), horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                  Column(modifier = Modifier.fillMaxWidth().drawWithContent {
+                      drawContent()
+                      drawLine(color = Grey100, start = Offset(0f, size.height), end = Offset(size.width, size.height), strokeWidth = 1.dp.toPx())
+                    }.padding(10.dp)
+                  )  {
+                    Text(text = stringResource(R.string.address), color = Grey700, modifier = Modifier.padding(0.dp, 0.dp, 0.dp, 5.dp), fontSize = 15.sp)
+                    Text(text = it.Address, color = Blue500, fontSize = 15.sp)
+                  }
+                }
+                if(it.pwplus == "True"){
+                  Column(modifier = Modifier.fillMaxWidth().align(Alignment.CenterHorizontally), horizontalAlignment = Alignment.CenterHorizontally
+                  ) {
+                    Column(modifier = Modifier.fillMaxWidth()
+                      .drawWithContent {
+                        drawContent()
+                        drawLine(color = Grey100, start = Offset(0f, size.height), end = Offset(size.width, size.height), strokeWidth = 1.dp.toPx())
+                      }.padding(10.dp)
+                    )  {
+                      Text(text = stringResource(R.string.appointment_date_slot), color = Grey700, modifier = Modifier.padding(0.dp, 0.dp, 0.dp, 5.dp), fontSize = 15.sp)
+                      Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(20.dp)){
+                        Text(text = it.appointmentdate, color = Blue500, fontSize = 15.sp)
+                        Text(text = it.appointmentslot, color = Blue500, fontSize = 15.sp)
+                      }
+                    }
+                  }
+                  Column(modifier = Modifier.fillMaxWidth().align(Alignment.CenterHorizontally), horizontalAlignment = Alignment.CenterHorizontally
+                  ) {
+                    Column(modifier = Modifier.fillMaxWidth().drawWithContent {
+                        drawContent()
+                        drawLine(color = Grey100, start = Offset(0f, size.height), end = Offset(size.width, size.height), strokeWidth = 1.dp.toPx())
+                      }.padding(10.dp)
+                    )  {
+                      Text(text = stringResource(R.string.products), color = Grey700, modifier = Modifier.padding(0.dp, 0.dp, 0.dp, 5.dp), fontSize = 15.sp)
+                      it.Products.forEach { product ->
+                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                          Text(text = product.pdtname,modifier = Modifier.fillMaxWidth(0.6f), color = Blue500, fontSize = 15.sp)
+                          Text(text = product.price, color = Blue500, fontSize = 15.sp)
+                          Text(text = product.quantity, color = Blue500, fontSize = 15.sp)
+                        }
+                      }
+                    }
+                  }
+                }
+//-----------------------------------------------------------------//
+
                 Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(topStart = 0.dp, topEnd = 0.dp, bottomStart = 16.dp, bottomEnd = 16.dp)
                 ) {
-                  Row(modifier = Modifier
-                    .background(Grey100)
-                    .fillMaxWidth()
-                    .padding(0.dp, 10.dp), horizontalArrangement = Arrangement.SpaceAround
+                  Row(modifier = Modifier.background(Grey100).fillMaxWidth().padding(0.dp, 10.dp), horizontalArrangement = Arrangement.SpaceAround
                   ) {
-                    Icon(imageVector = Icons.Default.PermContactCalendar, contentDescription = "arrow right", tint = Blue700, modifier = Modifier
-                      .size(30.dp)
+                    Icon(imageVector = Icons.Default.PermContactCalendar, contentDescription = "arrow right", tint = Blue700, modifier = Modifier.size(30.dp)
                       .clickable { onIcon1Clicked(it) })
-                    Icon(imageVector = Icons.Default.Call, contentDescription = "arrow right", tint = Blue700, modifier = Modifier
-                      .size(30.dp)
+                    Icon(imageVector = Icons.Default.Call, contentDescription = "arrow right", tint = Blue700, modifier = Modifier.size(30.dp)
                       .clickable {
                         val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:${it.TelephoneNo}"))
                         context.startActivity(intent)
                       })
-                    Icon(imageVector = Icons.Default.LocationOn, contentDescription = "arrow right", tint = Blue700, modifier = Modifier
-                      .size(30.dp)
+                    Icon(imageVector = Icons.Default.LocationOn, contentDescription = "arrow right", tint = Blue700, modifier = Modifier.size(30.dp)
                       .clickable { onMapIconClicked(it) })
-                    Icon(imageVector = Icons.Default.EventRepeat, contentDescription = "arrow right", tint = Blue700, modifier = Modifier
-                      .size(30.dp)
+                    Icon(imageVector = Icons.Default.EventRepeat, contentDescription = "arrow right", tint = Blue700, modifier = Modifier.size(30.dp)
                       .clickable { onRescheduleClicked(it) })
-                    Icon(imageVector = Icons.Default.History, contentDescription = "arrow right", tint = Blue700, modifier = Modifier
-                      .size(30.dp)
+                    Icon(imageVector = Icons.Default.History, contentDescription = "arrow right", tint = Blue700, modifier = Modifier.size(30.dp)
                       .clickable { showAlertDialog = true })
                   }
                 }

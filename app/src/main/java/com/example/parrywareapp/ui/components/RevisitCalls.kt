@@ -212,6 +212,52 @@ fun RevisitCalls(
                     Icon(imageVector = Icons.Rounded.ArrowCircleRight, contentDescription = "arrow right", modifier = Modifier.size(40.dp).clickable { onArrowClicked(it) }, tint = Blue100)
                   }
                 }
+//-------------------------------------------------------------------------------------------------------------------//
+                Column(modifier = Modifier.fillMaxWidth().align(Alignment.CenterHorizontally), horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                  Column(modifier = Modifier.fillMaxWidth().drawWithContent {
+                    drawContent()
+                    drawLine(color = Grey100, start = Offset(0f, size.height), end = Offset(size.width, size.height), strokeWidth = 1.dp.toPx())
+                  }.padding(10.dp)
+                  )  {
+                    Text(text = stringResource(R.string.address), color = Grey700, modifier = Modifier.padding(0.dp, 0.dp, 0.dp, 5.dp), fontSize = 15.sp)
+                    Text(text = it.Address, color = Blue500, fontSize = 15.sp)
+                  }
+                }
+                if(it.pwplus == "True"){
+                  Column(modifier = Modifier.fillMaxWidth().align(Alignment.CenterHorizontally), horizontalAlignment = Alignment.CenterHorizontally
+                  ) {
+                    Column(modifier = Modifier.fillMaxWidth()
+                      .drawWithContent {
+                        drawContent()
+                        drawLine(color = Grey100, start = Offset(0f, size.height), end = Offset(size.width, size.height), strokeWidth = 1.dp.toPx())
+                      }.padding(10.dp)
+                    )  {
+                      Text(text = stringResource(R.string.appointment_date_slot), color = Grey700, modifier = Modifier.padding(0.dp, 0.dp, 0.dp, 5.dp), fontSize = 15.sp)
+                      Text(text = "${it.appointmentdate} ${it.appointmentslot}", color = Blue500, fontSize = 15.sp)
+                    }
+                  }
+                  Column(modifier = Modifier.fillMaxWidth().align(Alignment.CenterHorizontally), horizontalAlignment = Alignment.CenterHorizontally
+                  ) {
+                    Column(modifier = Modifier.fillMaxWidth().drawWithContent {
+                      drawContent()
+                      drawLine(color = Grey100, start = Offset(0f, size.height), end = Offset(size.width, size.height), strokeWidth = 1.dp.toPx())
+                    }.padding(10.dp)
+                    )  {
+                      Text(text = stringResource(R.string.products), color = Grey700, modifier = Modifier.padding(0.dp, 0.dp, 0.dp, 5.dp), fontSize = 15.sp)
+                      it.Products.forEach { product ->
+                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                          Text(text = product.pdtname,modifier = Modifier.fillMaxWidth(0.6f), color = Blue500, fontSize = 15.sp)
+                          Text(text = product.price, color = Blue500, fontSize = 15.sp)
+                          Text(text = product.quantity, color = Blue500, fontSize = 15.sp)
+                        }
+                      }
+                    }
+                  }
+                }
+//-------------------------------------------------------------------------------------------------------------------//
+
                 Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(topStart = 0.dp, topEnd = 0.dp, bottomStart = 16.dp, bottomEnd = 16.dp)
                 ) {
                   Row(modifier = Modifier.background(Grey100).fillMaxWidth().padding(0.dp, 10.dp), horizontalArrangement = Arrangement.SpaceAround

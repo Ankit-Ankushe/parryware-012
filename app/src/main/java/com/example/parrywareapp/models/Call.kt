@@ -8,6 +8,7 @@ data class Call(
     val Mobile: String ="",
     val TelephoneNo: String="",
     val Area: String="",
+    val Address: String="",
     val BrandType: String="",
     val Pincode: String="",
     val ComplaintDate: String="",
@@ -21,7 +22,14 @@ data class Call(
     val Customer_Location_Flag:String = "",
     val Customer_Latitude:String = "",
     val Customer_Longitude:String = "",
-    val Total: String=""
+    val Total: String="",
+    val Products: List<Product> = listOf()
+)
+data class Product(
+    val category: String,
+    val pdtname: String,
+    val price: String,
+    val quantity: String
 )
 data class CallGroup(
     val RecentCalls: List<Call>,

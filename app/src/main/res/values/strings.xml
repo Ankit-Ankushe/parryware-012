@@ -11,6 +11,8 @@
     <string name="area">Area</string>
     <string name="nature_of_complaint">Nature of Complaint</string>
     <string name="total_amount">Total Amount</string>
+    <string name="products">Products</string>
+    <string name="appointment_date_slot">Appointment Date &amp; Slot</string>
     <!--    My Profile  -->
     <string name="name">Name</string>
     <string name="contact_number">Contact Number</string>
