@@ -29,5 +29,5 @@ sealed class ParrywareTechnicianRouteItems(val route: String, val label: String,
     object ServiceCallForm2 : NavigationItem("serviceCallForm2",R.string.service_call,Icons.Default.DateRange)
     object RescheduleCall : NavigationItem("rescheduleCall",R.string.reschedule_appointment,Icons.Default.DateRange)
     object CallHistory : NavigationItem("complaintHistory",R.string.customer_complaint_history,Icons.Default.DateRange)
-
+    object CancelCall : NavigationItem("cancelCall",R.string.cancel_call,Icons.Default.DateRange)
 }

@@ -100,6 +100,7 @@
     <string name="others_bill_no">अन्य बिल नं</string>
     <string name="others_bill_amt">अन्य बिल राशि</string>
     <string name="select_date_range">दिनांक सीमा चुनें</string>
+    <string name="cancel_call">रद्द कॉल</string>
     <string name="enter_code">" कोड दर्ज करें"</string>
     <string name="confirm">पुष्टि</string>
     <string name="resend_code">पुन: कोड भेजे</string>

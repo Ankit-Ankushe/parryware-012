@@ -104,6 +104,7 @@
     <string name="crm">CRM</string>
     <string name="app">App</string>
     <string name="reason_for_rescheduling">Reason For Rescheduling</string>
+    <string name="cancel_call">Cancel Call</string>
     <!--  Login & OTP  -->
     <string name="enter_code">Enter Code</string>
     <string name="confirm">Confirm</string>

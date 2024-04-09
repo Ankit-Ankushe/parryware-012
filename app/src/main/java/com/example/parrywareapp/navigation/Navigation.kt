@@ -111,6 +111,9 @@ fun Navigation(
       }else if(currentRoute == "complaintHistory"){
         appTitle = "Customer Complaint History"
         navigationIcon = "Back"
+      }else if(currentRoute == "cancelCall"){
+        appTitle = "Cancel Call"
+        navigationIcon = "Back"
       }
       AppBar(
         navController = navController,
@@ -288,6 +291,9 @@ fun NavigationController(
     }
     composable(ParrywareTechnicianRouteItems.CallHistory.route){
       CustomerComplaintHistory(customViewModel,navController,context)
+    }
+    composable(ParrywareTechnicianRouteItems.CancelCall.route){
+      CancelCall(customViewModel,navController,context)
     }
   }
 }
