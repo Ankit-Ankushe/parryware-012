@@ -34,7 +34,7 @@
         </activity>
         <provider
             android:name="androidx.core.content.FileProvider"
-            android:authorities="com.example.parrywareapp.fileprovider"
+            android:authorities="com.technician.parrywareapp.fileprovider"
             android:exported="false"
             android:grantUriPermissions="true"
             >

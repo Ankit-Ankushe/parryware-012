@@ -7,11 +7,11 @@ plugins {
 }
 
 android {
-    namespace 'com.example.parrywareapp'
+    namespace 'com.technician.parrywareapp'
     compileSdk 33
 
     defaultConfig {
-        applicationId "com.example.parrywareapp"
+        applicationId "com.technician.parrywareapp"
         minSdk 24
         targetSdk 33
         versionCode 2
