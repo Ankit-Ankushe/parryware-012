@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.util.Log
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -15,6 +16,7 @@ import androidx.compose.material.Icon
 import androidx.compose.material.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.outlined.Cancel
 import androidx.compose.material.icons.rounded.ArrowCircleRight
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -47,19 +49,17 @@ fun RevisitCalls(
   var showAlertDialog by remember { mutableStateOf(false) }
   var showDistanceAlert by remember { mutableStateOf(false) }
   var showLocationAlert by remember { mutableStateOf(false) }
-
+  var showCommonAlert by remember { mutableStateOf(false) }
+  var alertMessage by remember {mutableStateOf("")}
   fun onMapIconClicked(call: Call) {
-    Log.d("I am here",call.toString())
-    customViewModel.getCustomerLatLongValues(call.ComplaintID.toLong(), language){lat,long ->
-      Log.d("I am here2","${lat},${long}")
-      if(lat.isNotEmpty() && long.isNotEmpty()){
-        val location = "${lat},${long}"
-        val url = "https://www.google.com/maps/search/?api=1&query=$location"
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-        context.startActivity(intent)
-      }else{
-        showLocationAlert = true
-      }
+    if(call.Customer_Location_Flag == "False"){
+      alertMessage = "Don't have location for this complaint"
+      showCommonAlert = true
+    }else{
+      val location = "${call.Customer_Latitude},${call.Customer_Longitude}"
+      val url = "https://www.google.com/maps/search/?api=1&query=$location"
+      val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+      context.startActivity(intent)
     }
   }
   fun onRescheduleClicked(call: Call){
@@ -78,6 +78,12 @@ fun RevisitCalls(
       }
 
     }
+  }
+  fun onCancelClicked(call:Call){
+    customViewModel.getComplaintDetails(call.ComplaintID.toLong(),language){
+      if(it){navController.navigate("cancelCall")}else{
+        Toast.makeText(context,"Error Occurred", Toast.LENGTH_SHORT).show()
+      } }
   }
   fun onArrowClicked(call: Call) {
 
@@ -113,6 +119,7 @@ fun RevisitCalls(
 //    -----------------------------------------------------------------------------------------
 
 }
+  if(showCommonAlert) { ShowAlertDialog(message = alertMessage, context = context, onDismiss = { showCommonAlert = false }) }
   if(showAlertDialog){ ShowAlertDialog(message = "Customer doesn't have call history", context = context,onDismiss = { showAlertDialog = false },title ="INFO") }
   if(showDistanceAlert){
     ShowAlertDialog(message = "You are not under 500meter from the customer location", context = context, onDismiss = { showDistanceAlert = false })
@@ -281,6 +288,9 @@ fun RevisitCalls(
                     Icon(imageVector = Icons.Default.History, contentDescription = "arrow right", tint = Blue700, modifier = Modifier
                       .size(30.dp)
                       .clickable { showAlertDialog = true })
+                    Icon(imageVector = Icons.Outlined.Cancel, contentDescription = "arrow right", tint = Blue700, modifier = Modifier
+                      .size(30.dp)
+                      .clickable { onCancelClicked(it) })
                   }
                 }
               }
