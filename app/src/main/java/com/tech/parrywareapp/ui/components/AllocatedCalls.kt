@@ -101,7 +101,7 @@ fun AllocatedCalls(
           longitude.toDouble()
         )
         Log.d("Distance in allocated ",distance.toString())
-        if(distance > 500){
+        if(distance > 1000){
           showDistanceAlert = true
         }else{
           customViewModel.getComplaintDetails(call.ComplaintID.toLong(),language){
