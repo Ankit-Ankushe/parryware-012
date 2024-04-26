@@ -29,6 +29,7 @@ fun NoData(){
             Image(
                 painter = painterResource(id = R.drawable.no_data),
                 contentDescription = null,
+                modifier = Modifier.size(150.dp),
                 contentScale = ContentScale.Crop,
             )
             Spacer(modifier = Modifier.height(10.dp))
