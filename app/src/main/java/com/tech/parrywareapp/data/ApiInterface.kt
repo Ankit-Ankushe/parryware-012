@@ -13,8 +13,11 @@ public interface ApiInterface {
     @GET("/api/StoreServiceDetails/GetProductCategory")
     suspend fun getProductCategories(): Response<FetchProductCategoryApiResponse>
 
-    @GET("/api/MyProfile/GetProfile/{mobileNo}")
-    suspend fun validateMobileNo(@Path("mobileNo") mobileNo: Long): Response<ValidateMobileNumberApiResponse>
+    @GET("/api/MyProfile/GetProfileNew/{mobileNo}/{language}")
+    suspend fun validateMobileNo(
+        @Path("mobileNo") mobileNo: Long,
+        @Path("language") language: String
+    ): Response<ValidateMobileNumberApiResponse>
 
     @GET("/api/Common/ViewOTP/{mobileNo}")
     suspend fun getOTP(@Path("mobileNo") mobileNo: Long): Response<FetchOTPApiResponse>

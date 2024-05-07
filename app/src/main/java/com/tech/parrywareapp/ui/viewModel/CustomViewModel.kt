@@ -174,9 +174,9 @@ class CustomViewModel : ViewModel() {
         }
     }
 
-    fun validateMobileNo(mobileNo: Long, callback: (Boolean) -> Unit) {
+    fun validateMobileNo(mobileNo: Long, callback: (Boolean, String) -> Unit) {
         viewModelScope.launch {
-            val response = retrofit.validateMobileNo(mobileNo)
+            val response = retrofit.validateMobileNo(mobileNo,"English")
             val gson = GsonBuilder().setPrettyPrinting().create()
 
             if (response.isSuccessful) {
@@ -188,19 +188,28 @@ class CustomViewModel : ViewModel() {
                         )
                         newState
                     }
-                    callback(true)
-                } else {
+                    callback(true,"")
+                } else if(response?.status == 404){
                     _uiState.update { currentState: AppState ->
                         val newState = currentState.copy(
-                            mobileNoValidationMessage = "Mobile Number is not registered with Parryware"
+                            mobileNoValidationMessage = "Error 404 : Not Found"
                         )
                         newState
                     }
-                    callback(false)
+                    callback(false,"Error 404 : Not Found")
+                } else{
+                    _uiState.update { currentState: AppState ->
+                        val newState = currentState.copy(
+                            mobileNoValidationMessage = response!!.Plumber[0].Message!!
+                        )
+                        newState
+                    }
+                    Log.d("validation message",response!!.Plumber.toString())
+                    callback(false,response!!.Plumber[0].Message)
                 }
             } else {
                 Log.d("error response", "${response.errorBody()}")
-                callback(false)
+                callback(false,"")
             }
         }
     }

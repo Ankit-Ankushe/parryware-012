@@ -115,7 +115,7 @@
     <string name="success">सफलता</string>
     <string name="ok">" ठीक है"</string>
     <string name="customer_doesnt_have_call_history">ग्राहक के पास कॉल इतिहास नहीं है</string>
-    <string name="not_under_500m">आप ग्राहक स्थान से 500 मीटर के दायरे में नहीं हैं</string>
+    <string name="not_under_1000m">आप ग्राहक स्थान से 1000 मीटर के दायरे में नहीं हैं</string>
     <string name="dont_have_customer_location">ग्राहक का स्थान नहीं है</string>
     <string name="add_purchase_details">" खरीद विवरण जोड़ें"</string>
     <string name="add_travelled_km">यात्रा की गई किमी जोड़ें</string>

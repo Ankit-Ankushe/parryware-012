@@ -56,13 +56,13 @@ fun Login(customViewModel: CustomViewModel, navController: NavHostController, co
         try {
             val mobileNumber = inputMobileNumber.toLong()
             customViewModel.setMobileNo(mobileNumber)
-            customViewModel.validateMobileNo(mobileNumber){ isValid->
+            customViewModel.validateMobileNo(mobileNumber){ isValid,message->
                 if (isValid) {
                     customViewModel.getOTP(mobileNumber)
                     navController.navigate("otp")
                 } else {
-                    showDialog = true
-                    setAlertMessage("Mobile Number is not registered with Parryware")
+                        showDialog = true
+                        setAlertMessage(message)
                 }
             }
         } catch (e: NumberFormatException) {

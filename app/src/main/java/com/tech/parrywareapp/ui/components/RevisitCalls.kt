@@ -122,7 +122,7 @@ fun RevisitCalls(
   if(showCommonAlert) { ShowAlertDialog(message = alertMessage, context = context, onDismiss = { showCommonAlert = false }) }
   if(showAlertDialog){ ShowAlertDialog(message = "Customer doesn't have call history", context = context,onDismiss = { showAlertDialog = false },title ="INFO") }
   if(showDistanceAlert){
-    ShowAlertDialog(message = "You are not under 500meter from the customer location", context = context, onDismiss = { showDistanceAlert = false })
+    ShowAlertDialog(message = "You are not under 1000meter from the customer location", context = context, onDismiss = { showDistanceAlert = false })
   }
   if(showLocationAlert){
     ShowAlertDialog(message = "Don't have customer's location", context = context, onDismiss = { showLocationAlert = false })

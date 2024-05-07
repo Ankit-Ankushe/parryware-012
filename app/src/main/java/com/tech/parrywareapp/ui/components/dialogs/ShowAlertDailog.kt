@@ -13,7 +13,7 @@ fun ShowAlertDialog(message: String, context: Context, onDismiss: () -> Unit, ti
         "Invalid Mobile Number" -> stringResource(id = R.string.invalid_m_no)
         "Invalid OTP" -> stringResource(id = R.string.invalid_otp)
         "Customer doesn't have call history" -> stringResource(id = R.string.customer_doesnt_have_call_history)
-        "You are not under 500meter from the customer location" -> stringResource(id = R.string.not_under_500m)
+        "You are not under 1000meter from the customer location" -> stringResource(id = R.string.not_under_1000m)
         "Don't have customer's location" -> stringResource(id = R.string.dont_have_customer_location)
         "Add purchase details" -> stringResource(id = R.string.add_purchase_details)
         "Add travelled KM" -> stringResource(id = R.string.add_travelled_km)

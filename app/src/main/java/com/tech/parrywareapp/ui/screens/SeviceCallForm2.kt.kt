@@ -64,7 +64,7 @@ fun ServiceCallForm2(
     ShowSuccessDialog(message = successMessage.value, context = context, onDismiss = { showSuccessDialog.value = false })
   }
   if(showDialog.value){
-    ShowAlertDialog(message = "You are not under 500meter from the customer location", context = context, onDismiss = { showDialog.value = false })
+    ShowAlertDialog(message = "You are not under 1000meter from the customer location", context = context, onDismiss = { showDialog.value = false })
   }
   if(submitClicked.value && submitForm2.value){
     submitClicked.value = false

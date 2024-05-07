@@ -122,7 +122,7 @@
     <string name="want_to_logout">Do you want to Logout?</string>
     <!-- allocated calls alerts   -->
     <string name="customer_doesnt_have_call_history">Customer does\'t have call history</string>
-    <string name="not_under_500m">You are not under 500meter from the customer location</string>
+    <string name="not_under_1000m">You are not under 1000meter from the customer location</string>
     <string name="dont_have_customer_location">Don\'t have customer\'s location</string>
     <string name="add_purchase_details">Add purchase details</string>
     <string name="add_travelled_km">Add travelled KM</string>

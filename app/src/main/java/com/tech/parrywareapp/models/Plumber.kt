@@ -7,5 +7,6 @@ data class Plumber(
     val Address: String = "",
     val City: String = "",
     val Pincode: String = "",
-    val CCCID: String = ""
+    val CCCID: String = "",
+    val Message : String =""
 )
