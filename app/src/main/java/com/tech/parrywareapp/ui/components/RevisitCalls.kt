@@ -52,7 +52,7 @@ fun RevisitCalls(
   var showCommonAlert by remember { mutableStateOf(false) }
   var alertMessage by remember {mutableStateOf("")}
   fun onMapIconClicked(call: Call) {
-    if(call.Customer_Location_Flag == "False"){
+    if(call.Customer_Latitude.isEmpty() && call.Customer_Longitude.isEmpty()){
       alertMessage = "Don't have location for this complaint"
       showCommonAlert = true
     }else{
