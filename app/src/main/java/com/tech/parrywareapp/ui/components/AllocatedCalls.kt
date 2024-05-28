@@ -101,7 +101,7 @@ fun AllocatedCalls(
           longitude.toDouble()
         )
         Log.d("Distance in allocated ",distance.toString())
-        if(distance > 1000){
+        if(distance > call.Customer_Restrict_Radius.toInt()){
           showDistanceAlert = true
         }else{
           customViewModel.getComplaintDetails(call.ComplaintID.toLong(),language){
@@ -125,8 +125,7 @@ fun AllocatedCalls(
   if(showCommonAlert) { ShowAlertDialog(message = alertMessage, context = context, onDismiss = { showCommonAlert = false }) }
   if(showAlertDialog){ ShowAlertDialog(message = "Customer doesn't have call history", context = context,onDismiss = { showAlertDialog = false },title ="INFO") }
   if(showDistanceAlert){
-    ShowAlertDialog(message = "You are not under 1000meter from the customer location", context = context, onDismiss = { showDistanceAlert = false })
-    ShowAlertDialog(message = "You are not under 1000meter from the customer location", context = context, onDismiss = { showDistanceAlert = false })
+    ShowAlertDialog(message = "Distance message 2", context = context, onDismiss = { showDistanceAlert = false })
   }
   Column(modifier = Modifier.padding(bottom = 20.dp) ,verticalArrangement = Arrangement.Center,horizontalAlignment = Alignment.CenterHorizontally) {
     if (appState.showLoader) { ShowLoader() } else { if (appState.allocatedCalls.isEmpty()) { NoData()

@@ -134,6 +134,7 @@
     <string name="complaint_rescheduled">Complaint rescheduled successfully</string>
     <string name="complaint_closed">Complaint closed successfully</string>
     <string name="add_remark_standard_exemption">Add remark for standard exemption</string>
+    <string name="location_general_alert">You cannot open the complaint because you are not within the required radius of the customer\'s location.</string>
     <!--TOAST MESSAGES-->
     <string name="image_added_success">Image Added Successfully</string>
     <string name="video_added_success">Video Added Successfully</string>

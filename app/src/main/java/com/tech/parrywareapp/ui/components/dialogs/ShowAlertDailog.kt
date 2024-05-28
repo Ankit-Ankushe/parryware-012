@@ -21,6 +21,7 @@ fun ShowAlertDialog(message: String, context: Context, onDismiss: () -> Unit, ti
         "Add At Least 1 Product Category" -> stringResource(id = R.string.atleast_one_product_category)
         "Add reason for rescheduling" -> stringResource(id = R.string.add_reason_for_rescheduling)
         "Add remark for standard exemption" -> stringResource(id = R.string.add_remark_standard_exemption)
+        "Distance message 2" -> stringResource(id = R.string.location_general_alert)
         else -> message
     }
     AlertDialog.Builder(context)

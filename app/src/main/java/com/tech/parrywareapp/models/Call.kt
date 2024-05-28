@@ -22,6 +22,7 @@ data class Call(
     val Customer_Location_Flag:String = "",
     val Customer_Latitude:String = "",
     val Customer_Longitude:String = "",
+    val Customer_Restrict_Radius:String="",
     val Total: String="",
     val Products: List<Product> = listOf()
 )
