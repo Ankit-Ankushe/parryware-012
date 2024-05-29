@@ -2,10 +2,12 @@ package com.tech.parrywareapp.ui.components
 
 import android.Manifest
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Build
+import android.provider.MediaStore
 import android.util.Log
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -23,6 +25,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
@@ -79,33 +82,39 @@ fun Content(
     mutableStateOf<Boolean>(false)
   }
   LaunchedEffect(selectedImageUris) {
-      if(selectedImageUris.isNotEmpty()){
-        customViewModel.onImageSelected(sourceButton,selectedImageUris)
-      }
+    if (selectedImageUris.isNotEmpty()) {
+      customViewModel.onImageSelected(sourceButton, selectedImageUris)
+    }
   }
   // TO STOP BOTTOM SHEET
-  if(imageDone){
+  if (imageDone) {
     showBottomSheet.value = false
   }
 
+  val context = LocalContext.current
+
+
   // PHOTO GALLERY
   val externalStoragePermissionLauncher = rememberLauncherForActivityResult(
-    contract = ActivityResultContracts.RequestPermission(),
+    contract = ActivityResultContracts.RequestMultiplePermissions(),
     onResult = { isGranted -> Log.d("permission Granted", isGranted.toString()) }
   )
   val multiplePhotoPickerLauncher = rememberLauncherForActivityResult(
     contract = ActivityResultContracts.PickMultipleVisualMedia()
-  ){ uris ->
-    selectedImageUris = if(sourceButton == "Purchase Details"){
+  ) { uris ->
+    selectedImageUris = if (sourceButton == "Purchase Details") {
       appState.purchaseDetailsSelectedImageUris + uris
-    }else{
+    } else {
       appState.productDetailsSelectedImageUris + uris
     }
     imageDone = true
     if(uris.isNotEmpty()){
-      Toast.makeText(context,context.getString(R.string.image_added_success), Toast.LENGTH_SHORT).show()
+      Toast.makeText(context, context.getString(R.string.image_added_success), Toast.LENGTH_SHORT)
+        .show()
     }
-  }
+}
+
+
 
   // CAMERA IMAGE CAPTURE
   var capturedImageBitmap by remember { mutableStateOf<Bitmap?>(null) }
@@ -172,10 +181,10 @@ fun Content(
         .background(Color.Transparent)
         .align(Alignment.Start),
       onClick = {
-        if (ContextCompat.checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
+        if ((ContextCompat.checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) || ContextCompat.checkSelfPermission(context, Manifest.permission.READ_MEDIA_IMAGES) == PackageManager.PERMISSION_GRANTED) {
           multiplePhotoPickerLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
         } else {
-          externalStoragePermissionLauncher.launch(Manifest.permission.READ_EXTERNAL_STORAGE)
+          externalStoragePermissionLauncher.launch(arrayOf(Manifest.permission.READ_MEDIA_IMAGES,Manifest.permission.READ_EXTERNAL_STORAGE))
         }
       },
 

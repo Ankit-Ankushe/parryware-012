@@ -4,9 +4,11 @@ import TabViewModel
 import TabbedScreen
 import android.Manifest
 import android.content.Context
+import android.os.Build
 import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -26,6 +28,7 @@ import com.tech.parrywareapp.ui.viewModel.CustomViewModel
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationCallback
 
+@RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
 fun Dashboard(
   customViewModel: CustomViewModel,
@@ -41,7 +44,7 @@ fun Dashboard(
   val appState by customViewModel._stateFlow.collectAsState()
 
   val externalStoragePermissionLauncher = rememberLauncherForActivityResult(
-    contract = ActivityResultContracts.RequestPermission(),
+    contract = ActivityResultContracts.RequestMultiplePermissions(),
     onResult = { isGranted -> Log.d("permission Granted", isGranted.toString()) }
   )
   val cameraPermissionLauncher = rememberLauncherForActivityResult(
@@ -51,7 +54,7 @@ fun Dashboard(
   // LaunchedEffect to perform initialization tasks
   LaunchedEffect(Unit) {
     cameraPermissionLauncher.launch( Manifest.permission.CAMERA)
-    externalStoragePermissionLauncher.launch(Manifest.permission.READ_EXTERNAL_STORAGE)
+    externalStoragePermissionLauncher.launch(arrayOf(Manifest.permission.READ_MEDIA_IMAGES,Manifest.permission.READ_MEDIA_VIDEO,Manifest.permission.READ_EXTERNAL_STORAGE,Manifest.permission.ACCESS_COARSE_LOCATION,Manifest.permission.ACCESS_FINE_LOCATION))
     GetLocation(fusedLocationClient = fusedLocationClient, customViewModel = customViewModel,context,locationCallback){
       it
     }
