@@ -19,7 +19,7 @@ public interface ApiInterface {
         @Path("language") language: String
     ): Response<ValidateMobileNumberApiResponse>
 
-    @GET("/api/Common/ViewOTP/{mobileNo}")
+    @GET("/api/MyProfile/SendOTP/{mobileNo}")
     suspend fun getOTP(@Path("mobileNo") mobileNo: Long): Response<FetchOTPApiResponse>
 
     @GET("/api/MyProfile/ValidateOTP/{mobileNo}/{otp}")

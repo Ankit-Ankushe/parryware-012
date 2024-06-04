@@ -105,7 +105,7 @@ fun DrawerHeader() {
           Text(text = "Welcome", color = Color.White)
         }
         Row{
-          Text(text = "Test Plumber", color = Blue100, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+          Text(text = "Technician", color = Blue100, fontSize = 24.sp, fontWeight = FontWeight.Bold)
         }
       }
     }

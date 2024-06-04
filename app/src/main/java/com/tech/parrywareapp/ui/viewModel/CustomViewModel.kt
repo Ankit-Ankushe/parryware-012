@@ -231,7 +231,7 @@ class CustomViewModel : ViewModel() {
                     }
                 }
             } else {
-                Log.d("error response", "${response.errorBody()}")
+                Log.d("OTP error response", "${response.errorBody()}")
             }
         }
     }
