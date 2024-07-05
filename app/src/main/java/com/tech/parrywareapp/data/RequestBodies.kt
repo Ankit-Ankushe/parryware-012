@@ -86,6 +86,7 @@ data class PostClosedCallRequestBody(
     @SerializedName("otpcode") val otpCode: String,
     @SerializedName("close_complaint_latitude") val close_complaint_latitude: String,
     @SerializedName("close_complaint_longitude") val close_complaint_longitude: String,
+    @SerializedName("close_pincode") val close_pincode: String,
     @SerializedName("closeremarks") val closeRemarks: String,
     @SerializedName("imagenames") val imageNames: List<String>,  // Using List for clarity
     @SerializedName("imagenamesproduct") val imageNamesProduct: List<String>,

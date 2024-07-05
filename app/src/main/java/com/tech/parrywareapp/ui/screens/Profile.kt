@@ -50,7 +50,7 @@ fun Profile(customViewModel: CustomViewModel, navHostController: NavHostControll
 private fun ProfileDetailsCard(profileDetails: Plumber) {
     val scrollState = rememberScrollState()
 
-    Box(
+    Column(
         modifier = Modifier
             .fillMaxHeight(0.92f)
             .fillMaxWidth(1f)
@@ -59,14 +59,16 @@ private fun ProfileDetailsCard(profileDetails: Plumber) {
             .verticalScroll(scrollState)
 
     ) {
+        ProfileHeader(profileDetails.PlumberName)
+        Spacer(modifier = Modifier.height(15.dp))
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
                 .fillMaxWidth()
         ) {
-            ProfileHeader(profileDetails.PlumberName)
-            Spacer(modifier = Modifier.height(15.dp))
-            Divider(modifier = Modifier.fillMaxWidth().height(1.dp),
+            Divider(modifier = Modifier
+                .fillMaxWidth()
+                .height(1.dp),
                     color = Color.Gray.copy(alpha = 0.5f))
             Spacer(modifier = Modifier.height(10.dp))
             ProfileContent(stringResource(R.string.contact_number), profileDetails.ContactNumber)
@@ -102,7 +104,7 @@ private fun ProfileHeader (name:String) {
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .fillMaxWidth()
-            .height(120.dp)
+//            .height(120.dp)
     ){
         Column() {
             Row(

@@ -64,7 +64,7 @@ fun ServiceCallForm2(
     ShowSuccessDialog(message = successMessage.value, context = context, onDismiss = { showSuccessDialog.value = false })
   }
   if(showDialog.value){
-    ShowAlertDialog(message = "Distance message 2", context = context, onDismiss = { showDialog.value = false })
+    ShowAlertDialog(message = "Not able to fetch your location", context = context, onDismiss = { showDialog.value = false })
   }
   if(submitClicked.value && submitForm2.value){
     submitClicked.value = false
@@ -73,6 +73,9 @@ fun ServiceCallForm2(
       if(it){
         var technicianLongitude = appState.userCurrentLocation?.longitude.toString()
         var technicianLatitude = appState.userCurrentLocation?.latitude.toString()
+        val pinCode = getPincodeFromLatLong(technicianLatitude.toDouble(),technicianLongitude.toDouble(),context)
+        Log.d("Pin code", "$pinCode $technicianLatitude $technicianLongitude")
+
 //COMMENTED CODE IS FOR LOCATION CHECK (USER UNDER 500M RADIUS) IF REQUIRED UNCOMMENT
 
 //        val distance = selectedCallDetails?.let { selectedCall ->
@@ -101,11 +104,10 @@ fun ServiceCallForm2(
             }
           }
         }
-//        if (distance != null) {
-//          if(distance > 500){
-//            showDialog.value = true
-//            submitClicked.value = false
-//          }else{
+          if(technicianLongitude == null || technicianLatitude == null){
+            showDialog.value = true
+            submitClicked.value = false
+          }else{
             selectedCallDetails?.let { selectedCall->
               val closedFormDetails = PostClosedCallRequestBody(
                 complaintId = selectedCall.ComplaintID.toInt(),
@@ -160,9 +162,11 @@ fun ServiceCallForm2(
                 imageNamesProduct = listOf(),
                 close_complaint_latitude = technicianLatitude,
                 close_complaint_longitude = technicianLongitude,
+                close_pincode = pinCode,
                 Standardexemptionremarks = appState.serviceCallVisitDetails.standardExemptionRemark
               )
-              Log.d("closed form detail",closedFormDetails.toString())
+
+//              Log.d("list",closedFormDetails.toString())
               appState.productDetailsSelectedImageUris.forEachIndexed {count,it ->
                 val timestamp = SimpleDateFormat("yyyyMMdd_HHmmssSSS", Locale.getDefault()).format(
                   Date()
@@ -194,10 +198,9 @@ fun ServiceCallForm2(
                 }
               }
             }
-//          }
-//        }
+          }
+        }
       }
-    }
   }
 
   GetLocation(fusedLocationClient = fusedLocationClient, customViewModel = customViewModel,context,locationCallback,){
