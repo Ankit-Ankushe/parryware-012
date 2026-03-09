@@ -58,7 +58,7 @@ class MainActivity : ComponentActivity() {
 
     //For App update feature
     private lateinit var appUpdateManager: AppUpdateManager
-    private val updateType= AppUpdateType.IMMEDIATE
+    private val updateType= AppUpdateType.FLEXIBLE
 
     @RequiresApi(Build.VERSION_CODES.O)
     override fun attachBaseContext(newBase: Context) {

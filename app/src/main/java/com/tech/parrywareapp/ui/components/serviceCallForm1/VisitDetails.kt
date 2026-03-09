@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.Build
 import android.widget.Toast
 import androidx.annotation.RequiresApi
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -16,9 +17,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.*
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material.icons.filled.Cancel
-import androidx.compose.material.icons.filled.PhotoCamera
+import androidx.compose.material.icons.filled.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -27,12 +26,15 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.tech.parrywareapp.R
+import com.tech.parrywareapp.openPdfViewer
+import com.tech.parrywareapp.openVideoPlayer
 import com.tech.parrywareapp.ui.components.dialogs.AlertSingleChoiceView
 import com.tech.parrywareapp.ui.components.BottomSheet
 import com.tech.parrywareapp.ui.components.dialogs.ImageDialog
@@ -241,12 +243,57 @@ fun VisitDetails(
         }
       }
     }
-    if(appState.purchaseDetailsSelectedImageUris.isNotEmpty()){
+    if (appState.purchaseDetailsSelectedImageUris.isNotEmpty()) {
       Spacer(modifier = Modifier.height(5.dp))
-      LazyRow(){
-        items(appState.purchaseDetailsSelectedImageUris){ uri ->
-          Box(modifier = Modifier.clickable { showImagePreview(uri) }
+      LazyRow {
+        items(appState.purchaseDetailsSelectedImageUris) { uri ->
+          // Determine media type based on URI
+          val mimeType = context.contentResolver.getType(uri)
+
+          Box(
+            modifier = Modifier
+              .size(100.dp)
+              .clickable {
+                when {
+                  mimeType?.startsWith("image/") == true -> {
+                    showImagePreview(uri) // Show image preview as before
+                  }
+                  mimeType?.startsWith("video/") == true -> {
+                    Uri.parse(uri.toString()).openVideoPlayer(context) // Open video player
+                  }
+                  mimeType == "application/pdf" -> {
+                    Uri.parse(uri.toString()).openPdfViewer(context) // Open PDF viewer
+                  }
+                }
+              }
           ) {
+            when {
+              mimeType?.startsWith("image/") == true -> {
+                // Display image preview
+                AsyncImage(
+                  model = uri,
+                  contentDescription = null,
+                  modifier = Modifier.fillMaxSize(),
+                  contentScale = ContentScale.Crop
+                )
+              }
+              mimeType?.startsWith("video/") == true -> {
+                // Display video icon overlay
+                Image(
+                  painter = painterResource(id = R.drawable.video_icon),
+                  contentDescription = null,
+                  modifier = Modifier.fillMaxSize().align(Alignment.Center),
+                )
+              }
+              mimeType == "application/pdf" -> {
+                // Display PDF icon overlay
+                Image(
+                  painter = painterResource(id = R.drawable.pdf_icon),
+                  contentDescription = null,
+                  modifier = Modifier.fillMaxSize().align(Alignment.Center),
+                )
+              }
+            }
             AsyncImage(model = uri, contentDescription = null, modifier = Modifier.size(100.dp), contentScale = ContentScale.Crop)
             Box(modifier = Modifier
               .padding(75.dp, 0.dp, 0.dp, 0.dp)
@@ -255,11 +302,27 @@ fun VisitDetails(
             ) {
               Icon(imageVector = Icons.Filled.Cancel, contentDescription = null, tint = Color.White)
             }
+
+            // Cancel icon to remove item
+            Box(
+              modifier = Modifier
+                .padding(75.dp, 0.dp, 0.dp, 0.dp)
+                .fillMaxWidth()
+                .clickable { removeImageFromSelectedImages(uri) }
+            ) {
+              Icon(
+                imageVector = Icons.Filled.Cancel,
+                contentDescription = null,
+                tint = Color.Black
+              )
+            }
           }
+
           Spacer(modifier = Modifier.width(10.dp))
         }
       }
     }
+
     Divider(Modifier.padding(0.dp, 5.dp), DividerColor)
   }
 }

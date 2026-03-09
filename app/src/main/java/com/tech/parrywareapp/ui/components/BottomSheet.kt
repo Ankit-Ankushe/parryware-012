@@ -94,26 +94,55 @@ fun Content(
   val context = LocalContext.current
 
 
-  // PHOTO GALLERY
+//  // PHOTO GALLERY
+//  val externalStoragePermissionLauncher = rememberLauncherForActivityResult(
+//    contract = ActivityResultContracts.RequestMultiplePermissions(),
+//    onResult = { isGranted -> Log.d("permission Granted", isGranted.toString()) }
+//  )
+//  val multiplePhotoPickerLauncher = rememberLauncherForActivityResult(
+//    contract = ActivityResultContracts.PickMultipleVisualMedia()
+//  ) { uris ->
+//    selectedImageUris = if (sourceButton == "Purchase Details") {
+//      appState.purchaseDetailsSelectedImageUris + uris
+//    } else {
+//      appState.productDetailsSelectedImageUris + uris
+//    }
+//    imageDone = true
+//    if(uris.isNotEmpty()){
+//      Toast.makeText(context, context.getString(R.string.image_added_success), Toast.LENGTH_SHORT)
+//        .show()
+//    }
+//}
+
+
+  // External storage permission launcher for images, videos, and documents
   val externalStoragePermissionLauncher = rememberLauncherForActivityResult(
     contract = ActivityResultContracts.RequestMultiplePermissions(),
-    onResult = { isGranted -> Log.d("permission Granted", isGranted.toString()) }
+    onResult = { isGranted -> Log.d("Permission Granted", isGranted.toString()) }
   )
-  val multiplePhotoPickerLauncher = rememberLauncherForActivityResult(
-    contract = ActivityResultContracts.PickMultipleVisualMedia()
-  ) { uris ->
+
+// Custom launcher for selecting images, videos, and documents
+  val multipleMediaPickerLauncher = rememberLauncherForActivityResult(
+    contract = ActivityResultContracts.StartActivityForResult()
+  ) { result ->
+    val uris = mutableListOf<Uri>()
+    result.data?.clipData?.let { clipData ->
+      for (i in 0 until clipData.itemCount) {
+        clipData.getItemAt(i).uri?.let { uris.add(it) }
+      }
+    } ?: result.data?.data?.let { uris.add(it) }
+
+    // Handle selected URIs based on sourceButton condition
     selectedImageUris = if (sourceButton == "Purchase Details") {
       appState.purchaseDetailsSelectedImageUris + uris
     } else {
       appState.productDetailsSelectedImageUris + uris
     }
     imageDone = true
-    if(uris.isNotEmpty()){
-      Toast.makeText(context, context.getString(R.string.image_added_success), Toast.LENGTH_SHORT)
-        .show()
+    if (uris.isNotEmpty()) {
+      Toast.makeText(context, context.getString(R.string.image_added_success), Toast.LENGTH_SHORT).show()
     }
-}
-
+  }
 
 
   // CAMERA IMAGE CAPTURE
@@ -181,10 +210,26 @@ fun Content(
         .background(Color.Transparent)
         .align(Alignment.Start),
       onClick = {
-        if ((ContextCompat.checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) || ContextCompat.checkSelfPermission(context, Manifest.permission.READ_MEDIA_IMAGES) == PackageManager.PERMISSION_GRANTED) {
-          multiplePhotoPickerLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        // Check for required permissions
+        if ((ContextCompat.checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) ||
+          ContextCompat.checkSelfPermission(context, Manifest.permission.READ_MEDIA_IMAGES) == PackageManager.PERMISSION_GRANTED
+        ) {
+          // Launch the custom intent for picking multiple media types
+          val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+            type = "*/*"
+            putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("image/*", "video/*", "application/pdf"))
+            addCategory(Intent.CATEGORY_OPENABLE)
+            putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
+          }
+          multipleMediaPickerLauncher.launch(intent)
         } else {
-          externalStoragePermissionLauncher.launch(arrayOf(Manifest.permission.READ_MEDIA_IMAGES,Manifest.permission.READ_EXTERNAL_STORAGE))
+          // Request permissions
+          externalStoragePermissionLauncher.launch(
+            arrayOf(
+              Manifest.permission.READ_MEDIA_IMAGES,
+              Manifest.permission.READ_EXTERNAL_STORAGE
+            )
+          )
         }
       },
 

@@ -8,14 +8,14 @@ plugins {
 
 android {
     namespace 'com.tech.parrywareapp'
-    compileSdk 33
+    compileSdk 34
 
     defaultConfig {
         applicationId "com.tech.parrywareapp"
         minSdk 24
-        targetSdk 33
-        versionCode 9
-        versionName "1.0.9"
+        targetSdk 34
+        versionCode 12
+        versionName "1.1.1"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
             useSupportLibrary true

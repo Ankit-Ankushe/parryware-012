@@ -42,6 +42,7 @@ import com.tech.parrywareapp.R
 import com.tech.parrywareapp.data.ApiInterfaceFactory
 import com.tech.parrywareapp.data.PostCancelledCallRequest
 import com.tech.parrywareapp.data.PostRevisitCallRequest
+import com.tech.parrywareapp.openPdfViewer
 import com.tech.parrywareapp.openVideoPlayer
 import com.tech.parrywareapp.readFromCache
 import com.tech.parrywareapp.ui.components.*
@@ -378,10 +379,55 @@ fun WorkDetails(
     }
     if(appState.productDetailsSelectedImageUris.isNotEmpty()||appState.productDetailsSelectedVideoUris.isNotEmpty()){
       Spacer(modifier = Modifier.height(5.dp))
-      LazyRow(){
-        items(appState.productDetailsSelectedImageUris){ uri ->
-          Box(modifier = Modifier.clickable { showImagePreview(uri) }
+      LazyRow {
+        items(appState.productDetailsSelectedImageUris) { uri ->
+          // Determine media type based on URI
+          val mimeType = context.contentResolver.getType(uri)
+
+          Box(
+            modifier = Modifier
+              .size(100.dp)
+              .clickable {
+                when {
+                  mimeType?.startsWith("image/") == true -> {
+                    showImagePreview(uri) // Show image preview as before
+                  }
+                  mimeType?.startsWith("video/") == true -> {
+                    Uri.parse(uri.toString()).openVideoPlayer(context) // Open video player
+                  }
+                  mimeType == "application/pdf" -> {
+                    Uri.parse(uri.toString()).openPdfViewer(context) // Open PDF viewer
+                  }
+                }
+              }
           ) {
+            when {
+              mimeType?.startsWith("image/") == true -> {
+                // Display image preview
+                AsyncImage(
+                  model = uri,
+                  contentDescription = null,
+                  modifier = Modifier.fillMaxSize(),
+                  contentScale = ContentScale.Crop
+                )
+              }
+              mimeType?.startsWith("video/") == true -> {
+                // Display video icon overlay
+                Image(
+                  painter = painterResource(id = R.drawable.video_icon),
+                  contentDescription = null,
+                  modifier = Modifier.fillMaxSize().align(Alignment.Center),
+                )
+              }
+              mimeType == "application/pdf" -> {
+                // Display PDF icon overlay
+                Image(
+                  painter = painterResource(id = R.drawable.pdf_icon),
+                  contentDescription = null,
+                  modifier = Modifier.fillMaxSize().align(Alignment.Center),
+                )
+              }
+            }
             AsyncImage(model = uri, contentDescription = null, modifier = Modifier.size(100.dp), contentScale = ContentScale.Crop)
             Box(modifier = Modifier
               .padding(75.dp, 0.dp, 0.dp, 0.dp)
@@ -390,7 +436,22 @@ fun WorkDetails(
             ) {
               Icon(imageVector = Icons.Filled.Cancel, contentDescription = null, tint = Color.White)
             }
+
+            // Cancel icon to remove item
+            Box(
+              modifier = Modifier
+                .padding(75.dp, 0.dp, 0.dp, 0.dp)
+                .fillMaxWidth()
+                .clickable { removeImageFromSelectedImages(uri) }
+            ) {
+              Icon(
+                imageVector = Icons.Filled.Cancel,
+                contentDescription = null,
+                tint = Color.Black
+              )
+            }
           }
+
           Spacer(modifier = Modifier.width(10.dp))
         }
       }
